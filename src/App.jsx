@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate, Outlet } from 'react-router-dom';
 
-// Layout Components
+// Admin Auth Provider
+import { AdminAuthProvider } from './context/AdminAuthContext';
+import AdminRoute from './components/admin/AdminRoute';
+import AdminLayout from './components/admin/AdminLayout';
+
+// Public Layout Components
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import FloatingActions from './components/layout/FloatingActions';
 import ProposalModal from './components/interactive/ProposalModal';
 
-// Pages
+// Public Pages
 import HomePage from './pages/HomePage';
 import ServicesOverviewPage from './pages/ServicesOverviewPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -20,7 +25,15 @@ import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 
-// Scroll to top helper
+// Admin Pages
+import AdminLoginPage from './pages/admin/AdminLoginPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminWorkPage from './pages/admin/AdminWorkPage';
+import AdminBlogPage from './pages/admin/AdminBlogPage';
+import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
+import AdminLeadsPage from './pages/admin/AdminLeadsPage';
+
+// Scroll to top on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -31,9 +44,18 @@ function ScrollToTop() {
   return null;
 }
 
-// Wrapper component to pass dynamic service slug when accessing root service slugs
-function DirectServiceWrapper({ slug, onOpenProposal }) {
-  return <ServiceDetailPage onOpenProposal={onOpenProposal} forcedSlug={slug} />;
+// Public Layout Wrapper (Header, Footer, Floating WhatsApp, Proposal Modal)
+function PublicLayout({ onOpenProposal }) {
+  return (
+    <div className="flex flex-col min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-brand-600 selection:text-white">
+      <Navbar onOpenProposal={() => onOpenProposal()} />
+      <div className="flex-grow">
+        <Outlet />
+      </div>
+      <Footer />
+      <FloatingActions />
+    </div>
+  );
 }
 
 export default function App() {
@@ -54,23 +76,41 @@ export default function App() {
   };
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-brand-600 selection:text-white">
-        
-        {/* Sticky Header with 3-Pillar Mega-Menu */}
-        <Navbar onOpenProposal={() => handleOpenProposal()} />
+    <AdminAuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          {/* ======================================================== */}
+          {/* ADMIN CMS ROUTES                                          */}
+          {/* ======================================================== */}
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminLayout />
+              </AdminRoute>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="work" element={<AdminWorkPage />} />
+            <Route path="blogs" element={<AdminBlogPage />} />
+            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route path="leads" element={<AdminLeadsPage />} />
+          </Route>
 
-        {/* Dynamic Route Pages */}
-        <div className="flex-grow">
-          <Routes>
+          {/* ======================================================== */}
+          {/* CLIENT-FACING PUBLIC ROUTES                              */}
+          {/* ======================================================== */}
+          <Route element={<PublicLayout onOpenProposal={handleOpenProposal} />}>
             <Route path="/" element={<HomePage onOpenProposal={handleOpenProposal} />} />
             
             {/* Services Overview & Dynamic Route */}
             <Route path="/services" element={<ServicesOverviewPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/services/:slug" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
             
-            {/* All 10 Direct Clean Service Routes */}
+            {/* Direct 10 Clean Service Routes */}
             <Route path="/web-development" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/ecommerce-development" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/landing-pages" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
@@ -96,26 +136,19 @@ export default function App() {
             <Route path="/terms-of-service" element={<LegalPage />} />
             <Route path="/legal" element={<LegalPage />} />
 
-            {/* Catch-all redirect to Home */}
+            {/* Catch-all redirect */}
             <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
+          </Route>
+        </Routes>
 
-        {/* Global Footer */}
-        <Footer />
-
-        {/* Floating WhatsApp and Quick Call Actions */}
-        <FloatingActions />
-
-        {/* Multi-Step Free Proposal Modal */}
+        {/* Global Multi-Step Proposal Modal */}
         <ProposalModal
           isOpen={isProposalOpen}
           onClose={handleCloseProposal}
           initialPillar={proposalPillar}
           initialService={proposalService}
         />
-
-      </div>
-    </BrowserRouter>
+      </BrowserRouter>
+    </AdminAuthProvider>
   );
 }

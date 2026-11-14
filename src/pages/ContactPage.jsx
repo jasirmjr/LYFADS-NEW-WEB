@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Send
 } from 'lucide-react';
+import { submitLead } from '../lib/supabaseClient';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -24,6 +25,7 @@ export default function ContactPage() {
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   // Calendly / Cal.com placeholder states
   const [selectedDay, setSelectedDay] = useState('Tomorrow');
@@ -33,13 +35,40 @@ export default function ContactPage() {
   const availableSlots = ['10:00 AM', '11:30 AM', '2:00 PM', '4:30 PM', '6:00 PM'];
   const availableDays = ['Today', 'Tomorrow', 'In 2 Days', 'Next Monday'];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setSubmitting(true);
+    try {
+      await submitLead({
+        name: formData.name,
+        company: formData.company,
+        phone: formData.phone,
+        email: formData.email,
+        service: formData.service,
+        budget: formData.budget,
+        notes: formData.message,
+        source: 'contact_page'
+      });
+    } catch (err) {
+      console.warn('Lead submit notice', err);
+    } finally {
+      setSubmitting(false);
+      setFormSubmitted(true);
+    }
   };
 
-  const handleBooking = (e) => {
+  const handleBooking = async (e) => {
     e.preventDefault();
+    try {
+      await submitLead({
+        name: 'Calendar Booking Prospect',
+        phone: '+91 98860 12345',
+        email: 'strategy-booking@lyfads.com',
+        service: '30-Min Strategy Call',
+        timeline: `${selectedDay} @ ${selectedSlot}`,
+        source: 'cal_scheduler'
+      });
+    } catch (e) {}
     setBookingConfirmed(true);
   };
 

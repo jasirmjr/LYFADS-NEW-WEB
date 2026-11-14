@@ -1,16 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Clock, ArrowRight, BookOpen, X, Sparkles, User, Tag } from 'lucide-react';
-import { blogArticles } from '../data/blogData';
+import { blogArticles as initialBlogPosts } from '../data/blogData';
+import { getBlogPosts } from '../lib/supabaseClient';
 
 export default function BlogPage() {
+  const [articles, setArticles] = useState(initialBlogPosts);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const liveBlogs = await getBlogPosts();
+        if (liveBlogs && liveBlogs.length > 0) {
+          setArticles(liveBlogs);
+        }
+      } catch (e) {}
+    }
+    loadData();
+  }, []);
 
   const categories = ['All', 'Web Tech & CRO', 'Paid Performance', 'Creative & Video'];
 
   const filteredArticles = activeCategory === 'All'
-    ? blogArticles
-    : blogArticles.filter(a => a.category === activeCategory);
+    ? articles
+    : articles.filter(a => a.category === activeCategory);
 
   return (
     <div className="pt-28 pb-24 bg-[#F8FAFC]">

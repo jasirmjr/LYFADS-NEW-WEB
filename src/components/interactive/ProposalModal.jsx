@@ -16,6 +16,7 @@ import {
   Clock
 } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
+import { submitLead } from '../../lib/supabaseClient';
 
 export default function ProposalModal({ isOpen, onClose, initialPillar = null, initialService = null }) {
   const [step, setStep] = useState(1);
@@ -70,13 +71,31 @@ export default function ProposalModal({ isOpen, onClose, initialPillar = null, i
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      const readableServices = selectedServices.length > 0 
+        ? selectedServices.map(s => servicesData.find(d => d.slug === s)?.title || s).join(', ')
+        : 'All-In-One Unified Scope';
+
+      await submitLead({
+        name: formData.name,
+        company: formData.company,
+        phone: formData.phone,
+        email: formData.email,
+        service: readableServices,
+        budget: budget,
+        timeline: timeline,
+        notes: formData.notes,
+        source: 'proposal_modal'
+      });
+    } catch (err) {
+      console.warn('Lead submission fallback notice', err);
+    } finally {
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 800);
+    }
   };
 
   const resetModal = () => {

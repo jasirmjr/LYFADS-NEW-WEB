@@ -1,10 +1,25 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, TrendingUp, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
-import { caseStudiesData } from '../../data/caseStudiesData';
+import { caseStudiesData as initialCaseStudies } from '../../data/caseStudiesData';
+import { getCaseStudies } from '../../lib/supabaseClient';
 
 export default function FeaturedCaseStudies({ onOpenProposal }) {
-  const featuredCases = caseStudiesData.filter(c => c.featured);
+  const [studies, setStudies] = useState(initialCaseStudies);
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const liveStudies = await getCaseStudies();
+        if (liveStudies && liveStudies.length > 0) {
+          setStudies(liveStudies);
+        }
+      } catch (e) {}
+    }
+    loadData();
+  }, []);
+
+  const featuredCases = studies.filter(c => c.featured);
 
   return (
     <section className="py-24 bg-[#F8FAFC] text-slate-900 border-b border-slate-200">

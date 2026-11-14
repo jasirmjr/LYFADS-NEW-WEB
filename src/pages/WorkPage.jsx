@@ -1,15 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sparkles, TrendingUp, Filter, CheckCircle2, ArrowRight, Quote } from 'lucide-react';
-import { caseStudiesData } from '../data/caseStudiesData';
+import { caseStudiesData as initialCaseStudies } from '../data/caseStudiesData';
+import { getCaseStudies } from '../lib/supabaseClient';
 
 export default function WorkPage({ onOpenProposal }) {
+  const [studies, setStudies] = useState(initialCaseStudies);
   const [selectedPillar, setSelectedPillar] = useState('All');
   const [selectedIndustry, setSelectedIndustry] = useState('All');
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const liveStudies = await getCaseStudies();
+        if (liveStudies && liveStudies.length > 0) {
+          setStudies(liveStudies);
+        }
+      } catch (err) {
+        console.warn('Using bundled case studies', err);
+      }
+    }
+    loadData();
+  }, []);
 
   const pillarsList = ['All', 'Full-Stack', 'Build', 'Create', 'Grow'];
   const industriesList = ['All', 'Real Estate', 'D2C & E-Commerce', 'Healthcare & Clinics', 'B2B SaaS'];
 
-  const filteredStudies = caseStudiesData.filter(study => {
+  const filteredStudies = studies.filter(study => {
     const matchesPillar = selectedPillar === 'All' || study.pillar === selectedPillar;
     const matchesIndustry = selectedIndustry === 'All' || study.industry.toLowerCase().includes(selectedIndustry.toLowerCase());
     return matchesPillar && matchesIndustry;

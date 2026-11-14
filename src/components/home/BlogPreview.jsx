@@ -1,9 +1,24 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, ChevronRight } from 'lucide-react';
-import { blogArticles } from '../../data/blogData';
+import { blogArticles as initialBlogPosts } from '../../data/blogData';
+import { getBlogPosts } from '../../lib/supabaseClient';
 
 export default function BlogPreview() {
+  const [articles, setArticles] = useState(initialBlogPosts);
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const liveBlogs = await getBlogPosts();
+        if (liveBlogs && liveBlogs.length > 0) {
+          setArticles(liveBlogs);
+        }
+      } catch (e) {}
+    }
+    loadData();
+  }, []);
+
   return (
     <section className="py-24 bg-white text-slate-900 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,7 +48,7 @@ export default function BlogPreview() {
 
         {/* 3 Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {blogArticles.slice(0, 3).map((article) => (
+          {articles.slice(0, 3).map((article) => (
             <article
               key={article.slug}
               className="bg-slate-50/70 border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between hover:bg-white hover:border-slate-300 hover:shadow-xl transition-all duration-300 group"
@@ -41,7 +56,7 @@ export default function BlogPreview() {
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
                   <img
-                    src={article.coverImage}
+                    src={article.coverImage || article.cover_image}
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     loading="lazy"
@@ -55,11 +70,11 @@ export default function BlogPreview() {
 
                 <div className="p-6 sm:p-7 space-y-3">
                   <div className="flex items-center gap-3 text-xs text-slate-600 font-mono">
-                    <span>{article.date}</span>
+                    <span>{article.date || 'Nov 2026'}</span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
-                      {article.readTime}
+                      {article.readTime || article.read_time}
                     </span>
                   </div>
 
@@ -75,7 +90,7 @@ export default function BlogPreview() {
 
               <div className="p-6 sm:p-7 pt-0 border-t border-slate-200/60 mt-4 flex items-center justify-between">
                 <span className="text-[11px] font-medium text-slate-500">
-                  By {article.author.name}
+                  By {article.author?.name || article.author_name || 'LYF ADS'}
                 </span>
                 <Link
                   to={`/blog#${article.slug}`}
@@ -92,3 +107,4 @@ export default function BlogPreview() {
     </section>
   );
 }
+
