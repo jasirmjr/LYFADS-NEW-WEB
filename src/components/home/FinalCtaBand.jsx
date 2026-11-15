@@ -35,7 +35,7 @@ export default function FinalCtaBand({ onOpenProposal }) {
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
                 Let's grow your brand <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-brand-500 to-indigo-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
                   under one roof.
                 </span>
               </h2>

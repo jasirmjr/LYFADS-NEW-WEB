@@ -26,8 +26,20 @@ export default function Hero({ onOpenProposal }) {
   return (
     <section className="relative bg-white text-slate-900 pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200">
       
-      {/* Background Soft Ambient Light */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-10%,rgba(37,99,235,0.06),rgba(255,255,255,0))] pointer-events-none"></div>
+      {/* Background Reference Dot Matrix Grid */}
+      <div className="absolute inset-0 dot-grid-pattern opacity-70 pointer-events-none"></div>
+
+      {/* Subtle Warm Red Ambient Radial Glow */}
+      <div className="absolute top-0 right-1/4 w-[500px] h-[400px] bg-red-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+      {/* Faint Constellation Graphic in Top Right (from Reference Image 1) */}
+      <svg className="absolute top-6 right-12 w-64 h-32 opacity-25 pointer-events-none hidden md:block" viewBox="0 0 200 100" fill="none">
+        <circle cx="160" cy="20" r="3.5" fill="#DC2626" />
+        <circle cx="100" cy="55" r="2.5" fill="#64748B" />
+        <circle cx="190" cy="80" r="2.5" fill="#64748B" />
+        <line x1="160" y1="20" x2="100" y2="55" stroke="#94A3B8" strokeWidth="0.8" strokeDasharray="3 3" />
+        <line x1="160" y1="20" x2="190" y2="80" stroke="#94A3B8" strokeWidth="0.8" strokeDasharray="3 3" />
+      </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -36,33 +48,33 @@ export default function Hero({ onOpenProposal }) {
           {/* Left Column: Headline, Subheadline & Dual CTAs (6 cols) */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
 
-            {/* H1 Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.1] font-sans">
+            {/* H1 Heading using Outfit Font from Reference */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] font-sans">
               Websites, Video & Ads that{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-600 to-red-500">
                 Grow Your Business.
               </span>
             </h1>
 
-            {/* Subheadline */}
-            <p className="text-lg sm:text-xl text-slate-600 max-w-xl font-normal leading-relaxed mx-auto lg:mx-0">
+            {/* Subheadline matching typography of reference */}
+            <p className="text-base sm:text-lg text-slate-600 max-w-xl font-normal leading-relaxed mx-auto lg:mx-0">
               We build, create, and grow brands under one roof—combining full-stack web developers, scriptwriters, graphic designers, video producers, and performance marketers.
             </p>
 
-            {/* Dual CTAs */}
+            {/* Dual CTAs in Red Theme */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={onOpenProposal}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 shadow-xl shadow-brand-600/25 hover:shadow-brand-600/40 hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 shadow-xl shadow-red-600/30 hover:shadow-red-600/40 hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-300" />
+                <Sparkles className="w-4 h-4 text-white" />
                 <span>Get a Free Strategy Call</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <Link
                 to="/work"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-base text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 shadow-sm transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-base text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 shadow-sm transition-all cursor-pointer"
               >
                 <span>See Our Work</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -85,7 +97,7 @@ export default function Hero({ onOpenProposal }) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading={idx < 2 ? 'eager' : 'lazy'}
                   />
-                  <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors duration-300"></div>
+                  <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/10 transition-colors duration-300"></div>
                 </div>
               ))}
             </div>

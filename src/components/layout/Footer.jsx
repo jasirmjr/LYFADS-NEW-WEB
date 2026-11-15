@@ -37,10 +37,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-zinc-800/80 items-center">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center font-black text-white text-lg">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-950 via-zinc-900 to-red-600 flex items-center justify-center font-black italic text-white text-lg border border-white/10">
                 L
               </div>
-              <span className="text-2xl font-black text-white tracking-tight">LYF ADS</span>
+              <span className="text-2xl font-black italic tracking-tighter text-white">LYF<span className="text-red-600">ADS</span></span>
             </div>
             <p className="text-lg font-medium text-zinc-200">
               "We build, create, and grow brands — websites, content, and ads under one roof."

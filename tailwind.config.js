@@ -16,28 +16,30 @@ export default {
           700: '#27272A',
         },
         brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb', // Electric Indigo/Blue
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626', // Signature Energetic Crimson Red from Reference
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
+          red: '#dc2626',
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Outfit', '"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       letterSpacing: {
         tighter: '-0.04em',
         tight: '-0.02em',
       },
       boxShadow: {
-        'glow': '0 0 40px -10px rgba(37, 99, 235, 0.25)',
-        'glow-lg': '0 0 60px -15px rgba(37, 99, 235, 0.35)',
+        'glow': '0 0 40px -10px rgba(220, 38, 38, 0.25)',
+        'glow-lg': '0 0 60px -15px rgba(220, 38, 38, 0.35)',
       }
     },
   },

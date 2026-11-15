@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#F8FAFC] text-slate-900;
+    @apply bg-white text-slate-900;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
@@ -41,7 +41,18 @@
 }
 
 .radial-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.18) 0%, rgba(9, 9, 11, 0) 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
+}
+
+/* Reference Dot Grid Pattern */
+.dot-grid-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.dot-grid-pattern-subtle {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Continuous Infinite Marquee Animations */

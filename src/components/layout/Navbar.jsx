@@ -59,16 +59,16 @@ export default function Navbar({ onOpenProposal }) {
         <div className="flex items-center justify-between">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group focus:outline-none">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-blue-500 to-indigo-500 flex items-center justify-center font-black text-white text-xl shadow-lg shadow-brand-600/30 group-hover:scale-105 transition-transform">
+          <Link to="/" className="flex items-center gap-2.5 group focus:outline-none">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-950 via-zinc-900 to-red-600 flex items-center justify-center font-black italic text-white text-lg shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform border border-white/10">
               L
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5 font-sans">
-                LYF ADS
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-white flex items-center font-sans">
+                LYF<span className="text-red-600">ADS</span>
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-500 ml-1.5 animate-pulse"></span>
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-zinc-400 font-medium">
+              <span className="text-[9px] uppercase tracking-wider text-zinc-400 font-medium -mt-0.5">
                 Tech • Content • Growth
               </span>
             </div>
@@ -285,9 +285,9 @@ export default function Navbar({ onOpenProposal }) {
             {/* Primary Proposal Modal CTA */}
             <button
               onClick={onOpenProposal}
-              className="relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 shadow-md shadow-brand-600/25 hover:shadow-brand-600/40 transition-all duration-200 active:scale-95 cursor-pointer"
+              className="relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 shadow-md shadow-red-600/30 hover:shadow-red-600/40 transition-all duration-200 active:scale-95 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5 text-white" />
               <span>Get Free Proposal</span>
             </button>
           </div>
