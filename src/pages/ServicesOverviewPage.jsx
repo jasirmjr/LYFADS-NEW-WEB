@@ -20,7 +20,7 @@ const pillarCategories = [
     pillar: 'Build',
     number: '01',
     title: 'TECH & WEB DEVELOPMENT',
-    desc: 'High-performance React websites, e-commerce storefronts, and conversion-optimized landing pages.',
+    desc: 'AI-automated websites, custom HRMS software, e-commerce stores, and high-converting landing pages etc',
     badgeColor: 'bg-red-50 text-red-600 border-red-200'
   },
   {
