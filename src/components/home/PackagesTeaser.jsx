@@ -129,20 +129,20 @@ export default function PackagesTeaser({ onOpenProposal }) {
         {/* Link to Cost Estimator banner */}
         <div className="p-6 rounded-3xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-slate-900">Need a custom scope or flexible combination?</h4>
-              <p className="text-xs text-slate-600">Use our interactive calculator to customize videos, website pages, and ad channels.</p>
+              <h4 className="text-sm font-bold text-slate-900">Need specific service pricing or custom scope?</h4>
+              <p className="text-xs text-slate-600">Explore all 7 official rate cards (Tech from ₹30K, SMM from ₹15K, Video from ₹32K, Influencer Marketing from ₹45K) or use our live calculator.</p>
             </div>
           </div>
           <Link
             to="/packages"
-            className="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-slate-900 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-red-600 text-slate-900 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm shrink-0"
           >
-            <span>Open Budget Estimator</span>
-            <ArrowRight className="w-3.5 h-3.5 text-brand-600" />
+            <span>View All Service Rate Cards</span>
+            <ArrowRight className="w-3.5 h-3.5 text-red-600" />
           </Link>
         </div>
 

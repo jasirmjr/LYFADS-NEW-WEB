@@ -9,7 +9,7 @@ export const servicesData = [
     shortDesc: 'Ultra-fast, responsive web apps and websites engineered with React, Next.js, and headless CMS for maximum search visibility and speed.',
     h1: 'Custom Web Development Agency in Bengaluru',
     tagline: 'High-Performance Websites Engineered for Bengaluru & Global Businesses',
-    startingPrice: '₹45,000',
+    startingPrice: '₹30,000',
     duration: '2 - 4 Weeks',
     heroBadge: 'Core Web Vitals < 1.2s Guaranteed',
     overview: 'Slow, bloated WordPress themes kill conversions before your ad spend even has a chance. At LYF ADS, our in-house engineering team crafts bespoke React, Next.js, and modern full-stack web applications tailored to your exact business workflow. We build with lightweight semantic code, mobile-first design, micro-animations, and integrated analytics—so every visitor turns into a qualified pipeline opportunity.',
@@ -149,7 +149,7 @@ export const servicesData = [
     shortDesc: 'Cinema-grade brand films, founder stories, and commercial ad shoots produced with in-house cinema cameras, lighting, and directors.',
     h1: 'Commercial Video Production & Brand Film Agency Bengaluru',
     tagline: 'High-Impact Brand Films & Commercials Shot with Cinema-Grade Gear',
-    startingPrice: '₹65,000',
+    startingPrice: '₹32,000',
     duration: '1 - 3 Weeks',
     heroBadge: 'In-House Sony FX3 / A7SIII Cinema Gear & Crew',
     overview: 'Video is no longer optional—it is the single highest-performing asset in modern marketing. At LYF ADS, we do not hire freelance crews who do not understand your brand. Our in-house production crew includes scriptwriters, creative directors, cinematographers, sound engineers, and colorists based in Bengaluru. We conceptualize, script, shoot, and edit brand films that captivate audiences and establish market leadership.',
@@ -374,7 +374,7 @@ export const servicesData = [
     shortDesc: 'Dominate organic search results in Bengaluru and nationally with technical SEO, programmatic content, and authoritative backlinks.',
     h1: 'SEO Company in Bengaluru | Technical & Local SEO',
     tagline: 'Compound Your Organic Revenue Without Paying for Every Single Click',
-    startingPrice: '₹30,000 / mo',
+    startingPrice: '₹25,000 / mo',
     duration: '3 - 6 Months Minimum',
     heroBadge: 'White-Hat Technical & Local SEO Mastery',
     overview: 'Paid ads stop delivering the minute you turn off the budget. Organic search compounds forever. LYF ADS provides full-funnel SEO services for Bengaluru and Pan-India companies. We fix deep technical site architecture issues, create editorial content that answers real customer questions, and build high-authority digital PR backlinks that vault your business to the top of Google Maps and organic SERPs.',
@@ -417,7 +417,7 @@ export const servicesData = [
     shortDesc: 'Build an engaged community on Instagram, LinkedIn, and YouTube with daily publishing, viral carousels, and founder thought leadership.',
     h1: 'Social Media Marketing Agency in Bengaluru',
     tagline: 'Transform Inactive Profiles into Magnetic Brand Communities',
-    startingPrice: '₹30,000 / mo',
+    startingPrice: '₹14,999 / mo',
     duration: 'Ongoing Monthly Retainer',
     heroBadge: 'Active Publishing & Community Care',
     overview: 'A social feed that looks like an uncurated bulletin board damages brand credibility. LYF ADS takes complete ownership of your social media presence. We design on-brand visual grids, script and edit viral vertical video reels, craft high-engagement LinkedIn founder carousels, and manage customer comments and direct messages so your brand feels alive, authoritative, and responsive.',
@@ -450,6 +450,197 @@ export const servicesData = [
         a: 'We prioritize 100% original content captured during our scheduled shoots in Bengaluru. Stock imagery is only used minimally for abstract conceptual diagrams.'
       }
     ]
+  },
+
+  // --- INFLUENCER MARKETING (GROW) ---
+  {
+    slug: 'influencer-marketing',
+    pillar: 'Grow',
+    pillarNumber: '03',
+    pillarTag: 'Creator Economy & Distribution',
+    title: 'Influencer Marketing & Creator Sprints',
+    shortDesc: 'End-to-end creator discovery, product seeding, scriptwriting, and Meta Partnership Ads whitelisting for verified brand ROI.',
+    h1: 'Influencer Marketing Agency in Bengaluru | Creator Campaigns',
+    tagline: 'High-ROI Creator Collaborations That Build Trust and Drive Direct Sales',
+    startingPrice: '₹45,000',
+    duration: 'Monthly Campaign Sprint',
+    heroBadge: '1,500+ Vetted Indian Creators',
+    overview: 'Audiences no longer trust corporate ads; they trust authentic creators they follow every day. At LYF ADS, we bridge the gap between creative storytelling and performance marketing. We discover, vet, brief, seed, and manage top nano, micro, and mid-tier influencers across Bengaluru and India. Even better, our media buyers whitelist creator content through Meta Partnership Ads (Spark Ads), allowing you to run performance-targeted ads straight from the creator’s handle for 2x to 4x higher CTR and lower CPA.',
+    deliverables: [
+      'Discovery and fraud audit of authentic creators (engagement rates, audience demographics & credibility checks)',
+      'High-converting creative concepting, hook scripting & storyboards tailored to your niche',
+      'Product seeding, gifting logistics, packaging & creator onboarding across India',
+      'Contract drafting, usage rights negotiation, whitelisting compliance & draft approvals',
+      'Meta Partnership Ads (Spark Ads / Collabs) setup with direct conversion CTA buttons',
+      'Dedicated UTM link tracking, affiliate dashboards & live ROI sales reporting'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Handled in-house by our dedicated creator management & performance media squad.',
+      roles: [
+        { role: 'Creator Discovery Leads', contribution: 'Scout and vet niche-relevant influencers with proven engagement and real followers.' },
+        { role: 'Direct-Response Scriptwriters', contribution: 'Craft hook-driven video guidelines that ensure creators deliver authentic yet high-converting product showcases.' },
+        { role: 'Talent Coordinators', contribution: 'Handle product sample dispatch, contract execution, shoot schedules, and draft approvals.' },
+        { role: 'Performance Media Buyers', contribution: 'Turn organic creator reels into high-ROAS Meta Partnership Ads with custom call-to-actions.' }
+      ]
+    },
+    techStack: ['Meta Partnership Ads', 'Instagram Creator Studio', 'Modash', 'Shopify Collabs', 'Google Tag Manager', 'Looker Studio'],
+    relatedCaseStudyId: 'kavya-organics',
+    faqs: [
+      {
+        q: 'Do you work with nano, micro, or macro creators?',
+        a: 'We recommend a blended strategy: 70% nano & micro-influencers (5K–50K followers) who boast 4-7% genuine engagement and authentic community trust, supported by regional macro creators for rapid brand authority.'
+      },
+      {
+        q: 'How does Meta Partnership / Whitelisted Ads work?',
+        a: 'The creator grants advertiser access through Meta Business Manager. We run paid ads that appear in feeds as posted by the creator, backed by our custom targeting, pixel data, and conversion CTA button.'
+      },
+      {
+        q: 'Do you manage product seeding and gifting logistics?',
+        a: 'Yes. From packaging and courier dispatch across Bengaluru and India to follow-up and delivery confirmation, our team manages the entire physical workflow.'
+      }
+    ]
+  },
+
+  // --- BRAND IDENTITY & STRATEGY (CREATE) ---
+  {
+    slug: 'brand-identity',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Brand Strategy & Identity',
+    title: 'Brand Identity & Strategy',
+    shortDesc: 'Complete visual identity systems, bespoke logos, brand voice guidelines, typography, stationery, and packaging design direction.',
+    h1: 'Brand Identity & Strategy Agency in Bengaluru',
+    tagline: 'Distinctive Brand Identities Engineered for Authority and Customer Loyalty',
+    startingPrice: '₹1,20,000',
+    duration: '3 - 5 Weeks',
+    heroBadge: '100% Bespoke Design System',
+    overview: 'A brand is not just a logo; it is the emotional and visual anchor of everything your business does. At LYF ADS, our branding studio creates comprehensive identity systems that differentiate you from competitors and connect with modern Indian consumers. From core positioning and typography to full guideline books and product packaging direction, we build brand systems that scale seamlessly across digital and physical touchpoints.',
+    deliverables: [
+      'Bespoke primary, secondary, and badge logo design with vector master assets',
+      'Comprehensive brand colour palette specification, psychology & typography hierarchy',
+      'Brand strategy, target audience analysis & competitive market positioning',
+      'Brand voice, messaging framework & storytelling narrative guide',
+      'Custom brand pattern, iconography & illustration design system',
+      'Complete Brand Guideline Book (print-ready PDF & digital Figma system)',
+      'Corporate stationery design (business cards, letterhead, corporate envelopes)',
+      'Social media visual direction & starter template kit (Instagram, LinkedIn)',
+      'Product and packaging design direction (retail boxes, pouches, labels)'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Crafted by our senior brand strategists and visual identity designers in Bengaluru.',
+      roles: [
+        { role: 'Brand Strategists', contribution: 'Define unique value proposition, customer personas, tone of voice, and competitive white-space.' },
+        { role: 'Identity Designers', contribution: 'Develop custom logo marks, typography pairings, grid structures, and color systems in Figma.' },
+        { role: 'Creative Copywriters', contribution: 'Formulate mission, tagline, brand ethos, and voice guidelines.' },
+        { role: 'Packaging Designers', contribution: 'Produce print-ready die-lines, box concepts, and physical label prototypes.' }
+      ]
+    },
+    techStack: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Blender', 'InDesign'],
+    relatedCaseStudyId: 'kavya-organics',
+    faqs: [
+      {
+        q: 'What deliverables are included in the Brand Identity package?',
+        a: 'You receive vector logo assets (.AI, .SVG, .PNG), font licenses/specifications, a complete Brand Guideline PDF, print-ready corporate stationery, and social media template files.'
+      },
+      {
+        q: 'How long does the branding process take?',
+        a: 'Our standard branding sprint takes 3 to 4 weeks across three phases: Discovery & Strategy, Concept Exploration, and System Finalization & Asset Delivery.'
+      }
+    ]
+  },
+
+  // --- EXPERIENCE BRANDING & EVENTS (CREATE) ---
+  {
+    slug: 'experience-branding',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Event Branding & Production',
+    title: 'Experience Branding & Event Production',
+    shortDesc: 'Turn corporate events, summits, product launches, and expos into unforgettable brand experiences with 3D stages, LED graphics, and 4-camera video.',
+    h1: 'Event Experience Branding & Production in Bengaluru',
+    tagline: 'End-to-End Event Visual Identity, 3D Stages, LED Graphics & 4K Multi-Camera Shoots',
+    startingPrice: '₹2,50,000',
+    duration: 'Per Event Scope',
+    heroBadge: 'Full 4-Camera Crew & 3D Stages',
+    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
+    deliverables: [
+      'Event logo, visual identity, colour palette & typography',
+      'Premium stage backdrop & 3D branding concepts',
+      'Stage & LED screen running graphics and ambient animations',
+      'Registration counter, entrance branding, and directional signages',
+      'Photobooth, selfie zones, delegate badges, lanyards, certificates & invitations',
+      'Sponsor branding integration & event kits/merchandise design',
+      'Full event video capturing (4-camera 4K team) + photo coverage (2 photographers)',
+      'Same-day highlight videos & on-the-spot social media recap reels',
+      'On-site branding supervision & fabrication coordination'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Orchestrated on-site by our Bengaluru event production, 3D design, and cinema crew.',
+      roles: [
+        { role: '3D Stage Architects', contribution: 'Render photorealistic 3D stage designs, LED wall animations, and venue floor plans.' },
+        { role: 'Event Production Directors', contribution: 'Coordinate fabrication, lighting rigs, on-site branding placement, and timeline execution.' },
+        { role: 'Cinematography Crew', contribution: 'Deploy 4 cinema cameras, gimbals, audio setups, and dedicated event photographers.' },
+        { role: 'On-Site Rapid Editors', contribution: 'Cut and publish same-day highlight videos and viral recap reels for instant PR impact.' }
+      ]
+    },
+    techStack: ['Sony FX3 / FX6', 'Blender 3D', 'Adobe Premiere Pro', 'Resolume Arena', 'DaVinci Resolve'],
+    relatedCaseStudyId: 'nexgen-summit',
+    faqs: [
+      {
+        q: 'Do you provide same-day highlight videos for social media?',
+        a: 'Yes! Our on-site rapid editing desk delivers short-form highlight reels within 2–4 hours of the sessions so you can publish while the event is live.'
+      },
+      {
+        q: 'Do you handle physical fabrication or only digital designs?',
+        a: 'We deliver print-ready mechanicals, supervise local fabricators, and provide on-site quality control to ensure colors and finishes match specifications exactly.'
+      }
+    ]
+  },
+
+  // --- GRAPHIC DESIGN (CREATE) ---
+  {
+    slug: 'graphic-design',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Visual Communications',
+    title: 'Graphic Design & Creative Retainers',
+    shortDesc: 'High-impact social media creatives, promotional posters, brochures, pitch decks, motion graphics, and marketing collateral with rapid turnaround.',
+    h1: 'Graphic Design Agency in Bengaluru',
+    tagline: 'High-Velocity Graphic Design for Ambitious Bengaluru Brands',
+    startingPrice: '₹9,999',
+    duration: 'Monthly / Sprint',
+    heroBadge: 'Fast 24-48hr Creative Turnaround',
+    overview: 'Your brand needs fresh, scroll-stopping graphics every single week to stay top of mind. From high-converting carousel ads and promotional posters to investor pitch decks, corporate brochures, and festival announcements, our in-house design squad delivers polished, on-brand creative collateral with rapid 24 to 48-hour turnarounds.',
+    deliverables: [
+      '8 to 16 Social media post & carousel creatives per month',
+      '2 to 6 High-impact promotional posters & banners',
+      'Festival, occasional & holiday greeting creatives',
+      'Creative ad designs optimized for high click-through rates (CTR)',
+      'Corporate presentations, pitch decks & brochures/catalogs',
+      'Advanced photo manipulation and composite image retouching',
+      'Motion posters & animated social graphics',
+      'Complete visual campaign consistency with flexible revisions'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Dedicated graphic designers working directly in your brand Slack/WhatsApp squad.',
+      roles: [
+        { role: 'Senior Graphic Designers', contribution: 'Create pixel-perfect advertising layouts, carousels, and promotional campaign assets.' },
+        { role: 'Motion Graphic Artists', contribution: 'Animate static graphics into dynamic motion posters and animated story cards.' },
+        { role: 'Presentation Specialists', contribution: 'Design high-converting corporate pitch decks, sales collateral, and PDF catalogs.' }
+      ]
+    },
+    techStack: ['Adobe Photoshop', 'Adobe Illustrator', 'Figma', 'Adobe After Effects', 'Canva Pro'],
+    relatedCaseStudyId: 'prime-properties',
+    faqs: [
+      {
+        q: 'What is the typical turnaround time for graphic designs?',
+        a: 'Standard social media graphics and promo banners are delivered within 24 to 48 hours. Complex pitch decks and brochures take 3 to 5 business days.'
+      },
+      {
+        q: 'Are source files included?',
+        a: 'Yes. All completed designs include open Figma links or layered Photoshop/Illustrator source files along with export-ready PNGs and PDFs.'
+      }
+    ]
   }
 ];
 
@@ -476,34 +667,38 @@ export const pillarsSummary = [
     name: 'Create',
     number: '02',
     subtitle: 'Cinema-Grade Video & Content',
-    description: 'Our in-house film crew, scriptwriters, 3D artists, and editors produce scroll-stopping brand films, UGC ad creatives, and high-CTR social reels.',
+    description: 'Our in-house film crew, brand strategists, 3D artists, and graphic designers produce scroll-stopping brand films, experiential event setups, and high-CTR visuals.',
     iconName: 'Film',
     accentColor: 'from-amber-500 to-rose-500',
     lightBg: 'bg-amber-50/60',
     borderColor: 'border-amber-200',
     services: [
       { title: 'Commercial Video Production', slug: 'video-production' },
+      { title: 'Brand Identity & Strategy', slug: 'brand-identity' },
+      { title: 'Experience Branding (Events)', slug: 'experience-branding' },
+      { title: 'Graphic Design Retainers', slug: 'graphic-design' },
       { title: 'Ad Creatives & Viral Reels', slug: 'ad-creatives' },
       { title: '3D Visualization & AI Content', slug: '3d-ai-production' }
     ],
-    howItConnects: 'Ad algorithms in 2026 depend on creative velocity. Our Create team constantly churns high-converting video variations directly into our media accounts.'
+    howItConnects: 'Creative velocity is the #1 lever for growth. Our Create team constantly churns high-converting video variations and cohesive visual identities directly into our media accounts.'
   },
   {
     id: 'grow',
     name: 'Grow',
     number: '03',
     subtitle: 'Performance Marketing & SEO',
-    description: 'We manage high-intent Meta and Google ad campaigns, execute technical SEO, and scale customer acquisition with transparent ROI and live dashboards.',
+    description: 'We manage high-intent Meta and Google ad campaigns, scale influencer creator sprints, execute technical SEO, and scale customer acquisition with transparent ROI.',
     iconName: 'TrendingUp',
     accentColor: 'from-emerald-500 to-teal-600',
     lightBg: 'bg-emerald-50/60',
     borderColor: 'border-emerald-200',
     services: [
+      { title: 'Influencer Marketing', slug: 'influencer-marketing' },
       { title: 'Meta Ads Management', slug: 'meta-ads' },
       { title: 'Google Ads & Performance Max', slug: 'google-ads' },
-      { title: 'Technical & Local SEO', slug: 'seo' },
-      { title: 'Social Media Management', slug: 'social-media-marketing' }
+      { title: 'Social Media Management', slug: 'social-media-marketing' },
+      { title: 'Technical & Local SEO', slug: 'seo' }
     ],
-    howItConnects: 'Data feeds creative. Our Grow team analyzes exact user drop-offs and ROAS metrics to continuously brief our web developers and video crew.'
+    howItConnects: 'Data feeds creative. Our Grow team analyzes exact user drop-offs and ROAS metrics to continuously brief our web developers, video crew, and influencer campaigns.'
   }
 ];

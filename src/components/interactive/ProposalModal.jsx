@@ -106,10 +106,11 @@ export default function ProposalModal({ isOpen, onClose, initialPillar = null, i
   };
 
   const budgetOptions = [
-    { label: '₹35,000 - ₹75,000 / mo', desc: 'Starter growth or single landing page / video project' },
-    { label: '₹75,000 - ₹1,50,000 / mo', desc: 'Most popular: Unified Web + Ad Shoots + Meta/Google Ads' },
-    { label: '₹1,50,000 - ₹3,00,000 / mo', desc: 'Full-stack dedicated team allocation with 3D/CGI' },
-    { label: '₹3,00,000+ / mo', desc: 'Enterprise omni-channel scale across South India' }
+    { label: '₹10,000 - ₹35,000', desc: 'Graphic design retainer, SMM basic, or single video package' },
+    { label: '₹35,000 - ₹75,000', desc: 'Starter growth, influencer seeding sprint, or landing page build' },
+    { label: '₹75,000 - ₹1,50,000', desc: 'Most popular: Unified Web + Ad Shoots + Influencers + Paid Ads' },
+    { label: '₹1,50,000 - ₹3,00,000', desc: 'Advanced SaaS / E-Com, brand identity system, or multi-creator sprint' },
+    { label: '₹3,00,000+ / mo', desc: 'Full event experience branding, cinema brand films, or enterprise scale' }
   ];
 
   const timelineOptions = [

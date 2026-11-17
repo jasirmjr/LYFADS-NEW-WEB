@@ -94,7 +94,7 @@ export default function Navbar({ onOpenProposal }) {
 
               {/* Mega-menu dropdown panel */}
               {isServicesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[880px] bg-obsidian-900 border border-zinc-700/80 rounded-2xl shadow-2xl p-6 grid grid-cols-3 gap-6 animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[940px] bg-obsidian-900 border border-zinc-700/80 rounded-2xl shadow-2xl p-6 grid grid-cols-3 gap-6 animate-in fade-in slide-in-from-top-2 duration-200 z-50">
                   
                   {/* Pillar 1: Build */}
                   <div className="space-y-3 bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
@@ -134,7 +134,7 @@ export default function Navbar({ onOpenProposal }) {
                       </div>
                       <div>
                         <span className="text-xs font-mono font-bold text-amber-400">02. CREATE</span>
-                        <h4 className="text-sm font-bold text-white leading-tight">Video & 3D Studio</h4>
+                        <h4 className="text-sm font-bold text-white leading-tight">Video, Branding & Design</h4>
                       </div>
                     </div>
                     <ul className="space-y-2">
@@ -164,7 +164,7 @@ export default function Navbar({ onOpenProposal }) {
                       </div>
                       <div>
                         <span className="text-xs font-mono font-bold text-emerald-400">03. GROW</span>
-                        <h4 className="text-sm font-bold text-white leading-tight">Performance & SEO</h4>
+                        <h4 className="text-sm font-bold text-white leading-tight">Performance & Influencers</h4>
                       </div>
                     </div>
                     <ul className="space-y-2">
@@ -196,7 +196,7 @@ export default function Navbar({ onOpenProposal }) {
                       to="/services" 
                       className="text-brand-400 font-semibold hover:text-brand-300 flex items-center gap-1 group"
                     >
-                      View All 10 Services Overview
+                      View All Services & Rate Cards
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </div>
@@ -341,7 +341,7 @@ export default function Navbar({ onOpenProposal }) {
             {/* Create Pillar */}
             <div className="px-3 py-2">
               <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                <Film className="w-3.5 h-3.5" /> 02. Create (Video & 3D)
+                <Film className="w-3.5 h-3.5" /> 02. Create (Video, Branding & Design)
               </span>
               <div className="mt-1.5 space-y-1 pl-4 border-l border-zinc-800">
                 {servicesData.filter(s => s.pillar === 'Create').map(s => (
@@ -359,7 +359,7 @@ export default function Navbar({ onOpenProposal }) {
             {/* Grow Pillar */}
             <div className="px-3 py-2">
               <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5" /> 03. Grow (Ads & SEO)
+                <TrendingUp className="w-3.5 h-3.5" /> 03. Grow (Ads, SEO & Influencers)
               </span>
               <div className="mt-1.5 space-y-1 pl-4 border-l border-zinc-800">
                 {servicesData.filter(s => s.pillar === 'Grow').map(s => (

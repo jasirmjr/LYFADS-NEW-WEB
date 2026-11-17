@@ -27,18 +27,18 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand-600/15 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold border border-brand-500/20 mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20 mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>The Complete 10-Service Agency Roster</span>
+            <span>The Complete In-House Agency Service Roster</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
             Everything Your Brand Needs to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-brand-500 to-indigo-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-500 to-red-500">
               Win in 2026.
             </span>
           </h1>
           <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed">
-            From custom Next.js frontend code and cinema camera ad shoots to algorithmic Meta & Google ad management. All executed in-house by our Bengaluru team.
+            From custom React/Next.js code and brand identity to cinema camera shoots, influencer marketing, and algorithmic Meta & Google ads.
           </p>
 
           {/* Filter Pills */}
@@ -47,11 +47,11 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               onClick={() => setSelectedPillar('all')}
               className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'all'
-                  ? 'bg-brand-600 text-white shadow-lg'
+                  ? 'bg-red-600 text-white shadow-lg'
                   : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
               }`}
             >
-              All 10 Services
+              All Services ({servicesData.length})
             </button>
             <button
               onClick={() => setSelectedPillar('build')}

@@ -107,7 +107,7 @@ export default function Footer() {
             </ul>
 
             <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-              <span>02. Create & Production</span>
+              <span>02. Create, Video & Branding</span>
             </h4>
             <ul className="space-y-2.5 text-sm">
               {servicesData.filter(s => s.pillar === 'Create').map(s => (
@@ -127,7 +127,7 @@ export default function Footer() {
           {/* Column 2: Pillar 3 Services & Company */}
           <div>
             <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-              <span>03. Grow & Performance</span>
+              <span>03. Grow, Ads & Influencers</span>
             </h4>
             <ul className="space-y-2.5 text-sm mb-6">
               {servicesData.filter(s => s.pillar === 'Grow').map(s => (

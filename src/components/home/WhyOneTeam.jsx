@@ -125,7 +125,7 @@ export default function WhyOneTeam({ onOpenProposal }) {
                   <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white block font-bold">40-50% Consolidated Cost Savings:</strong>
-                    <span className="text-zinc-300">A single unified retainer covers bespoke React engineering, cinema camera video shoots, and performance media buying.</span>
+                    <span className="text-zinc-300">A single unified retainer covers bespoke React engineering, brand identity, cinema camera video shoots, influencer marketing campaigns, and performance media buying.</span>
                   </div>
                 </li>
 

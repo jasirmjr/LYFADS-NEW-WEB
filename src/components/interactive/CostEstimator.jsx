@@ -8,86 +8,81 @@ import {
   Film, 
   TrendingUp, 
   ShieldCheck,
-  RefreshCw
+  RefreshCw,
+  Users,
+  Layers,
+  Palette
 } from 'lucide-react';
 
 export default function CostEstimator({ onOpenProposal }) {
-  // Web Type
-  const [webType, setWebType] = useState('react-site'); // none, landing-page, react-site, shopify
-  // Video quantity
-  const [videoCount, setVideoCount] = useState(8); // 0, 4, 8, 16
-  // Ad Channels
-  const [adChannels, setAdChannels] = useState('both'); // none, meta, google, both
-  // Add-ons
-  const [includeSeo, setIncludeSeo] = useState(true);
-  const [include3D, setInclude3D] = useState(false);
+  // 1. Tech & Web Architecture
+  const [webType, setWebType] = useState('standard-site'); // none, basic-site (30k), standard-site (1.2L), premium-app (2.5L)
+  
+  // 2. Video Production Tier
+  const [videoTier, setVideoTier] = useState('standard'); // none, basic (32k), standard (1.02L), premium (5.03L)
 
-  // Dynamic calculation
+  // 3. Social Media Management Tier
+  const [smmTier, setSmmTier] = useState('standard'); // none, basic (15k), standard (25k), premium (40k)
+
+  // 4. Paid Ads Management
+  const [adChannels, setAdChannels] = useState('meta'); // none, meta (+30k), google (+30k), both (+50k)
+
+  // 5. Add-ons
+  const [influencerPlan, setInfluencerPlan] = useState('none'); // none, seeding (45k), growth (1.2L)
+  const [includeBranding, setIncludeBranding] = useState(false); // +1.2L
+  const [includeEventBranding, setIncludeEventBranding] = useState(false); // +2.5L
+  const [includeGraphicDesign, setIncludeGraphicDesign] = useState(false); // +18,999
+
+  // Dynamic calculation based on official rate cards
   const calculation = useMemo(() => {
-    // 1. One-time Tech Build
-    let oneTimeLow = 0;
-    let oneTimeHigh = 0;
+    // A. One-Time Projects (Tech, Video, Brand Identity, Event Branding)
+    let oneTime = 0;
 
-    if (webType === 'landing-page') {
-      oneTimeLow = 25000;
-      oneTimeHigh = 35000;
-    } else if (webType === 'react-site') {
-      oneTimeLow = 55000;
-      oneTimeHigh = 85000;
-    } else if (webType === 'shopify') {
-      oneTimeLow = 65000;
-      oneTimeHigh = 95000;
-    }
+    // Tech
+    if (webType === 'basic-site') oneTime += 30000;
+    else if (webType === 'standard-site') oneTime += 120000;
+    else if (webType === 'premium-app') oneTime += 250000;
 
-    if (include3D) {
-      oneTimeLow += 25000;
-      oneTimeHigh += 40000;
-    }
+    // Video Production Packages
+    if (videoTier === 'basic') oneTime += 32000;
+    else if (videoTier === 'standard') oneTime += 102000;
+    else if (videoTier === 'premium') oneTime += 503000;
 
-    // 2. Monthly Creative & Media Retainer
-    let monthlyLow = 0;
-    let monthlyHigh = 0;
+    // Branding / Event Add-ons
+    if (includeBranding) oneTime += 120000;
+    if (includeEventBranding) oneTime += 250000;
 
-    // Videos
-    if (videoCount === 4) {
-      monthlyLow += 25000;
-      monthlyHigh += 35000;
-    } else if (videoCount === 8) {
-      monthlyLow += 45000;
-      monthlyHigh += 60000;
-    } else if (videoCount === 16) {
-      monthlyLow += 75000;
-      monthlyHigh += 105000;
-    }
+    // Influencer Campaign Sprints (Per sprint)
+    if (influencerPlan === 'seeding') oneTime += 45000;
+    else if (influencerPlan === 'growth') oneTime += 120000;
 
-    // Ads
-    if (adChannels === 'meta' || adChannels === 'google') {
-      monthlyLow += 30000;
-      monthlyHigh += 40000;
-    } else if (adChannels === 'both') {
-      monthlyLow += 50000;
-      monthlyHigh += 65000;
-    }
+    // B. Monthly Ongoing Retainers (Social Media, Graphic Design, Ads)
+    let monthly = 0;
 
-    // SEO
-    if (includeSeo) {
-      monthlyLow += 25000;
-      monthlyHigh += 35000;
-    }
+    // SMM
+    if (smmTier === 'basic') monthly += 14999;
+    else if (smmTier === 'standard') monthly += 24999;
+    else if (smmTier === 'premium') monthly += 39999;
 
-    // All-in-one unified discount (bundle discount ~15%)
-    if (webType !== 'none' && videoCount > 0 && adChannels !== 'none') {
-      monthlyLow = Math.round((monthlyLow * 0.85) / 1000) * 1000;
-      monthlyHigh = Math.round((monthlyHigh * 0.85) / 1000) * 1000;
+    // Graphic Design Retainer
+    if (includeGraphicDesign) monthly += 18999;
+
+    // Paid Ads Management
+    if (adChannels === 'meta' || adChannels === 'google') monthly += 30000;
+    else if (adChannels === 'both') monthly += 50000;
+
+    // Consolidated bundle discount (~10-15% if bundling multiple services)
+    let discount = 0;
+    if (oneTime > 50000 && monthly > 30000) {
+      discount = Math.round((monthly * 0.15) / 100) * 100;
     }
 
     return {
-      oneTimeLow,
-      oneTimeHigh,
-      monthlyLow,
-      monthlyHigh
+      oneTime,
+      monthly: monthly - discount,
+      discount
     };
-  }, [webType, videoCount, adChannels, includeSeo, include3D]);
+  }, [webType, videoTier, smmTier, adChannels, influencerPlan, includeBranding, includeEventBranding, includeGraphicDesign]);
 
   const handleApply = () => {
     if (onOpenProposal) {
@@ -99,19 +94,19 @@ export default function CostEstimator({ onOpenProposal }) {
     <div className="bg-obsidian-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden">
       
       {/* Background Glow */}
-      <div className="absolute -top-24 -right-24 w-80 h-80 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -top-24 -right-24 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
       {/* Title Header */}
       <div className="max-w-3xl mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20 mb-3">
           <Calculator className="w-3.5 h-3.5" />
-          <span>Interactive Investment Calculator</span>
+          <span>Interactive Rate Card Calculator</span>
         </div>
         <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Website & Ad Budget Estimator
+          Live Service Budget & Retainer Estimator
         </h3>
         <p className="text-sm text-zinc-400 mt-1">
-          Customize your required tech stack, video volume, and ad channels to see an instant, transparent ballpark.
+          Select your required web tier, video volume, social media management, influencer campaigns, and ads to calculate your exact investment.
         </p>
       </div>
 
@@ -120,18 +115,21 @@ export default function CostEstimator({ onOpenProposal }) {
         {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           
-          {/* 1. Website / Tech Architecture */}
+          {/* 1. Tech & Web Architecture */}
           <div>
-            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5 text-brand-400" />
-              <span>1. Website & Tech Architecture</span>
+            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <Code2 className="w-3.5 h-3.5 text-brand-400" />
+                1. Web & Tech Architecture
+              </span>
+              <span className="text-[11px] text-zinc-400">Official Tech Rate Card</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { id: 'none', label: 'Existing Site', sub: 'No web build' },
-                { id: 'landing-page', label: 'Landing Page', sub: 'CRO 1-Page Funnel' },
-                { id: 'react-site', label: 'React Web App', sub: '5-10 Pages Bespoke' },
-                { id: 'shopify', label: 'Shopify Store', sub: '1-Click Checkout' }
+                { id: 'none', label: 'No Web Build', price: '₹0', sub: 'Existing Site' },
+                { id: 'basic-site', label: 'Basic Web', price: '₹30,000', sub: '1-5 Page Responsive' },
+                { id: 'standard-site', label: 'Standard Web', price: '₹1,20,000', sub: 'Up to 15p + E-Com' },
+                { id: 'premium-app', label: 'Premium App', price: '₹2,50,000', sub: 'Custom SaaS & APIs' }
               ].map(item => (
                 <button
                   key={item.id}
@@ -139,59 +137,133 @@ export default function CostEstimator({ onOpenProposal }) {
                   onClick={() => setWebType(item.id)}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     webType === item.id 
-                      ? 'bg-brand-600/20 border-brand-500 text-white shadow-sm' 
+                      ? 'bg-red-600/20 border-red-500 text-white shadow-sm' 
                       : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
                   }`}
                 >
                   <p className="text-xs font-bold text-white">{item.label}</p>
-                  <p className="text-[10px] text-zinc-400 mt-0.5">{item.sub}</p>
+                  <p className="text-[11px] font-mono text-red-400 mt-0.5">{item.price}</p>
+                  <p className="text-[10px] text-zinc-400">{item.sub}</p>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* 2. Monthly Ad Videos & Reels */}
+          {/* 2. Video Production Packages */}
           <div>
-            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center gap-1.5">
-              <Film className="w-3.5 h-3.5 text-amber-400" />
-              <span>2. Monthly Video Reels & UGC Creatives</span>
+            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <Film className="w-3.5 h-3.5 text-amber-400" />
+                2. Video Production & Shoots
+              </span>
+              <span className="text-[11px] text-zinc-400">Official Video Rate Card</span>
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { count: 0, label: '0 Videos', sub: 'Client provides' },
-                { count: 4, label: '4 Videos', sub: '1 / week' },
-                { count: 8, label: '8 Videos', sub: '2 / week' },
-                { count: 16, label: '16 Videos', sub: 'Full Studio Batch' }
+                { id: 'none', label: 'No Videos', price: '₹0', sub: 'Client provides' },
+                { id: 'basic', label: 'Basic (8 Vids)', price: '₹32,000', sub: 'Presentation Vids' },
+                { id: 'standard', label: 'Standard (14 Vids)', price: '₹1,02,000', sub: '12 Pres. + 2 Creative' },
+                { id: 'premium', label: 'Premium (19 Vids)', price: '₹5,03,000', sub: '16 Pres. + 3 Cinema' }
               ].map(item => (
                 <button
-                  key={item.count}
+                  key={item.id}
                   type="button"
-                  onClick={() => setVideoCount(item.count)}
-                  className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
-                    videoCount === item.count 
+                  onClick={() => setVideoTier(item.id)}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    videoTier === item.id 
                       ? 'bg-amber-500/20 border-amber-500 text-white shadow-sm' 
                       : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
                   }`}
                 >
                   <p className="text-xs font-bold text-white">{item.label}</p>
-                  <p className="text-[10px] text-zinc-400 mt-0.5">{item.sub}</p>
+                  <p className="text-[11px] font-mono text-amber-400 mt-0.5">{item.price}</p>
+                  <p className="text-[10px] text-zinc-400">{item.sub}</p>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* 3. Paid Ads Channels */}
+          {/* 3. Social Media Management Retainer */}
           <div>
-            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-              <span>3. Paid Advertising Management</span>
+            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+                3. Social Media Management (Monthly)
+              </span>
+              <span className="text-[11px] text-zinc-400">Official SMM Rate Card</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { id: 'none', label: 'None', sub: 'Organic only' },
-                { id: 'meta', label: 'Meta Ads', sub: 'FB & Instagram' },
-                { id: 'google', label: 'Google Ads', sub: 'Search & PMax' },
-                { id: 'both', label: 'Both Channels', sub: 'Full Synergy' }
+                { id: 'none', label: 'None', price: '₹0', sub: 'No monthly SMM' },
+                { id: 'basic', label: 'Basic SMM', price: '₹14,999/mo', sub: '1 Platform • 12 Posts' },
+                { id: 'standard', label: 'Standard SMM', price: '₹24,999/mo', sub: '2 Platforms • 16 Posts' },
+                { id: 'premium', label: 'Premium SMM', price: '₹39,999/mo', sub: '4 Platforms + Influencer' }
+              ].map(item => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSmmTier(item.id)}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    smmTier === item.id 
+                      ? 'bg-emerald-500/20 border-emerald-500 text-white shadow-sm' 
+                      : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                  }`}
+                >
+                  <p className="text-xs font-bold text-white">{item.label}</p>
+                  <p className="text-[11px] font-mono text-emerald-400 mt-0.5">{item.price}</p>
+                  <p className="text-[10px] text-zinc-400">{item.sub}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Influencer Marketing Sprints */}
+          <div>
+            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-red-400" />
+                4. Influencer Marketing Sprints
+              </span>
+              <span className="text-[11px] text-red-400 font-bold">New Capability</span>
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {[
+                { id: 'none', label: 'No Influencer Campaign', price: '₹0', sub: 'Organic & paid ads only' },
+                { id: 'seeding', label: 'Starter Seeding Sprint', price: '₹45,000', sub: '10–12 Micro Creators + UGC' },
+                { id: 'growth', label: 'Growth Collaboration', price: '₹1,20,000', sub: '25+ Creators + Whitelisted Ads' }
+              ].map(item => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setInfluencerPlan(item.id)}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    influencerPlan === item.id 
+                      ? 'bg-red-600/20 border-red-500 text-white shadow-sm' 
+                      : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                  }`}
+                >
+                  <p className="text-xs font-bold text-white">{item.label}</p>
+                  <p className="text-[11px] font-mono text-red-400 mt-0.5">{item.price}</p>
+                  <p className="text-[10px] text-zinc-400">{item.sub}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 5. Paid Ads Management */}
+          <div>
+            <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
+                5. Paid Advertising Management (Meta & Google)
+              </span>
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { id: 'none', label: 'None', sub: 'No media buying' },
+                { id: 'meta', label: 'Meta Ads', sub: '+₹30k/mo (FB & IG)' },
+                { id: 'google', label: 'Google Ads', sub: '+₹30k/mo (Search & PMax)' },
+                { id: 'both', label: 'Both Channels', sub: '+₹50k/mo (Full Funnel)' }
               ].map(item => (
                 <button
                   key={item.id}
@@ -199,7 +271,7 @@ export default function CostEstimator({ onOpenProposal }) {
                   onClick={() => setAdChannels(item.id)}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     adChannels === item.id 
-                      ? 'bg-emerald-500/20 border-emerald-500 text-white shadow-sm' 
+                      ? 'bg-blue-600/20 border-blue-500 text-white shadow-sm' 
                       : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
                   }`}
                 >
@@ -210,49 +282,72 @@ export default function CostEstimator({ onOpenProposal }) {
             </div>
           </div>
 
-          {/* 4. Strategic Add-ons */}
+          {/* 6. Strategic Specialized Add-ons */}
           <div>
             <label className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-2.5">
-              4. Strategic Add-ons
+              6. Additional Specialized Add-ons
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
                 type="button"
-                onClick={() => setIncludeSeo(!includeSeo)}
+                onClick={() => setIncludeBranding(!includeBranding)}
                 className={`p-3 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
-                  includeSeo 
-                    ? 'bg-brand-600/15 border-brand-500 text-white' 
+                  includeBranding 
+                    ? 'bg-red-600/15 border-red-500 text-white' 
                     : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
                 }`}
               >
                 <div>
-                  <p className="text-xs font-bold text-white">Technical & Local SEO</p>
-                  <p className="text-[10px] text-zinc-400">Google 3-Pack & organic ranking</p>
+                  <p className="text-xs font-bold text-white">Brand Identity System</p>
+                  <p className="text-[10px] text-red-400 font-mono">+₹1,20,000</p>
+                  <p className="text-[10px] text-zinc-400">Logo, guidelines & stationery</p>
                 </div>
                 <div className={`w-5 h-5 rounded-md flex items-center justify-center text-xs ${
-                  includeSeo ? 'bg-brand-500 text-white' : 'border border-zinc-700'
+                  includeBranding ? 'bg-red-600 text-white' : 'border border-zinc-700'
                 }`}>
-                  {includeSeo && <Check className="w-3 h-3" />}
+                  {includeBranding && <Check className="w-3 h-3" />}
                 </div>
               </button>
 
               <button
                 type="button"
-                onClick={() => setInclude3D(!include3D)}
+                onClick={() => setIncludeEventBranding(!includeEventBranding)}
                 className={`p-3 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
-                  include3D 
-                    ? 'bg-amber-500/15 border-amber-500 text-white' 
+                  includeEventBranding 
+                    ? 'bg-red-600/15 border-red-500 text-white' 
                     : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
                 }`}
               >
                 <div>
-                  <p className="text-xs font-bold text-white">3D Renders / CGI Stunt</p>
-                  <p className="text-[10px] text-zinc-400">Photoreal product or FOOH reel</p>
+                  <p className="text-xs font-bold text-white">Event Experience</p>
+                  <p className="text-[10px] text-red-400 font-mono">+₹2,50,000</p>
+                  <p className="text-[10px] text-zinc-400">Stage, LED graphics & 4K video</p>
                 </div>
                 <div className={`w-5 h-5 rounded-md flex items-center justify-center text-xs ${
-                  include3D ? 'bg-amber-500 text-white' : 'border border-zinc-700'
+                  includeEventBranding ? 'bg-red-600 text-white' : 'border border-zinc-700'
                 }`}>
-                  {include3D && <Check className="w-3 h-3" />}
+                  {includeEventBranding && <Check className="w-3 h-3" />}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIncludeGraphicDesign(!includeGraphicDesign)}
+                className={`p-3 rounded-xl border flex items-center justify-between transition-all cursor-pointer ${
+                  includeGraphicDesign 
+                    ? 'bg-red-600/15 border-red-500 text-white' 
+                    : 'bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                }`}
+              >
+                <div>
+                  <p className="text-xs font-bold text-white">Graphic Retainer</p>
+                  <p className="text-[10px] text-red-400 font-mono">+₹18,999/mo</p>
+                  <p className="text-[10px] text-zinc-400">Carousels, posters & pitch decks</p>
+                </div>
+                <div className={`w-5 h-5 rounded-md flex items-center justify-center text-xs ${
+                  includeGraphicDesign ? 'bg-red-600 text-white' : 'border border-zinc-700'
+                }`}>
+                  {includeGraphicDesign && <Check className="w-3 h-3" />}
                 </div>
               </button>
             </div>
@@ -260,88 +355,84 @@ export default function CostEstimator({ onOpenProposal }) {
 
         </div>
 
-        {/* Right Output Panel (5 cols) */}
-        <div className="lg:col-span-5 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-6 lg:p-7 space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
-            <span className="text-xs font-mono font-bold text-zinc-400 uppercase">
-              Live Ballpark Summary
+        {/* Right Summary Card (5 cols) */}
+        <div className="lg:col-span-5 bg-zinc-950 rounded-2xl border border-zinc-800 p-6 sm:p-7 space-y-6 lg:sticky lg:top-28">
+          
+          <div className="border-b border-zinc-800 pb-4">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-1">
+              Estimated Investment Breakdown
             </span>
-            <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              All-In-One Rate
-            </span>
+            <h4 className="text-lg font-bold text-white">Your Tailored Scope</h4>
           </div>
 
-          {/* One-Time Tech Build Estimate */}
-          <div className="space-y-1">
-            <span className="text-xs text-zinc-400 font-medium">One-Time Tech & Production Setup</span>
-            <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              {calculation.oneTimeLow > 0 ? (
-                <>
-                  ₹{calculation.oneTimeLow.toLocaleString('en-IN')} - ₹{calculation.oneTimeHigh.toLocaleString('en-IN')}
-                </>
-              ) : (
-                <span className="text-zinc-500 text-xl font-bold">₹0 (Using Existing Web)</span>
-              )}
+          {/* Breakdown Items */}
+          <div className="space-y-4 text-xs">
+            
+            {/* One-Time Tech & Video Capital */}
+            <div>
+              <div className="flex justify-between items-baseline mb-1">
+                <span className="text-zinc-400 font-medium">One-Time Project Investment:</span>
+                <span className="text-white font-mono font-bold text-sm">
+                  ₹{calculation.oneTime.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-400">
+                Covers custom code architecture, studio video shoots, branding, and influencer sprints.
+              </p>
             </div>
-            <p className="text-[11px] text-zinc-400">
-              Includes code ownership, QA speed testing, analytics, and 30-day warranty.
-            </p>
+
+            {/* Monthly Retainer */}
+            <div className="pt-3 border-t border-zinc-800">
+              <div className="flex justify-between items-baseline mb-1">
+                <span className="text-zinc-400 font-medium">Monthly Retainer:</span>
+                <span className="text-white font-mono font-bold text-sm">
+                  ₹{calculation.monthly.toLocaleString('en-IN')}/mo
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-400">
+                Covers monthly social media management, continuous graphic design, and paid ads scaling.
+              </p>
+            </div>
+
+            {/* Bundle Savings */}
+            {calculation.discount > 0 && (
+              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Consolidated Bundle Discount: <strong>₹{calculation.discount.toLocaleString('en-IN')}/mo off</strong> applied!</span>
+              </div>
+            )}
+
           </div>
 
-          {/* Monthly Growth Retainer Estimate */}
-          <div className="space-y-1 pt-4 border-t border-zinc-800/80">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-zinc-400 font-medium">Monthly Unified Retainer</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-brand-400">
-                15% Bundle Savings
+          {/* Total Highlight */}
+          <div className="p-4 rounded-xl bg-gradient-to-r from-red-600/15 via-rose-600/10 to-transparent border border-red-500/30">
+            <span className="text-[10px] uppercase font-bold text-red-400 tracking-wider block">
+              Combined Estimate
+            </span>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="text-2xl sm:text-3xl font-black text-white font-mono">
+                ₹{(calculation.oneTime + calculation.monthly).toLocaleString('en-IN')}
               </span>
+              <span className="text-xs text-zinc-400">Total first month</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-brand-400 tracking-tight">
-              {calculation.monthlyLow > 0 ? (
-                <>
-                  ₹{calculation.monthlyLow.toLocaleString('en-IN')} - ₹{calculation.monthlyHigh.toLocaleString('en-IN')}
-                  <span className="text-xs text-zinc-400 font-normal ml-1">/ month</span>
-                </>
-              ) : (
-                <span className="text-zinc-500 text-xl font-bold">₹0 / mo</span>
-              )}
-            </div>
-            <p className="text-[11px] text-zinc-400">
-              Covers creative video shoots, media buying, weekly sprints, and live reporting.
+            <p className="text-[11px] text-zinc-400 mt-1">
+              Includes full project kickoff + first month of active growth sprint.
             </p>
           </div>
 
-          {/* Key Inclusions checklist */}
-          <div className="space-y-2 pt-2 text-xs text-zinc-300">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Zero agency markups on your Google/Meta ad spend</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Full copyright and 100% source code / RAW file ownership</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Dedicated Bengaluru squad with weekly live syncs</span>
-            </div>
+          {/* CTA Action */}
+          <div className="space-y-3 pt-2">
+            <button
+              onClick={handleApply}
+              className="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Lock in This Scope with Free Proposal</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <p className="text-[10px] text-center text-zinc-400">
+              No spam. Direct review by a Bengaluru Senior Strategist within 4 business hours.
+            </p>
           </div>
-
-          {/* CTA Button */}
-          <button
-            type="button"
-            onClick={handleApply}
-            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 via-blue-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 shadow-xl shadow-brand-600/30 transition-all duration-200 active:scale-95 cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            <span>Lock In This Ballpark with a Proposal</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-
-          <p className="text-[10px] text-center text-zinc-400">
-            Final proposal is tailored to your exact industry, margins, and growth milestones.
-          </p>
 
         </div>
 

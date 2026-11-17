@@ -58,8 +58,32 @@ export default function Hero({ onOpenProposal }) {
 
             {/* Subheadline matching typography of reference */}
             <p className="text-base sm:text-lg text-slate-600 max-w-xl font-normal leading-relaxed mx-auto lg:mx-0">
-              We build, create, and grow brands under one roof—combining full-stack web developers, scriptwriters, graphic designers, video producers, and performance marketers.
+              We build, create, and grow brands under one roof—combining full-stack web developers, brand identity designers, cinema video crews, influencer marketing specialists, and performance media buyers.
             </p>
+
+            {/* Quick Service Capability Badges */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Tech & Web
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Video Production
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Social Media (SMM)
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                Influencer Marketing
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Experience Branding
+              </span>
+            </div>
 
             {/* Dual CTAs in Red Theme */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
