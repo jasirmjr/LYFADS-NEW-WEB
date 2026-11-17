@@ -24,11 +24,11 @@ export default function PackagesPage({ onOpenProposal }) {
   const categories = [
     { id: 'all-in-one', label: 'All-in-One Retainers', icon: Sparkles, badge: 'Popular' },
     { id: 'tech', label: 'Tech & Web Dev', icon: Code2, badge: 'Tailored Scope' },
-    { id: 'branding', label: 'Branding & Identity', icon: Palette, badge: 'From ₹1.2L' },
-    { id: 'experienceBranding', label: 'Experience & Events', icon: Layers, badge: 'From ₹2.5L' },
-    { id: 'videoProduction', label: 'Video Production', icon: Camera, badge: 'From ₹32K' },
+    { id: 'branding', label: 'Branding & Identity', icon: Palette, badge: 'Tailored Scope' },
+    { id: 'experienceBranding', label: 'Experience & Events', icon: Layers, badge: 'Tailored Scope' },
+    { id: 'videoProduction', label: 'Video Production', icon: Camera, badge: 'Tailored Scope' },
     { id: 'socialMedia', label: 'Social Media (SMM)', icon: Share2, badge: 'From ₹15K/mo' },
-    { id: 'graphicDesign', label: 'Graphic Design', icon: Film, badge: 'From ₹10K' },
+    { id: 'graphicDesign', label: 'Graphic Design', icon: Film, badge: 'Tailored Scope' },
     { id: 'influencerMarketing', label: 'Influencer Marketing', icon: Users, badge: 'New Service' }
   ];
 

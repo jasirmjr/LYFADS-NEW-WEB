@@ -132,46 +132,141 @@ export const servicesData = [
     slug: 'video-production',
     pillar: 'Create',
     pillarNumber: '02',
-    pillarTag: 'Film & Production',
-    title: 'Ad Film & Commercial Video Production',
-    shortDesc: 'Cinema-grade brand films, founder stories, and commercial ad shoots produced with in-house cinema cameras, lighting, and directors.',
-    h1: 'Commercial Video Production & Brand Film Agency Bengaluru',
-    tagline: 'High-Impact Brand Films & Commercials Shot with Cinema-Grade Gear',
-    startingPrice: '₹32,000',
-    duration: '1 - 3 Weeks',
-    heroBadge: 'In-House Sony FX3 / A7SIII Cinema Gear & Crew',
-    overview: 'Video is no longer optional—it is the single highest-performing asset in modern marketing. At LYF ADS, we do not hire freelance crews who do not understand your brand. Our in-house production crew includes scriptwriters, creative directors, cinematographers, sound engineers, and colorists based in Bengaluru. We conceptualize, script, shoot, and edit brand films that captivate audiences and establish market leadership.',
+    pillarTag: 'Video Production & Shoots',
+    title: 'Commercial & Social Video Production',
+    shortDesc: 'Cinema-grade brand films, 9:16 vertical presentation videos, creative commercials, and social reels produced with in-house cinema gear.',
+    h1: 'Commercial & Social Video Production Agency in Bengaluru',
+    tagline: 'High-Impact Brand Films, Commercials & Social Video Batches',
+    startingPrice: 'Tailored Scope',
+    duration: 'Batch Video Production',
+    heroBadge: 'Presentation Videos • Creative Commercials',
+    overview: 'Video is the highest-converting asset in modern digital marketing. At LYF ADS, our in-house Bengaluru video squad operates professional cinema gear (Sony FX3/Cinema Line, Aputure lighting, DJI stabilization, Rode audio) to produce high-performing video batches. From educational presentation videos without models to high-concept creative commercial shoots with casting and styling, every project is delivered ad-ready for 9:16 Reels/Shorts and 16:9 widescreen formats.',
     deliverables: [
-      'Pre-production: Creative concepting, scriptwriting, and detailed storyboard decks',
-      'Location scouting, studio booking, professional actors & voice-over casting',
-      'Full shoot day with in-house cinema cameras (Sony FX3/A7SIII, G-Master lenses)',
-      'Cinema lighting grids (Aputure), gimbal stabilization (DJI Ronin), and Rode wireless audio',
-      'Post-production: DaVinci Resolve color grading, sound design & SFX, motion graphics',
-      'Delivery in multiple aspect ratios (16:9 for YouTube/Web, 9:16 for Reels/Shorts, 1:1 for Feeds)',
-      'Commercial broadcast and digital licensing rights included'
+      'Presentation & educational videos (without model)',
+      'High-impact creative commercial videos & ad reels',
+      'In-house cinema camera gear, studio lighting & wireless audio',
+      'DaVinci Resolve color grading, motion graphics & sound design',
+      'Lower thirds, brand logo animation & subtitle integration',
+      'Multi-format export: 9:16 vertical (Reels/Shorts) & 16:9 widescreen (Web/YouTube)',
+      'Full digital and commercial usage rights included'
     ],
     inHouseTeamExecution: {
-      summary: 'Led by seasoned film school graduates and ad directors under one roof.',
+      summary: 'Handled 100% in-house by our Bengaluru cinema crew, scriptwriters, and colorists.',
       roles: [
-        { role: 'Scriptwriters & Concept Directors', contribution: 'Turn technical business concepts into emotionally resonant, viral-worthy storylines.' },
-        { role: 'Directors of Photography (DP)', contribution: 'Master lighting, framing, and camera movement to deliver million-dollar production value.' },
-        { role: 'Post-Production Colorists & Editors', contribution: 'Pace the cut for maximum watch time, color grade in DaVinci, and layer spatial audio.' }
+        { role: 'Scriptwriters & Concept Directors', contribution: 'Craft value proposition hooks, storylines, and video pacing tailored to viewer retention.' },
+        { role: 'Cinematographers & Lighting Crew', contribution: 'Operate cinema cameras, studio lighting grids, and professional audio setups.' },
+        { role: 'DaVinci Colorists & Motion Editors', contribution: 'Edit cuts, layer sound effects, animate graphics, and grade footage for theatrical impact.' }
       ]
     },
     techStack: ['Sony FX3 / A7S III', 'Aputure Lighting', 'DJI Ronin RS3', 'DaVinci Resolve Studio', 'Premiere Pro', 'Rode Wireless Pro'],
     relatedCaseStudyId: 'zenith-luxury-residences',
     faqs: [
       {
-        q: 'Do you handle the entire shoot or do we need to provide the actors and location?',
-        a: 'We handle everything from start to finish—casting professional actors, booking rental studios or outdoor locations in Bengaluru, arranging hair/makeup, and securing permissions.'
+        q: 'What types of videos are included in video production batches?',
+        a: 'Our production packages span presentation and educational videos (without model) up to full-scale creative commercial shoots featuring professional actors, studio lighting, and cinema cameras.'
       },
       {
-        q: 'Can you shoot on location at our Bengaluru office or factory?',
-        a: 'Absolutely! Our mobile cinema package is designed to shoot on-site at offices, hospitals, manufacturing units, luxury residences, and retail outlets across South India.'
+        q: 'What aspect ratios do you deliver?',
+        a: 'We deliver all video assets optimized for your distribution channels, including 9:16 vertical (Instagram Reels, TikTok, YouTube Shorts) and 16:9 horizontal (Websites, YouTube, TV).'
       },
       {
-        q: 'How many revisions are included in the post-production phase?',
-        a: 'We provide two comprehensive rounds of revisions on rough cuts and fine cuts, ensuring the final film matches your exact vision.'
+        q: 'Can you shoot at our Bengaluru office, studio, or factory?',
+        a: 'Yes, our mobile cinema crew shoots on-location at offices, studios, manufacturing facilities, luxury residences, and retail spaces across South India.'
+      }
+    ]
+  },
+  {
+    slug: 'brand-identity',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Brand Strategy & Identity',
+    title: 'Brand Identity & Strategy',
+    shortDesc: 'Complete visual identity systems, bespoke logos, brand strategy, typography hierarchy, corporate stationery, and packaging direction.',
+    h1: 'Brand Identity & Strategy Agency in Bengaluru',
+    tagline: 'Distinctive Brand Identities Engineered for Authority and Customer Loyalty',
+    startingPrice: 'Tailored Scope',
+    duration: 'Brand Identity Sprint',
+    heroBadge: 'Logo • Brand Book • Packaging Direction',
+    overview: 'A brand is not just a logo; it is the visual and strategic anchor of everything your business does. At LYF ADS, our branding studio creates complete identity systems that position you for market leadership. From bespoke primary and secondary logos to typography hierarchy, corporate stationery, company profiles, brand voice frameworks, and full guideline books, our deliverables ensure total visual consistency across digital, physical, and packaging touchpoints.',
+    deliverables: [
+      'Bespoke primary & secondary logo design with vector master assets',
+      'Brand colour palette specification & typography hierarchy guide',
+      'Corporate stationery (business cards, letterhead, corporate envelopes)',
+      'Comprehensive company profile design (PDF & print-ready)',
+      'Brand strategy, target audience analysis & market positioning',
+      'Brand voice, messaging framework & storytelling guide',
+      'Brand pattern and custom illustration system',
+      'Complete Brand Guideline Book (digital system & print-ready)',
+      'Product and packaging design direction',
+      'Website digital brand experience & social media visual direction'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Crafted by our senior brand strategists and visual identity designers in Bengaluru.',
+      roles: [
+        { role: 'Brand Strategists', contribution: 'Define unique value proposition, customer personas, brand voice, and competitive positioning.' },
+        { role: 'Identity Designers', contribution: 'Develop bespoke logo marks, typography pairings, grid structures, and color systems in Figma.' },
+        { role: 'Creative Copywriters', contribution: 'Formulate mission, tagline, brand ethos, and voice guidelines.' },
+        { role: 'Packaging Designers', contribution: 'Produce print-ready die-lines, box concepts, and physical label prototypes.' }
+      ]
+    },
+    techStack: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Blender', 'InDesign'],
+    relatedCaseStudyId: 'kavya-organics',
+    faqs: [
+      {
+        q: 'What deliverables are included in our branding sprints?',
+        a: 'Deliverables range from core essentials (logo, color palette, typography hierarchy, basic guidelines) to comprehensive enterprise brand systems including corporate stationery, company profiles, packaging design direction, and complete 100+ page Brand Guideline books.'
+      },
+      {
+        q: 'How long does a brand identity sprint take?',
+        a: 'Our structured branding sprints typically run from 2 to 4 weeks across discovery, concept design, revision rounds, and final asset packaging.'
+      }
+    ]
+  },
+  {
+    slug: 'graphic-design',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Visual Communications',
+    title: 'Graphic Design & Creative Retainers',
+    shortDesc: 'High-impact social media creatives, promotional posters, multi-slide carousels, marketing collateral, brochures, and motion posters.',
+    h1: 'Graphic Design & Creative Retainers Agency in Bengaluru',
+    tagline: 'High-Velocity Graphic Design for Ambitious Growing Brands',
+    startingPrice: 'Tailored Scope',
+    duration: 'Monthly / Sprint Retainer',
+    heroBadge: 'Social Posters • Carousels • Ad Creatives',
+    overview: 'Your brand needs fresh, scroll-stopping graphics every single week to build authority and drive conversions. From high-converting carousel ads and promotional posters to investor pitch decks, corporate brochures, festival announcements, and animated motion posters, our in-house design squad delivers polished, on-brand creative collateral with rapid turnaround times.',
+    deliverables: [
+      'Social media posters & festival/occasional greeting creatives',
+      'Promotional posters, marketing banners & flyers',
+      'High-converting ad designs optimized for click-through rates',
+      'Multi-slide carousel designs & promotional campaign graphics',
+      'Corporate presentations, pitch decks & brochures/catalogs',
+      'Advanced photo manipulation and composite image retouching',
+      'Motion posters & animated social graphics',
+      'Visual campaign consistency with sprint revision cycles'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Dedicated graphic designers and visual artists working directly with your team.',
+      roles: [
+        { role: 'Senior Graphic Designers', contribution: 'Create pixel-perfect advertising layouts, carousels, and promotional campaign assets.' },
+        { role: 'Motion Graphic Artists', contribution: 'Animate static graphics into dynamic motion posters and animated story cards.' },
+        { role: 'Presentation Specialists', contribution: 'Design high-converting corporate pitch decks, sales collateral, and PDF catalogs.' }
+      ]
+    },
+    techStack: ['Adobe Photoshop', 'Adobe Illustrator', 'Figma', 'Adobe After Effects', 'Canva Pro'],
+    relatedCaseStudyId: 'prime-properties',
+    faqs: [
+      {
+        q: 'What graphic design deliverables are covered?',
+        a: 'Everything from social media posters, promo banners, and festival announcements to creative ad sets, multi-page carousels, brochures, corporate pitch decks, and animated motion posters.'
+      },
+      {
+        q: 'What is the turnaround time for graphic assets?',
+        a: 'Standard social posts and banners are delivered within 24 to 48 hours. Pitch decks, catalogs, and motion posters take 3 to 5 business days.'
+      },
+      {
+        q: 'Are source files included?',
+        a: 'Yes. All completed designs include open Figma links or layered Photoshop/Illustrator source files along with export-ready PNGs and PDFs.'
       }
     ]
   },
@@ -184,7 +279,7 @@ export const servicesData = [
     shortDesc: 'Scroll-stopping Instagram Reels, TikTok-style UGC videos, and static ad sets engineered to win on Meta and YouTube.',
     h1: 'Performance Ad Creatives & Viral Reels Agency in Bengaluru',
     tagline: 'Creatives Engineered to Stop the Scroll & Lower Your Customer Acquisition Cost',
-    startingPrice: '₹35,000',
+    startingPrice: 'Tailored Scope',
     duration: 'Monthly Batches (7-10 Days)',
     heroBadge: 'Over 2,400+ Ad Creatives Tested',
     overview: 'Creative fatigue is the number one reason Meta ad performance degrades. In 2026, targeting is broad—creative IS the targeting. LYF ADS produces high-frequency, performance-driven ad creatives: authentic UGC-style testimonial videos, hook-heavy Reels, dynamic product 3D teasers, and high-CTR static carousels. We film in monthly sprints so your ad account is always replenished with fresh winners.',
@@ -227,7 +322,7 @@ export const servicesData = [
     shortDesc: 'Hyper-realistic 3D product renders, CGI VFX breakdown reels, and generative AI visual assets that elevate your brand prestige.',
     h1: '3D Product Visualization & AI Commercials in Bengaluru',
     tagline: 'Cutting-Edge 3D Renders and AI Workflows That Defy Budget Limits',
-    startingPrice: '₹40,000',
+    startingPrice: 'Tailored Scope',
     duration: '10 - 20 Days',
     heroBadge: 'Photorealistic CGI & Generative AI Pipeline',
     overview: 'Want to showcase a luxury architectural property before it is built? Need an explosive 3D product breakdown showing internal engineering? LYF ADS harnesses Blender, Cinema4D, Unreal Engine, and cutting-edge generative AI models to build visual experiences that are physically impossible or prohibitively expensive with conventional film cameras.',
@@ -258,6 +353,52 @@ export const servicesData = [
       {
         q: 'What is a FOOH (Fake Out-Of-Home) CGI campaign?',
         a: 'It is a viral social video blending real Bengaluru landmarks (like MG Road or Vidhana Soudha) with hyper-realistic 3D CGI spectacles to drive massive organic PR and shares.'
+      }
+    ]
+  },
+  {
+    slug: 'experience-branding',
+    pillar: 'Create',
+    pillarNumber: '02',
+    pillarTag: 'Event Branding & Production',
+    title: 'Experience Branding & Event Production',
+    shortDesc: 'Turn corporate events, summits, product launches, and expos into unforgettable brand experiences with 3D stages, LED graphics, and 4-camera video.',
+    h1: 'Event Experience Branding & Production in Bengaluru',
+    tagline: 'End-to-End Event Visual Identity, 3D Stages, LED Graphics & 4K Multi-Camera Shoots',
+    startingPrice: 'Tailored Scope',
+    duration: 'Per Event Scope',
+    heroBadge: 'Full 4-Camera Crew & 3D Stages',
+    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
+    deliverables: [
+      'Event logo, visual identity, colour palette & typography',
+      'Premium stage backdrop & 3D branding concepts',
+      'Stage & LED screen running graphics and ambient animations',
+      'Registration counter, entrance branding, and directional signages',
+      'Photobooth, selfie zones, delegate badges, lanyards, certificates & invitations',
+      'Sponsor branding integration & event kits/merchandise design',
+      'Full event video capturing (4-camera 4K team) + photo coverage (2 photographers)',
+      'Same-day highlight videos & on-the-spot social media recap reels',
+      'On-site branding supervision & fabrication coordination'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Orchestrated on-site by our Bengaluru event production, 3D design, and cinema crew.',
+      roles: [
+        { role: '3D Stage Architects', contribution: 'Render photorealistic 3D stage designs, LED wall animations, and venue floor plans.' },
+        { role: 'Event Production Directors', contribution: 'Coordinate fabrication, lighting rigs, on-site branding placement, and timeline execution.' },
+        { role: 'Cinematography Crew', contribution: 'Deploy 4 cinema cameras, gimbals, audio setups, and dedicated event photographers.' },
+        { role: 'On-Site Rapid Editors', contribution: 'Cut and publish same-day highlight videos and viral recap reels for instant PR impact.' }
+      ]
+    },
+    techStack: ['Sony FX3 / FX6', 'Blender 3D', 'Adobe Premiere Pro', 'Resolume Arena', 'DaVinci Resolve'],
+    relatedCaseStudyId: 'nexgen-summit',
+    faqs: [
+      {
+        q: 'Do you provide same-day highlight videos for social media?',
+        a: 'Yes! Our on-site rapid editing desk delivers short-form highlight reels within 2–4 hours of the sessions so you can publish while the event is live.'
+      },
+      {
+        q: 'Do you handle physical fabrication or only digital designs?',
+        a: 'We deliver print-ready mechanicals, supervise local fabricators, and provide on-site quality control to ensure colors and finishes match specifications exactly.'
       }
     ]
   },
@@ -487,148 +628,6 @@ export const servicesData = [
         a: 'Yes. From packaging and courier dispatch across Bengaluru and India to follow-up and delivery confirmation, our team manages the entire physical workflow.'
       }
     ]
-  },
-
-  // --- BRAND IDENTITY & STRATEGY (CREATE) ---
-  {
-    slug: 'brand-identity',
-    pillar: 'Create',
-    pillarNumber: '02',
-    pillarTag: 'Brand Strategy & Identity',
-    title: 'Brand Identity & Strategy',
-    shortDesc: 'Complete visual identity systems, bespoke logos, brand voice guidelines, typography, stationery, and packaging design direction.',
-    h1: 'Brand Identity & Strategy Agency in Bengaluru',
-    tagline: 'Distinctive Brand Identities Engineered for Authority and Customer Loyalty',
-    startingPrice: '₹1,20,000',
-    duration: '3 - 5 Weeks',
-    heroBadge: '100% Bespoke Design System',
-    overview: 'A brand is not just a logo; it is the emotional and visual anchor of everything your business does. At LYF ADS, our branding studio creates comprehensive identity systems that differentiate you from competitors and connect with modern Indian consumers. From core positioning and typography to full guideline books and product packaging direction, we build brand systems that scale seamlessly across digital and physical touchpoints.',
-    deliverables: [
-      'Bespoke primary, secondary, and badge logo design with vector master assets',
-      'Comprehensive brand colour palette specification, psychology & typography hierarchy',
-      'Brand strategy, target audience analysis & competitive market positioning',
-      'Brand voice, messaging framework & storytelling narrative guide',
-      'Custom brand pattern, iconography & illustration design system',
-      'Complete Brand Guideline Book (print-ready PDF & digital Figma system)',
-      'Corporate stationery design (business cards, letterhead, corporate envelopes)',
-      'Social media visual direction & starter template kit (Instagram, LinkedIn)',
-      'Product and packaging design direction (retail boxes, pouches, labels)'
-    ],
-    inHouseTeamExecution: {
-      summary: 'Crafted by our senior brand strategists and visual identity designers in Bengaluru.',
-      roles: [
-        { role: 'Brand Strategists', contribution: 'Define unique value proposition, customer personas, tone of voice, and competitive white-space.' },
-        { role: 'Identity Designers', contribution: 'Develop custom logo marks, typography pairings, grid structures, and color systems in Figma.' },
-        { role: 'Creative Copywriters', contribution: 'Formulate mission, tagline, brand ethos, and voice guidelines.' },
-        { role: 'Packaging Designers', contribution: 'Produce print-ready die-lines, box concepts, and physical label prototypes.' }
-      ]
-    },
-    techStack: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Blender', 'InDesign'],
-    relatedCaseStudyId: 'kavya-organics',
-    faqs: [
-      {
-        q: 'What deliverables are included in the Brand Identity package?',
-        a: 'You receive vector logo assets (.AI, .SVG, .PNG), font licenses/specifications, a complete Brand Guideline PDF, print-ready corporate stationery, and social media template files.'
-      },
-      {
-        q: 'How long does the branding process take?',
-        a: 'Our standard branding sprint takes 3 to 4 weeks across three phases: Discovery & Strategy, Concept Exploration, and System Finalization & Asset Delivery.'
-      }
-    ]
-  },
-
-  // --- EXPERIENCE BRANDING & EVENTS (CREATE) ---
-  {
-    slug: 'experience-branding',
-    pillar: 'Create',
-    pillarNumber: '02',
-    pillarTag: 'Event Branding & Production',
-    title: 'Experience Branding & Event Production',
-    shortDesc: 'Turn corporate events, summits, product launches, and expos into unforgettable brand experiences with 3D stages, LED graphics, and 4-camera video.',
-    h1: 'Event Experience Branding & Production in Bengaluru',
-    tagline: 'End-to-End Event Visual Identity, 3D Stages, LED Graphics & 4K Multi-Camera Shoots',
-    startingPrice: '₹2,50,000',
-    duration: 'Per Event Scope',
-    heroBadge: 'Full 4-Camera Crew & 3D Stages',
-    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
-    deliverables: [
-      'Event logo, visual identity, colour palette & typography',
-      'Premium stage backdrop & 3D branding concepts',
-      'Stage & LED screen running graphics and ambient animations',
-      'Registration counter, entrance branding, and directional signages',
-      'Photobooth, selfie zones, delegate badges, lanyards, certificates & invitations',
-      'Sponsor branding integration & event kits/merchandise design',
-      'Full event video capturing (4-camera 4K team) + photo coverage (2 photographers)',
-      'Same-day highlight videos & on-the-spot social media recap reels',
-      'On-site branding supervision & fabrication coordination'
-    ],
-    inHouseTeamExecution: {
-      summary: 'Orchestrated on-site by our Bengaluru event production, 3D design, and cinema crew.',
-      roles: [
-        { role: '3D Stage Architects', contribution: 'Render photorealistic 3D stage designs, LED wall animations, and venue floor plans.' },
-        { role: 'Event Production Directors', contribution: 'Coordinate fabrication, lighting rigs, on-site branding placement, and timeline execution.' },
-        { role: 'Cinematography Crew', contribution: 'Deploy 4 cinema cameras, gimbals, audio setups, and dedicated event photographers.' },
-        { role: 'On-Site Rapid Editors', contribution: 'Cut and publish same-day highlight videos and viral recap reels for instant PR impact.' }
-      ]
-    },
-    techStack: ['Sony FX3 / FX6', 'Blender 3D', 'Adobe Premiere Pro', 'Resolume Arena', 'DaVinci Resolve'],
-    relatedCaseStudyId: 'nexgen-summit',
-    faqs: [
-      {
-        q: 'Do you provide same-day highlight videos for social media?',
-        a: 'Yes! Our on-site rapid editing desk delivers short-form highlight reels within 2–4 hours of the sessions so you can publish while the event is live.'
-      },
-      {
-        q: 'Do you handle physical fabrication or only digital designs?',
-        a: 'We deliver print-ready mechanicals, supervise local fabricators, and provide on-site quality control to ensure colors and finishes match specifications exactly.'
-      }
-    ]
-  },
-
-  // --- GRAPHIC DESIGN (CREATE) ---
-  {
-    slug: 'graphic-design',
-    pillar: 'Create',
-    pillarNumber: '02',
-    pillarTag: 'Visual Communications',
-    title: 'Graphic Design & Creative Retainers',
-    shortDesc: 'High-impact social media creatives, promotional posters, brochures, pitch decks, motion graphics, and marketing collateral with rapid turnaround.',
-    h1: 'Graphic Design Agency in Bengaluru',
-    tagline: 'High-Velocity Graphic Design for Ambitious Bengaluru Brands',
-    startingPrice: '₹9,999',
-    duration: 'Monthly / Sprint',
-    heroBadge: 'Fast 24-48hr Creative Turnaround',
-    overview: 'Your brand needs fresh, scroll-stopping graphics every single week to stay top of mind. From high-converting carousel ads and promotional posters to investor pitch decks, corporate brochures, and festival announcements, our in-house design squad delivers polished, on-brand creative collateral with rapid 24 to 48-hour turnarounds.',
-    deliverables: [
-      '8 to 16 Social media post & carousel creatives per month',
-      '2 to 6 High-impact promotional posters & banners',
-      'Festival, occasional & holiday greeting creatives',
-      'Creative ad designs optimized for high click-through rates (CTR)',
-      'Corporate presentations, pitch decks & brochures/catalogs',
-      'Advanced photo manipulation and composite image retouching',
-      'Motion posters & animated social graphics',
-      'Complete visual campaign consistency with flexible revisions'
-    ],
-    inHouseTeamExecution: {
-      summary: 'Dedicated graphic designers working directly in your brand Slack/WhatsApp squad.',
-      roles: [
-        { role: 'Senior Graphic Designers', contribution: 'Create pixel-perfect advertising layouts, carousels, and promotional campaign assets.' },
-        { role: 'Motion Graphic Artists', contribution: 'Animate static graphics into dynamic motion posters and animated story cards.' },
-        { role: 'Presentation Specialists', contribution: 'Design high-converting corporate pitch decks, sales collateral, and PDF catalogs.' }
-      ]
-    },
-    techStack: ['Adobe Photoshop', 'Adobe Illustrator', 'Figma', 'Adobe After Effects', 'Canva Pro'],
-    relatedCaseStudyId: 'prime-properties',
-    faqs: [
-      {
-        q: 'What is the typical turnaround time for graphic designs?',
-        a: 'Standard social media graphics and promo banners are delivered within 24 to 48 hours. Complex pitch decks and brochures take 3 to 5 business days.'
-      },
-      {
-        q: 'Are source files included?',
-        a: 'Yes. All completed designs include open Figma links or layered Photoshop/Illustrator source files along with export-ready PNGs and PDFs.'
-      }
-    ]
   }
 ];
 
@@ -663,10 +662,10 @@ export const pillarsSummary = [
     services: [
       { title: 'Commercial Video Production', slug: 'video-production' },
       { title: 'Brand Identity & Strategy', slug: 'brand-identity' },
-      { title: 'Experience Branding (Events)', slug: 'experience-branding' },
       { title: 'Graphic Design Retainers', slug: 'graphic-design' },
       { title: 'Ad Creatives & Viral Reels', slug: 'ad-creatives' },
-      { title: '3D Visualization & AI Content', slug: '3d-ai-production' }
+      { title: '3D Visualization & AI Content', slug: '3d-ai-production' },
+      { title: 'Experience Branding (Events)', slug: 'experience-branding' }
     ],
     howItConnects: 'Creative velocity is the #1 lever for growth. Our Create team constantly churns high-converting video variations and cohesive visual identities directly into our media accounts.'
   },

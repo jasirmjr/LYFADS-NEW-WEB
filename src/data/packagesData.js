@@ -186,8 +186,8 @@ export const serviceRateCards = {
       {
         name: 'Basic',
         badge: 'Brand Essentials',
-        price: '₹1,20,000',
-        billing: 'One-Time Brand Kit',
+        price: 'Tailored Scope',
+        billing: 'Brand Essentials Sprint',
         description: 'Core visual foundations for startups and new business launches.',
         popular: false,
         deliverables: [
@@ -196,13 +196,13 @@ export const serviceRateCards = {
           'Typography & font hierarchy guide',
           'Basic brand guideline document'
         ],
-        cta: 'Choose Branding Basic'
+        cta: 'Inquire Branding Basic'
       },
       {
         name: 'Standard',
         badge: 'Complete Corporate Identity',
-        price: '₹2,30,000',
-        billing: 'One-Time Identity Sprint',
+        price: 'Tailored Scope',
+        billing: 'Complete Identity Sprint',
         description: 'Complete visual identity with stationery and digital touchpoints.',
         popular: true,
         deliverables: [
@@ -211,13 +211,13 @@ export const serviceRateCards = {
           'Comprehensive Company Profile design (PDF & print-ready)',
           'Social media template kit (Instagram, LinkedIn, YouTube)'
         ],
-        cta: 'Choose Branding Standard'
+        cta: 'Inquire Branding Standard'
       },
       {
         name: 'Premium',
         badge: 'Full Brand Ecosystem',
-        price: '₹5,30,000',
-        billing: 'One-Time Strategic Suite',
+        price: 'Tailored Scope',
+        billing: 'Strategic Brand Suite',
         description: 'Comprehensive brand strategy, digital experience, packaging & rollout.',
         popular: false,
         deliverables: [
@@ -234,7 +234,7 @@ export const serviceRateCards = {
           'Brand launch strategy and creative direction',
           'Brand consistency and implementation guidelines'
         ],
-        cta: 'Choose Branding Premium'
+        cta: 'Inquire Branding Premium'
       }
     ]
   },
@@ -248,7 +248,7 @@ export const serviceRateCards = {
       {
         name: 'Package 01: Basic',
         badge: 'Event Essentials',
-        price: '₹2,50,000',
+        price: 'Tailored Scope',
         billing: 'Per Event Scope',
         description: 'Essential physical branding, stage design & recap video coverage.',
         popular: false,
@@ -265,12 +265,12 @@ export const serviceRateCards = {
           'Complete event photo coverage',
           '1 Teaser video for pre-event buzz'
         ],
-        cta: 'Choose Event Basic'
+        cta: 'Inquire Event Basic'
       },
       {
         name: 'Package 02: Standard',
         badge: 'Multi-Camera & Full Venue',
-        price: '₹5,00,000',
+        price: 'Tailored Scope',
         billing: 'Per Event Scope',
         description: 'Complete event creative team, 4-camera video, LED screens & venue experience.',
         popular: true,
@@ -289,12 +289,12 @@ export const serviceRateCards = {
           'Event full video + 2 highlight videos (same day release)',
           'Event full photos delivered on spot'
         ],
-        cta: 'Choose Event Standard'
+        cta: 'Inquire Event Standard'
       },
       {
         name: 'Package 03: Premium',
         badge: 'High-Impact Mega Event',
-        price: '₹7,50,000',
+        price: 'Tailored Scope',
         billing: 'Per Event Scope',
         description: 'Complete 3D stage, interactive installations, on-site anchor, creator squad & AI videos.',
         popular: false,
@@ -312,7 +312,7 @@ export const serviceRateCards = {
           'Dedicated on-site team (anchor, content creator, assistant up to 10+ videos)',
           'AI-generated recap videos & futuristic stage visual effects'
         ],
-        cta: 'Choose Event Premium'
+        cta: 'Inquire Event Premium'
       }
     ]
   },
@@ -320,59 +320,59 @@ export const serviceRateCards = {
   videoProduction: {
     id: 'video-production',
     title: 'Video Production & Shoots',
-    subtitle: 'Package Breakdown & Pricing Schedule',
+    subtitle: 'Package Breakdown & Deliverables',
     iconName: 'Film',
     tiers: [
       {
         name: 'Basic',
         badge: '8 Presentation Videos',
-        price: '₹32,000',
-        billing: 'Fixed Package Price',
+        price: 'Tailored Scope',
+        billing: 'Batch Video Sprint',
         description: 'Presentation & educational videos for social media and website.',
         popular: false,
         deliverables: [
           '8 Presentation videos (without model)',
-          'Rate: ₹4,000 per video',
           'Full HD recording & clean sound editing',
           'Lower thirds, brand logo & subtitle integration',
-          'Optimized for Instagram Reels & YouTube Shorts'
+          'Optimized for Instagram Reels & YouTube Shorts',
+          '2 rounds of video review & revisions'
         ],
-        cta: 'Book Basic Video (8 Vids)'
+        cta: 'Inquire Basic Video (8 Vids)'
       },
       {
         name: 'Standard',
         badge: '14 Hybrid Videos',
-        price: '₹1,02,000',
-        billing: 'Fixed Package Price',
+        price: 'Tailored Scope',
+        billing: 'Batch Video Sprint',
         description: 'Combines presentation videos with high-impact creative commercials.',
         popular: true,
         deliverables: [
-          '12 Presentation videos (without model) @ ₹6,000/vid (₹72,000)',
-          '2 Basic creative videos + (without model) @ ₹15,000/vid (₹30,000)',
+          '12 Presentation videos (without model)',
+          '2 Basic creative videos (without model)',
           '14 Total videos delivered',
           'Dedicated studio lighting and multi-angle camera setup',
-          'Motion graphics, sound design & color grading',
-          'Ad-ready aspect ratios (9:16 and 16:9)'
+          'Motion graphics, sound design & DaVinci color grading',
+          'Ad-ready aspect ratios (9:16 vertical & 16:9 widescreen)'
         ],
-        cta: 'Book Standard Video (14 Vids)'
+        cta: 'Inquire Standard Video (14 Vids)'
       },
       {
         name: 'Premium',
         badge: '19 High-Production Videos',
-        price: '₹5,03,000',
-        billing: 'Fixed Package Price',
+        price: 'Tailored Scope',
+        billing: 'Commercial Production Suite',
         description: 'Cinema-grade brand films, director shoots, and commercial ad campaigns.',
         popular: false,
         deliverables: [
-          '16 Presentation videos (without model) @ ₹8,000/vid (₹128,000)',
-          '3 Premium Creative video commercials @ ₹125,000/vid (₹375,000)',
+          '16 Presentation videos (without model)',
+          '3 Premium Creative video commercials',
           '19 Total videos delivered',
-          'Full cinema camera gear (Sony FX3/Red), director & cinema lights',
+          'Full cinema camera gear (Sony FX3/Cinema Line), director & cinema lights',
           'Actors / models casting coordination & styling',
           'Custom music composition, sound mixing & theatrical color grade',
           'Complete usage rights for TV, OTT, Meta & YouTube Ads'
         ],
-        cta: 'Book Premium Video (19 Vids)'
+        cta: 'Inquire Premium Video (19 Vids)'
       }
     ]
   },
@@ -456,25 +456,25 @@ export const serviceRateCards = {
       {
         name: 'Basic',
         badge: 'Social & Promo Posters',
-        price: '₹9,999',
-        billing: 'Per Month / Sprint',
+        price: 'Tailored Scope',
+        billing: 'Monthly / Sprint Retainer',
         description: 'Essential graphic assets for social feeds and festival announcements.',
         popular: false,
         deliverables: [
           '8 Social media posters',
           '2 Promo posters',
           '2 Festival / occasional posters',
-          'Creatives & basic image editing',
+          'Marketing creatives & basic image editing',
           'Simple banners and flyers',
-          'Basic design quality, 2 corrections per poster'
+          'Clean design quality, 2 corrections per poster'
         ],
-        cta: 'Choose Graphic Basic'
+        cta: 'Inquire Graphic Basic'
       },
       {
         name: 'Standard',
         badge: 'Advanced Visuals & Carousels',
-        price: '₹18,999',
-        billing: 'Per Month / Sprint',
+        price: 'Tailored Scope',
+        billing: 'Monthly / Sprint Retainer',
         description: 'Complete visual marketing, brochures, business presentations & ad creatives.',
         popular: true,
         deliverables: [
@@ -488,13 +488,13 @@ export const serviceRateCards = {
           'Creative concept & visual storytelling',
           'Premium graphic quality, 3 corrections per design'
         ],
-        cta: 'Choose Graphic Standard'
+        cta: 'Inquire Graphic Standard'
       },
       {
         name: 'Premium',
         badge: 'High-End Advertising & Pitch Decks',
-        price: '₹34,999',
-        billing: 'Per Month / Sprint',
+        price: 'Tailored Scope',
+        billing: 'Monthly / Sprint Retainer',
         description: 'Top-tier advertising campaign design, motion posters & pitch decks with unlimited corrections.',
         popular: false,
         deliverables: [
@@ -512,7 +512,7 @@ export const serviceRateCards = {
           'Complete campaign visual consistency',
           'Premium and custom graphics, Unlimited corrections'
         ],
-        cta: 'Choose Graphic Premium'
+        cta: 'Inquire Graphic Premium'
       }
     ]
   },
