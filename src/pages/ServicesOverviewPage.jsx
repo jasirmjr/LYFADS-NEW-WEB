@@ -13,9 +13,6 @@ import {
 } from 'lucide-react';
 import { servicesData, pillarsSummary } from '../data/servicesData';
 
-// Replace with your preferred YouTube Video ID or URL (e.g. ScMzIvxBSi4)
-const YOUTUBE_VIDEO_ID = 'ScMzIvxBSi4';
-
 export default function ServicesOverviewPage({ onOpenProposal }) {
   const [selectedPillar, setSelectedPillar] = useState('all');
 
@@ -26,18 +23,22 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
   return (
     <div className="pb-20 bg-[#F8FAFC]">
       
-      {/* Hero Header - Full Single-Screen Size Background YouTube Video */}
+      {/* Hero Header - Full Single-Screen Size Background Video */}
       <section className="relative min-h-screen w-full flex flex-col justify-between items-center pt-32 pb-8 overflow-hidden bg-obsidian-950 text-white">
         
-        {/* Full-Screen YouTube Background Video */}
+        {/* Full-Screen Background Video */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <iframe
-            className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.78vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none border-0"
-            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&iv_load_policy=3&disablekb=1&fs=0`}
-            title="Background Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          >
+            <source src="/111.mp4" type="video/mp4" />
+          </video>
+
           {/* Multi-layered dark gradient overlay for optimal legibility */}
           <div className="absolute inset-0 bg-obsidian-950/75 backdrop-blur-[1px]"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/80"></div>
