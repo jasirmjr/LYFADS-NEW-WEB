@@ -6,7 +6,6 @@ import WhyOneTeam from '../components/home/WhyOneTeam';
 import ResultsMetrics from '../components/home/ResultsMetrics';
 import FeaturedCaseStudies from '../components/home/FeaturedCaseStudies';
 import ProcessTimeline from '../components/home/ProcessTimeline';
-import TeamAndStackShowcase from '../components/home/TeamAndStackShowcase';
 import IndustriesGrid from '../components/home/IndustriesGrid';
 import Testimonials from '../components/home/Testimonials';
 import PackagesTeaser from '../components/home/PackagesTeaser';
@@ -38,10 +37,7 @@ export default function HomePage({ onOpenProposal }) {
       {/* 7. Process Timeline */}
       <ProcessTimeline />
 
-      {/* 8. Team and Stack Showcase */}
-      <TeamAndStackShowcase />
-
-      {/* 9. Industries We Serve */}
+      {/* 8. Industries We Serve */}
       <IndustriesGrid />
 
       {/* 10. Testimonials & Video Reviews */}
