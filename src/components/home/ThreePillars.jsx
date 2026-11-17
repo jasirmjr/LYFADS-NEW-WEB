@@ -140,38 +140,35 @@ export default function ThreePillars({ onOpenProposal }) {
                   
                   {/* Subtitle & Description */}
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-brand-600 uppercase tracking-wider mb-2">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 font-sans tracking-tight uppercase leading-tight mb-2.5">
                       {pillar.subtitle}
-                    </h4>
+                    </h3>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                       {pillar.description}
                     </p>
                   </div>
 
-                  {/* Core Specialized Services in Grid */}
+                  {/* Core Specialized Services in Plain Background with "|" Separator */}
                   <div className="pt-4 border-t border-slate-100 space-y-2.5">
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                       Core Specialized Services:
                     </span>
 
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                      {pillarServices.map(service => (
-                        <li key={service.slug}>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base font-bold leading-normal">
+                      {pillarServices.map((service, sIdx) => (
+                        <React.Fragment key={service.slug}>
                           <Link
                             to={`/services/${service.slug}`}
-                            className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50/80 hover:bg-red-50/70 border border-slate-100 hover:border-red-100 transition-all group/item"
+                            className="text-red-600 hover:text-red-700 transition-colors hover:underline"
                           >
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/item:bg-brand-600 shrink-0 transition-colors" />
-                              <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover/item:text-brand-600 truncate transition-colors">
-                                {service.title}
-                              </span>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-brand-600 group-hover/item:translate-x-1 shrink-0 transition-all ml-1.5" />
+                            {service.title}
                           </Link>
-                        </li>
+                          {sIdx < pillarServices.length - 1 && (
+                            <span className="text-slate-300 font-light select-none">|</span>
+                          )}
+                        </React.Fragment>
                       ))}
-                    </ul>
+                    </div>
                   </div>
 
                   {/* Bottom Card Action Footer */}
