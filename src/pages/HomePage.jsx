@@ -2,10 +2,8 @@ import React from 'react';
 import Hero from '../components/home/Hero';
 import TrustBar from '../components/home/TrustBar';
 import ThreePillars from '../components/home/ThreePillars';
-import WhyOneTeam from '../components/home/WhyOneTeam';
 import ResultsMetrics from '../components/home/ResultsMetrics';
 import FeaturedCaseStudies from '../components/home/FeaturedCaseStudies';
-import ProcessTimeline from '../components/home/ProcessTimeline';
 import IndustriesGrid from '../components/home/IndustriesGrid';
 import Testimonials from '../components/home/Testimonials';
 import PackagesTeaser from '../components/home/PackagesTeaser';
@@ -25,19 +23,13 @@ export default function HomePage({ onOpenProposal }) {
       {/* 3. Three Pillars Services Block */}
       <ThreePillars onOpenProposal={onOpenProposal} />
 
-      {/* 4. Why One Team Comparison */}
-      <WhyOneTeam onOpenProposal={onOpenProposal} />
-
-      {/* 5. Results Metrics Strip */}
+      {/* 4. Results Metrics Strip */}
       <ResultsMetrics />
 
-      {/* 6. Featured Case Studies */}
+      {/* 5. Featured Case Studies */}
       <FeaturedCaseStudies onOpenProposal={onOpenProposal} />
 
-      {/* 7. Process Timeline */}
-      <ProcessTimeline />
-
-      {/* 8. Industries We Serve */}
+      {/* 6. Industries We Serve */}
       <IndustriesGrid />
 
       {/* 10. Testimonials & Video Reviews */}
