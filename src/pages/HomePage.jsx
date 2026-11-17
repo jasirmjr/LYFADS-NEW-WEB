@@ -4,7 +4,6 @@ import TrustBar from '../components/home/TrustBar';
 import ThreePillars from '../components/home/ThreePillars';
 import ResultsMetrics from '../components/home/ResultsMetrics';
 import FeaturedCaseStudies from '../components/home/FeaturedCaseStudies';
-import IndustriesGrid from '../components/home/IndustriesGrid';
 import Testimonials from '../components/home/Testimonials';
 import FaqAccordion from '../components/home/FaqAccordion';
 import BlogPreview from '../components/home/BlogPreview';
@@ -28,10 +27,7 @@ export default function HomePage({ onOpenProposal }) {
       {/* 5. Featured Case Studies */}
       <FeaturedCaseStudies onOpenProposal={onOpenProposal} />
 
-      {/* 6. Industries We Serve */}
-      <IndustriesGrid />
-
-      {/* 7. Testimonials & Video Reviews */}
+      {/* 6. Testimonials & Video Reviews */}
       <Testimonials />
 
       {/* 8. FAQ Accordion */}
