@@ -140,7 +140,7 @@ export default function ThreePillars({ onOpenProposal }) {
                   
                   {/* Subtitle & Description */}
                   <div>
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 font-sans tracking-tight uppercase leading-tight mb-2.5">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-red-600 font-sans tracking-tight uppercase leading-tight mb-2.5">
                       {pillar.subtitle}
                     </h3>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
@@ -154,12 +154,12 @@ export default function ThreePillars({ onOpenProposal }) {
                       Core Specialized Services:
                     </span>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base font-bold leading-normal">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base font-semibold leading-normal">
                       {pillarServices.map((service, sIdx) => (
                         <React.Fragment key={service.slug}>
                           <Link
                             to={`/services/${service.slug}`}
-                            className="text-red-600 hover:text-red-700 transition-colors hover:underline"
+                            className="text-slate-800 hover:text-red-600 transition-colors hover:underline"
                           >
                             {service.title}
                           </Link>
