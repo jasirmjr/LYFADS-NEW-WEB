@@ -27,9 +27,9 @@ export default function PackagesPage({ onOpenProposal }) {
     { id: 'branding', label: 'Branding & Identity', icon: Palette, badge: 'Tailored Scope' },
     { id: 'experienceBranding', label: 'Experience & Events', icon: Layers, badge: 'Tailored Scope' },
     { id: 'videoProduction', label: 'Video Production', icon: Camera, badge: 'Tailored Scope' },
-    { id: 'socialMedia', label: 'Social Media (SMM)', icon: Share2, badge: 'From ₹15K/mo' },
+    { id: 'socialMedia', label: 'Social Media (SMM)', icon: Share2, badge: 'Tailored Scope' },
     { id: 'graphicDesign', label: 'Graphic Design', icon: Film, badge: 'Tailored Scope' },
-    { id: 'influencerMarketing', label: 'Influencer Marketing', icon: Users, badge: 'New Service' }
+    { id: 'influencerMarketing', label: 'Influencer Marketing', icon: Users, badge: 'Tailored Scope' }
   ];
 
   const currentRateCard = serviceRateCards[activeTab];

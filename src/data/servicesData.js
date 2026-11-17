@@ -356,54 +356,51 @@ export const servicesData = [
       }
     ]
   },
+  // --- GROW (PERFORMANCE MARKETING & SEO) ---
   {
-    slug: 'experience-branding',
-    pillar: 'Create',
-    pillarNumber: '02',
-    pillarTag: 'Event Branding & Production',
-    title: 'Experience Branding & Event Production',
-    shortDesc: 'Turn corporate events, summits, product launches, and expos into unforgettable brand experiences with 3D stages, LED graphics, and 4-camera video.',
-    h1: 'Event Experience Branding & Production in Bengaluru',
-    tagline: 'End-to-End Event Visual Identity, 3D Stages, LED Graphics & 4K Multi-Camera Shoots',
+    slug: 'social-media-marketing',
+    pillar: 'Grow',
+    pillarNumber: '03',
+    pillarTag: 'Brand Presence & Social',
+    title: 'Social Media Management & Growth',
+    shortDesc: 'Build an engaged community across Instagram, LinkedIn, and YouTube with structured content calendars, viral reels, stories, and active DM care.',
+    h1: 'Social Media Marketing & Management Agency in Bengaluru',
+    tagline: 'Transform Inactive Profiles into High-Engagement Brand Communities',
     startingPrice: 'Tailored Scope',
-    duration: 'Per Event Scope',
-    heroBadge: 'Full 4-Camera Crew & 3D Stages',
-    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
+    duration: 'Monthly Retainer',
+    heroBadge: '1–4 Platforms • Reels, Posts & Stories',
+    overview: 'A social feed that looks like an uncurated bulletin board damages brand credibility. LYF ADS takes complete ownership of your social media ecosystem. From custom content calendars, graphic carousels, and high-retention vertical Reel video edits to active community management, comment triage, and executive growth syncs, we build social presence that compounds authority and drives direct engagement.',
     deliverables: [
-      'Event logo, visual identity, colour palette & typography',
-      'Premium stage backdrop & 3D branding concepts',
-      'Stage & LED screen running graphics and ambient animations',
-      'Registration counter, entrance branding, and directional signages',
-      'Photobooth, selfie zones, delegate badges, lanyards, certificates & invitations',
-      'Sponsor branding integration & event kits/merchandise design',
-      'Full event video capturing (4-camera 4K team) + photo coverage (2 photographers)',
-      'Same-day highlight videos & on-the-spot social media recap reels',
-      'On-site branding supervision & fabrication coordination'
+      'Multi-platform management across 1 to 4 channels (Instagram, LinkedIn & more)',
+      '12 to 20 monthly static & carousel posts with bespoke copywriting',
+      '4 to 12 Reel edits with trending audio and sound design',
+      '8 to 20 Story creatives with interactive engagement stickers',
+      'Monthly content calendar, campaign planning & hashtag research',
+      'Active community management, comment and DM monitoring',
+      'Profile optimization, competitor analysis & monthly analytics reporting',
+      'Influencer collaboration coordination & executive growth strategy meetings'
     ],
     inHouseTeamExecution: {
-      summary: 'Orchestrated on-site by our Bengaluru event production, 3D design, and cinema crew.',
+      summary: 'Graphic designers, copywriters, and video editors in continuous sync.',
       roles: [
-        { role: '3D Stage Architects', contribution: 'Render photorealistic 3D stage designs, LED wall animations, and venue floor plans.' },
-        { role: 'Event Production Directors', contribution: 'Coordinate fabrication, lighting rigs, on-site branding placement, and timeline execution.' },
-        { role: 'Cinematography Crew', contribution: 'Deploy 4 cinema cameras, gimbals, audio setups, and dedicated event photographers.' },
-        { role: 'On-Site Rapid Editors', contribution: 'Cut and publish same-day highlight videos and viral recap reels for instant PR impact.' }
+        { role: 'Social Media Manager', contribution: 'Coordinates calendar, tracks cultural trends, and engages with your audience daily.' },
+        { role: 'Visual Graphic Designer', contribution: 'Creates cohesive carousel slides and eye-catching cover graphics.' },
+        { role: 'Short-Form Video Editor', contribution: 'Cuts snappy 15-30 second reels with on-trend soundscapes.' }
       ]
     },
-    techStack: ['Sony FX3 / FX6', 'Blender 3D', 'Adobe Premiere Pro', 'Resolume Arena', 'DaVinci Resolve'],
-    relatedCaseStudyId: 'nexgen-summit',
+    techStack: ['Figma', 'Adobe Illustrator', 'Notion', 'Buffer / Hootsuite', 'Meta Business Suite', 'LinkedIn Analytics'],
+    relatedCaseStudyId: 'prime-properties',
     faqs: [
       {
-        q: 'Do you provide same-day highlight videos for social media?',
-        a: 'Yes! Our on-site rapid editing desk delivers short-form highlight reels within 2–4 hours of the sessions so you can publish while the event is live.'
+        q: 'How many social media platforms can you manage?',
+        a: 'We offer single-platform management up to 4-channel multi-platform dominance across Instagram, LinkedIn, Facebook, and YouTube.'
       },
       {
-        q: 'Do you handle physical fabrication or only digital designs?',
-        a: 'We deliver print-ready mechanicals, supervise local fabricators, and provide on-site quality control to ensure colors and finishes match specifications exactly.'
+        q: 'Do you create original photos and videos or use stock assets?',
+        a: 'We prioritize 100% original content captured during our scheduled shoots in Bengaluru, supplemented with high-grade motion graphics and bespoke typography.'
       }
     ]
   },
-
-  // --- GROW (PERFORMANCE MARKETING & SEO) ---
   {
     slug: 'meta-ads',
     pillar: 'Grow',
@@ -413,9 +410,9 @@ export const servicesData = [
     shortDesc: 'Data-driven Facebook & Instagram advertising engineered for high ROAS and scalable customer acquisition with in-house creative synergy.',
     h1: 'Meta Ads Agency in Bengaluru (Facebook & Instagram)',
     tagline: 'Scalable Paid Social Campaigns Backed by In-House Ad Creatives',
-    startingPrice: '₹35,000 / mo',
+    startingPrice: 'Tailored Scope',
     duration: 'Ongoing Monthly Growth',
-    heroBadge: '₹12Cr+ Ad Spend Managed | 3.4x Avg ROAS',
+    heroBadge: 'High-ROAS Campaigns • Creative Testing Sprints',
     overview: 'Running Meta ads without an in-house video and design team is a losing game. The algorithms now rely on creative diversity to find your ideal buyers. At LYF ADS, our media buyers collaborate daily with our videographers and copywriters. We manage end-to-end campaign architecture, Conversions API (CAPI) server-side tracking, creative testing sprints, and budget scaling to generate consistent, profitable revenue.',
     deliverables: [
       'Full account restructuring using modern Advantage+ and broad-targeting frameworks',
@@ -443,11 +440,11 @@ export const servicesData = [
       },
       {
         q: 'Do you charge a percentage of ad spend or a flat fee?',
-        a: 'We offer transparent tiered retainers starting at ₹35,000/mo, or a hybrid retainer + performance share model for high-growth accounts spending over ₹10 Lakhs/month.'
+        a: 'We offer transparent tiered retainers tailored to your ad spend and growth targets, or a hybrid retainer + performance share model for high-growth accounts.'
       },
       {
         q: 'Are ad creatives included in the Meta Ads management retainer?',
-        a: 'Yes! Unlike single-channel agencies, our Growth and Full-Stack retainers bundle fresh monthly UGC videos, static creatives, and copy updates directly into the package.'
+        a: 'Yes! Unlike single-channel agencies, our retainers bundle fresh monthly UGC videos, static creatives, and copy updates directly into the package.'
       }
     ]
   },
@@ -460,7 +457,7 @@ export const servicesData = [
     shortDesc: 'Capture high-intent searches on Google Search, Performance Max, and YouTube Ads to generate qualified leads and high-intent buyers.',
     h1: 'Google Ads & PPC Agency in Bengaluru',
     tagline: 'Intercept High-Intent Buyers Right When They Are Ready to Transact',
-    startingPrice: '₹35,000 / mo',
+    startingPrice: 'Tailored Scope',
     duration: 'Ongoing Monthly Growth',
     heroBadge: 'Google Certified Partner Specialists',
     overview: 'When a customer searches "luxury apartments in Indiranagar" or "orthopedic specialist in Whitefield", you cannot afford to be invisible. LYF ADS builds laser-targeted Google Search, Performance Max, and YouTube advertising campaigns. We eliminate wasteful keyword spend with rigorous negative keyword lists, implement value-based bidding, and pair every ad group with an optimized landing page for maximum Quality Score.',
@@ -495,6 +492,52 @@ export const servicesData = [
     ]
   },
   {
+    slug: 'experience-branding',
+    pillar: 'Grow',
+    pillarNumber: '03',
+    pillarTag: 'Experiential & Event Marketing',
+    title: 'Experience Branding & Event Production',
+    shortDesc: 'Turn corporate events, summits, product launches, and expos into unforgettable brand experiences with 3D stages, LED graphics, and 4-camera video.',
+    h1: 'Event Experience Branding & Production in Bengaluru',
+    tagline: 'End-to-End Event Visual Identity, 3D Stages, LED Graphics & 4K Multi-Camera Shoots',
+    startingPrice: 'Tailored Scope',
+    duration: 'Per Event Scope',
+    heroBadge: '3D Stages • LED Graphics • 4-Camera Video',
+    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
+    deliverables: [
+      'Event logo, visual identity, colour palette & typography guidelines',
+      'Stage backdrop design, running LED graphics & 3D stage branding',
+      'Registration counter, entrance branding, photobooth & selfie zones',
+      'Directional signages, delegate badges, lanyards, certificates & invitations',
+      'Sponsor branding integration & event kits/merchandise design',
+      '10 to 20+ digital and social promotional creatives',
+      'Full event video capturing (4-camera 4K crew) & photo coverage',
+      'Same-day highlight videos, on-the-spot photos & teaser videos',
+      'On-site branding supervision, fabrication coordination & anchor/creator team'
+    ],
+    inHouseTeamExecution: {
+      summary: 'Orchestrated on-site by our Bengaluru event production, 3D design, and cinema crew.',
+      roles: [
+        { role: '3D Stage Architects', contribution: 'Render photorealistic 3D stage designs, LED wall animations, and venue floor plans.' },
+        { role: 'Event Production Directors', contribution: 'Coordinate fabrication, lighting rigs, on-site branding placement, and timeline execution.' },
+        { role: 'Cinematography Crew', contribution: 'Deploy 4 cinema cameras, gimbals, audio setups, and dedicated event photographers.' },
+        { role: 'On-Site Rapid Editors', contribution: 'Cut and publish same-day highlight videos and viral recap reels for instant PR impact.' }
+      ]
+    },
+    techStack: ['Sony FX3 / FX6', 'Blender 3D', 'Adobe Premiere Pro', 'Resolume Arena', 'DaVinci Resolve'],
+    relatedCaseStudyId: 'nexgen-summit',
+    faqs: [
+      {
+        q: 'Do you provide same-day highlight videos for social media?',
+        a: 'Yes! Our on-site rapid editing desk delivers short-form highlight reels within 2–4 hours of the sessions so you can publish while the event is live.'
+      },
+      {
+        q: 'Do you handle physical fabrication or only digital designs?',
+        a: 'We deliver print-ready mechanicals, supervise local fabricators, and provide on-site quality control to ensure colors and finishes match specifications exactly.'
+      }
+    ]
+  },
+  {
     slug: 'seo',
     pillar: 'Grow',
     pillarNumber: '03',
@@ -503,7 +546,7 @@ export const servicesData = [
     shortDesc: 'Dominate organic search results in Bengaluru and nationally with technical SEO, programmatic content, and authoritative backlinks.',
     h1: 'SEO Company in Bengaluru | Technical & Local SEO',
     tagline: 'Compound Your Organic Revenue Without Paying for Every Single Click',
-    startingPrice: '₹25,000 / mo',
+    startingPrice: 'Tailored Scope',
     duration: '3 - 6 Months Minimum',
     heroBadge: 'White-Hat Technical & Local SEO Mastery',
     overview: 'Paid ads stop delivering the minute you turn off the budget. Organic search compounds forever. LYF ADS provides full-funnel SEO services for Bengaluru and Pan-India companies. We fix deep technical site architecture issues, create editorial content that answers real customer questions, and build high-authority digital PR backlinks that vault your business to the top of Google Maps and organic SERPs.',
@@ -537,49 +580,6 @@ export const servicesData = [
       }
     ]
   },
-  {
-    slug: 'social-media-marketing',
-    pillar: 'Grow',
-    pillarNumber: '03',
-    pillarTag: 'Brand Presence',
-    title: 'Social Media Management & Growth',
-    shortDesc: 'Build an engaged community on Instagram, LinkedIn, and YouTube with daily publishing, viral carousels, and founder thought leadership.',
-    h1: 'Social Media Marketing Agency in Bengaluru',
-    tagline: 'Transform Inactive Profiles into Magnetic Brand Communities',
-    startingPrice: '₹14,999 / mo',
-    duration: 'Ongoing Monthly Retainer',
-    heroBadge: 'Active Publishing & Community Care',
-    overview: 'A social feed that looks like an uncurated bulletin board damages brand credibility. LYF ADS takes complete ownership of your social media presence. We design on-brand visual grids, script and edit viral vertical video reels, craft high-engagement LinkedIn founder carousels, and manage customer comments and direct messages so your brand feels alive, authoritative, and responsive.',
-    deliverables: [
-      'Comprehensive social media content strategy aligned with brand positioning',
-      '12 to 20 monthly multi-format posts (Reels, Carousels, Static Infographics, Stories)',
-      'Founder / Executive personal branding for LinkedIn to drive B2B deal flow',
-      'Community management: replying to comments and triage of customer DMs within 2 hours',
-      'Monthly creative shoots at your Bengaluru premises or our partner studios',
-      'Hashtag architecture, audio trend scouting, and optimal posting time analysis',
-      'Monthly audience growth, engagement rate, and inbound lead attribution reports'
-    ],
-    inHouseTeamExecution: {
-      summary: 'Graphic designers, copywriters, and video editors in continuous sync.',
-      roles: [
-        { role: 'Social Media Manager', contribution: 'Coordinates calendar, tracks cultural trends, and engages with your audience daily.' },
-        { role: 'Visual Graphic Designer', contribution: 'Creates cohesive carousel slides and eye-catching cover graphics.' },
-        { role: 'Short-Form Video Editor', contribution: 'Cuts snappy 15-30 second reels with on-trend soundscapes.' }
-      ]
-    },
-    techStack: ['Figma', 'Adobe Illustrator', 'Notion', 'Buffer / Hootsuite', 'Meta Business Suite', 'LinkedIn Analytics'],
-    relatedCaseStudyId: 'prime-properties',
-    faqs: [
-      {
-        q: 'Can you help our CEO or founders build personal thought leadership on LinkedIn?',
-        a: 'Yes, our B2B social team specializes in ghostwriting LinkedIn articles, industry breakdowns, and founder stories that position your leadership as industry authorities.'
-      },
-      {
-        q: 'Do you create original photos and videos or use stock assets?',
-        a: 'We prioritize 100% original content captured during our scheduled shoots in Bengaluru. Stock imagery is only used minimally for abstract conceptual diagrams.'
-      }
-    ]
-  },
 
   // --- INFLUENCER MARKETING (GROW) ---
   {
@@ -591,7 +591,7 @@ export const servicesData = [
     shortDesc: 'End-to-end creator discovery, product seeding, scriptwriting, and Meta Partnership Ads whitelisting for verified brand ROI.',
     h1: 'Influencer Marketing Agency in Bengaluru | Creator Campaigns',
     tagline: 'High-ROI Creator Collaborations That Build Trust and Drive Direct Sales',
-    startingPrice: '₹45,000',
+    startingPrice: 'Tailored Scope',
     duration: 'Monthly Campaign Sprint',
     heroBadge: '1,500+ Vetted Indian Creators',
     overview: 'Audiences no longer trust corporate ads; they trust authentic creators they follow every day. At LYF ADS, we bridge the gap between creative storytelling and performance marketing. We discover, vet, brief, seed, and manage top nano, micro, and mid-tier influencers across Bengaluru and India. Even better, our media buyers whitelist creator content through Meta Partnership Ads (Spark Ads), allowing you to run performance-targeted ads straight from the creator’s handle for 2x to 4x higher CTR and lower CPA.',
@@ -654,7 +654,7 @@ export const pillarsSummary = [
     name: 'Create',
     number: '02',
     subtitle: 'VIDEO & CONTENT PRODUCTION',
-    description: 'Our in-house film crew, brand strategists, 3D artists, and graphic designers produce scroll-stopping brand films, experiential event setups, and high-CTR visuals.',
+    description: 'Our in-house film crew, brand strategists, 3D artists, and graphic designers produce scroll-stopping brand films, high-converting ad reels, and 3D visuals.',
     iconName: 'Film',
     accentColor: 'from-amber-500 to-rose-500',
     lightBg: 'bg-amber-50/60',
@@ -664,8 +664,7 @@ export const pillarsSummary = [
       { title: 'Brand Identity & Strategy', slug: 'brand-identity' },
       { title: 'Graphic Design Retainers', slug: 'graphic-design' },
       { title: 'Ad Creatives & Viral Reels', slug: 'ad-creatives' },
-      { title: '3D Visualization & AI Content', slug: '3d-ai-production' },
-      { title: 'Experience Branding (Events)', slug: 'experience-branding' }
+      { title: '3D Visualization & AI Content', slug: '3d-ai-production' }
     ],
     howItConnects: 'Creative velocity is the #1 lever for growth. Our Create team constantly churns high-converting video variations and cohesive visual identities directly into our media accounts.'
   },
@@ -674,18 +673,19 @@ export const pillarsSummary = [
     name: 'Grow',
     number: '03',
     subtitle: 'ADS & MARKETING',
-    description: 'We manage high-intent Meta and Google ad campaigns, scale influencer creator sprints, execute technical SEO, and scale customer acquisition with transparent ROI.',
+    description: 'We manage high-intent Meta and Google ad campaigns, social media management, experiential event branding, technical SEO, and creator sprints.',
     iconName: 'TrendingUp',
     accentColor: 'from-emerald-500 to-teal-600',
     lightBg: 'bg-emerald-50/60',
     borderColor: 'border-emerald-200',
     services: [
-      { title: 'Influencer Marketing', slug: 'influencer-marketing' },
+      { title: 'Social Media Management', slug: 'social-media-marketing' },
       { title: 'Meta Ads Management', slug: 'meta-ads' },
       { title: 'Google Ads & Performance Max', slug: 'google-ads' },
-      { title: 'Social Media Management', slug: 'social-media-marketing' },
-      { title: 'Technical & Local SEO', slug: 'seo' }
+      { title: 'Experience Branding (Events)', slug: 'experience-branding' },
+      { title: 'Technical & Local SEO', slug: 'seo' },
+      { title: 'Influencer Marketing', slug: 'influencer-marketing' }
     ],
-    howItConnects: 'Data feeds creative. Our Grow team analyzes exact user drop-offs and ROAS metrics to continuously brief our web developers, video crew, and influencer campaigns.'
+    howItConnects: 'Data feeds creative. Our Grow team analyzes exact user drop-offs and ROAS metrics to continuously brief our web developers, video crew, and marketing campaigns.'
   }
 ];

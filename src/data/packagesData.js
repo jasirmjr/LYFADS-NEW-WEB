@@ -380,19 +380,19 @@ export const serviceRateCards = {
   socialMedia: {
     id: 'social-media',
     title: 'Social Media Management',
-    subtitle: 'Service Tiers, Deliverables & Monthly Pricing',
+    subtitle: 'Service Tiers, Deliverables & Inclusions',
     iconName: 'TrendingUp',
     tiers: [
       {
         name: 'Basic',
-        badge: 'Essential Management',
-        price: '₹14,999',
-        billing: '/ month',
+        badge: 'Essential Social Media Management',
+        price: 'Tailored Scope',
+        billing: 'Monthly Retainer',
         description: 'Consistent presence and active posting for 1 core platform.',
         popular: false,
         deliverables: [
           'Management of 1 social media platform',
-          '12 monthly static/carousel posts',
+          '12 monthly static / carousel posts',
           '4 Reel edits',
           '8 Story creatives',
           'Monthly content calendar',
@@ -401,16 +401,17 @@ export const serviceRateCards = {
           'Basic page optimisation & monthly performance report',
           'Basic audience engagement'
         ],
-        cta: 'Choose SMM Basic'
+        cta: 'Inquire SMM Basic'
       },
       {
         name: 'Standard',
-        badge: 'Multi-Platform Growth',
-        price: '₹24,999',
-        billing: '/ month',
+        badge: 'Expanded Multi-Platform Management',
+        price: 'Tailored Scope',
+        billing: 'Monthly Retainer',
         description: 'Strategic growth and community management across Instagram and LinkedIn.',
         popular: true,
         deliverables: [
+          'Everything in Basic, plus:',
           'Management of 2 social media platforms (Instagram + LinkedIn)',
           '16 monthly posts',
           '8 Reels (filmed & edited)',
@@ -419,18 +420,19 @@ export const serviceRateCards = {
           'Monthly campaign planning & creative content direction',
           'Community management, comment & DM monitoring',
           'Profile optimisation & monthly analytics report',
-          'Actionable growth recommendations'
+          'Growth recommendations'
         ],
-        cta: 'Choose SMM Standard'
+        cta: 'Inquire SMM Standard'
       },
       {
         name: 'Premium',
-        badge: 'Full Brand Growth & Influencers',
-        price: '₹39,999',
-        billing: '/ month',
+        badge: 'Complete Social Media & Brand Growth',
+        price: 'Tailored Scope',
+        billing: 'Monthly Retainer',
         description: 'Complete 4-platform dominance, creative storytelling & influencer coordination.',
         popular: false,
         deliverables: [
+          'Everything in Standard, plus:',
           'Management of 4 social media platforms',
           '20 monthly posts + 12 Reel posts + 20 Story creatives',
           'Advanced social media strategy & creative storytelling',
@@ -442,7 +444,7 @@ export const serviceRateCards = {
           'Monthly executive strategy meeting',
           'Priority account management'
         ],
-        cta: 'Choose SMM Premium'
+        cta: 'Inquire SMM Premium'
       }
     ]
   },
@@ -526,7 +528,7 @@ export const serviceRateCards = {
       {
         name: 'Starter Seeding Sprint',
         badge: '10–12 Micro Creators',
-        price: '₹45,000',
+        price: 'Tailored Scope',
         billing: 'Per Campaign Sprint',
         description: 'Ideal for local Bengaluru brands and D2C startups launching a new product.',
         popular: false,
@@ -539,12 +541,12 @@ export const serviceRateCards = {
           'Organic posting with brand tags and collab invites',
           'Post-campaign reach & engagement analysis'
         ],
-        cta: 'Launch Creator Seeding'
+        cta: 'Inquire Creator Seeding'
       },
       {
         name: 'Growth Campaign',
         badge: '25+ Vetted Creators + Ads',
-        price: '₹1,20,000',
+        price: 'Tailored Scope',
         billing: 'Per Campaign Sprint',
         description: 'High-impact multi-tier campaign with Meta Partnership Ads whitelisting for direct sales.',
         popular: true,
@@ -557,12 +559,12 @@ export const serviceRateCards = {
           '90 Days digital advertising usage rights',
           'Affiliate links / UTM tracking & live ROI reporting dashboard'
         ],
-        cta: 'Scale with Growth Creators'
+        cta: 'Inquire Growth Creators'
       },
       {
         name: 'Brand Ambassador & Scale',
         badge: 'Macro Voices + Ecosystem',
-        price: '₹2,80,000',
+        price: 'Tailored Scope',
         billing: 'Comprehensive Campaign',
         description: 'Dominant category authority with marquee creators, in-person appearances & perpetual rights.',
         popular: false,
@@ -576,7 +578,7 @@ export const serviceRateCards = {
           'In-person launch event attendance & live coverage',
           'Dedicated Creator Campaign Lead & weekly executive sync'
         ],
-        cta: 'Claim Brand Ambassador'
+        cta: 'Inquire Brand Ambassador'
       }
     ]
   }
