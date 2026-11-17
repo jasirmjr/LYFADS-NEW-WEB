@@ -6,7 +6,6 @@ import ResultsMetrics from '../components/home/ResultsMetrics';
 import FeaturedCaseStudies from '../components/home/FeaturedCaseStudies';
 import IndustriesGrid from '../components/home/IndustriesGrid';
 import Testimonials from '../components/home/Testimonials';
-import PackagesTeaser from '../components/home/PackagesTeaser';
 import FaqAccordion from '../components/home/FaqAccordion';
 import BlogPreview from '../components/home/BlogPreview';
 import FinalCtaBand from '../components/home/FinalCtaBand';
@@ -32,13 +31,10 @@ export default function HomePage({ onOpenProposal }) {
       {/* 6. Industries We Serve */}
       <IndustriesGrid />
 
-      {/* 10. Testimonials & Video Reviews */}
+      {/* 7. Testimonials & Video Reviews */}
       <Testimonials />
 
-      {/* 11. Packages Teaser */}
-      <PackagesTeaser onOpenProposal={onOpenProposal} />
-
-      {/* 12. FAQ Accordion */}
+      {/* 8. FAQ Accordion */}
       <FaqAccordion />
 
       {/* 13. Latest Blog Posts */}
