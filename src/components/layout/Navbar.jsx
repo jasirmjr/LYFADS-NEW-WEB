@@ -19,13 +19,52 @@ export default function Navbar({ onOpenProposal }) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [servicesLeft, setServicesLeft] = useState(0);
   const location = useLocation();
   const dropdownRef = useRef(null);
   const servicesBtnRef = useRef(null);
+  const timeoutRef = useRef(null);
+
+  const updateServicesLeft = () => {
+    if (servicesBtnRef.current) {
+      const rect = servicesBtnRef.current.getBoundingClientRect();
+      setServicesLeft(rect.left);
+    }
+  };
+
+  useEffect(() => {
+    updateServicesLeft();
+    window.addEventListener('resize', updateServicesLeft);
+    return () => window.removeEventListener('resize', updateServicesLeft);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    updateServicesLeft();
+    setIsServicesOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => {
+      setIsServicesOpen(false);
+    }, 180);
+  };
+
+  const handleOtherNavHover = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setIsServicesOpen(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      updateServicesLeft();
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -84,7 +123,11 @@ export default function Navbar({ onOpenProposal }) {
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             
             {/* 3-Pillar Mega Menu Dropdown Trigger */}
-            <div>
+            <div 
+              className="relative"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
               <button
                 ref={servicesBtnRef}
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
@@ -102,6 +145,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/work"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/work' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -111,6 +155,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/industries"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/industries' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -120,6 +165,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/packages"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/packages' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -129,6 +175,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/about"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/about' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -138,6 +185,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/blog"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/blog' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -147,6 +195,7 @@ export default function Navbar({ onOpenProposal }) {
 
             <Link
               to="/contact"
+              onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 location.pathname === '/contact' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
@@ -207,140 +256,99 @@ export default function Navbar({ onOpenProposal }) {
         </div>
       </div>
 
-      {/* Desktop Full-Width White-Theme Services Mega Menu */}
+      {/* Desktop White-Theme Services Mega Menu (starts at Services button to right edge) */}
       {isServicesOpen && (
         <div 
           ref={dropdownRef}
-          className="hidden lg:block absolute top-full left-0 right-0 w-full bg-white text-slate-900 border-t border-b border-slate-200 shadow-2xl shadow-slate-900/15 animate-in fade-in slide-in-from-top-1 duration-200 z-50"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          style={{
+            left: servicesLeft > 0 ? `${servicesLeft}px` : '16rem',
+            right: 0
+          }}
+          className="hidden lg:block absolute top-full bg-white text-slate-900 border-b border-l border-slate-200/90 shadow-2xl shadow-slate-950/15 rounded-bl-2xl animate-in fade-in slide-in-from-top-1 duration-150 z-50"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="grid grid-cols-3 gap-6 xl:gap-8">
+          <div className="px-8 lg:px-12 py-8 max-w-5xl">
+            <div className="grid grid-cols-3 gap-8 xl:gap-14">
               
-              {/* Pillar 1: Build */}
-              <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-red-100/80 border border-red-200/60 text-red-600 flex items-center justify-center font-bold shadow-xs">
-                      <Code2 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono font-bold tracking-wider text-red-600 uppercase">01. BUILD</span>
-                      <h4 className="text-sm font-black text-slate-900 leading-tight">Tech & Engineering</h4>
-                    </div>
-                  </div>
-                  <ul className="space-y-1.5">
-                    {servicesData.filter(s => s.pillar === 'Build').map(s => (
-                      <li key={s.slug}>
-                        <Link
-                          to={`/services/${s.slug}`}
-                          onClick={() => setIsServicesOpen(false)}
-                          className="block p-2.5 rounded-xl hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200/70 transition-all group"
-                        >
-                          <div className="flex items-center justify-between">
-                            <p className="text-xs font-bold text-slate-800 group-hover:text-red-600 transition-colors">
-                              {s.title}
-                            </p>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-red-600 shrink-0" />
-                          </div>
-                          <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                            {s.heroBadge}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* Column 1: Tech & Web Development */}
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                  Tech & Web Development
+                </p>
+                <ul className="space-y-2">
+                  {servicesData.filter(s => s.pillar === 'Build').map(s => (
+                    <li key={s.slug}>
+                      <Link
+                        to={`/services/${s.slug}`}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="text-sm font-semibold text-slate-800 hover:text-red-600 transition-colors block py-1"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Pillar 2: Create */}
-              <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-amber-100/80 border border-amber-200/60 text-amber-600 flex items-center justify-center font-bold shadow-xs">
-                      <Film className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono font-bold tracking-wider text-amber-600 uppercase">02. CREATE</span>
-                      <h4 className="text-sm font-black text-slate-900 leading-tight">Video, Branding & Design</h4>
-                    </div>
-                  </div>
-                  <ul className="space-y-1.5">
-                    {servicesData.filter(s => s.pillar === 'Create').map(s => (
-                      <li key={s.slug}>
-                        <Link
-                          to={`/services/${s.slug}`}
-                          onClick={() => setIsServicesOpen(false)}
-                          className="block p-2.5 rounded-xl hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200/70 transition-all group"
-                        >
-                          <div className="flex items-center justify-between">
-                            <p className="text-xs font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
-                              {s.title}
-                            </p>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-600 shrink-0" />
-                          </div>
-                          <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                            {s.heroBadge}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* Column 2: Video & Content Production */}
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                  Video & Content Production
+                </p>
+                <ul className="space-y-2">
+                  {servicesData.filter(s => s.pillar === 'Create').map(s => (
+                    <li key={s.slug}>
+                      <Link
+                        to={`/services/${s.slug}`}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="text-sm font-semibold text-slate-800 hover:text-red-600 transition-colors block py-1"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Pillar 3: Grow */}
-              <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-100/80 border border-emerald-200/60 text-emerald-600 flex items-center justify-center font-bold shadow-xs">
-                      <TrendingUp className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono font-bold tracking-wider text-emerald-600 uppercase">03. GROW</span>
-                      <h4 className="text-sm font-black text-slate-900 leading-tight">Performance & Influencers</h4>
-                    </div>
-                  </div>
-                  <ul className="space-y-1.5">
-                    {servicesData.filter(s => s.pillar === 'Grow').map(s => (
-                      <li key={s.slug}>
-                        <Link
-                          to={`/services/${s.slug}`}
-                          onClick={() => setIsServicesOpen(false)}
-                          className="block p-2.5 rounded-xl hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200/70 transition-all group"
-                        >
-                          <div className="flex items-center justify-between">
-                            <p className="text-xs font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
-                              {s.title}
-                            </p>
-                            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-emerald-600 shrink-0" />
-                          </div>
-                          <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                            {s.heroBadge}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* Column 3: Performance Marketing & SEO */}
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                  Performance Marketing & SEO
+                </p>
+                <ul className="space-y-2">
+                  {servicesData.filter(s => s.pillar === 'Grow').map(s => (
+                    <li key={s.slug}>
+                      <Link
+                        to={`/services/${s.slug}`}
+                        onClick={() => setIsServicesOpen(false)}
+                        className="text-sm font-semibold text-slate-800 hover:text-red-600 transition-colors block py-1"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
             </div>
 
-            {/* Bottom Strip */}
-            <div className="mt-6 pt-4 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-              <span className="flex items-center gap-2 font-medium">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                All services executed 100% in-house in Bengaluru. Zero outsourced handoffs.
+            {/* Bottom Subtle Link Strip */}
+            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                100% In-house Bengaluru execution. Zero outsourced handoffs.
               </span>
               <Link 
                 to="/services" 
                 onClick={() => setIsServicesOpen(false)}
-                className="text-red-600 font-bold hover:text-red-700 flex items-center gap-1.5 group transition-colors"
+                className="text-red-600 font-bold hover:text-red-700 inline-flex items-center gap-1 text-xs transition-colors"
               >
                 <span>View All Services & Rate Cards</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+
           </div>
         </div>
       )}
