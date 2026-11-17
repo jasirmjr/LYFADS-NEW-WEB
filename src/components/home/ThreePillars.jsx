@@ -149,17 +149,17 @@ export default function ThreePillars({ onOpenProposal }) {
                   </div>
 
                   {/* Core Specialized Services in Plain Background with "|" Separator */}
-                  <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <div className="pt-3 border-t border-slate-100 space-y-1.5">
+                    <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                       Core Specialized Services:
                     </span>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:text-base font-semibold leading-normal">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium leading-relaxed">
                       {pillarServices.map((service, sIdx) => (
                         <React.Fragment key={service.slug}>
                           <Link
                             to={`/services/${service.slug}`}
-                            className="text-slate-800 hover:text-red-600 transition-colors hover:underline"
+                            className="text-slate-700 hover:text-red-600 transition-colors hover:underline"
                           >
                             {service.title}
                           </Link>
