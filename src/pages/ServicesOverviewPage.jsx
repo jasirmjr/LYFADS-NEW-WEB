@@ -38,23 +38,12 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
           >
             <source src="/111.mp4" type="video/mp4" />
           </video>
-
-          {/* Multi-layered dark gradient overlay for optimal legibility */}
-          <div className="absolute inset-0 bg-obsidian-950/75 backdrop-blur-[1px]"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/80"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
         </div>
 
         {/* Top/Center Content Over Video */}
         <div className="my-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-red-400 text-xs font-bold border border-white/15 mb-6 shadow-lg">
-            <Sparkles className="w-3.5 h-3.5 text-red-400" />
-            <span>The Complete In-House Agency Service Roster</span>
-          </div>
-
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-6 font-sans leading-[1.08] drop-shadow-md">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-6 font-sans leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
             Everything Your Brand Needs to{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
               Win in 2026.
@@ -62,7 +51,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-zinc-200 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-sm mb-8">
+          <p className="text-base sm:text-lg text-zinc-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-8">
             From custom React/Next.js code and brand identity to cinema camera shoots, influencer marketing, and algorithmic Meta & Google ads.
           </p>
 
@@ -73,7 +62,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'all'
                   ? 'bg-white text-slate-950 shadow-xl'
-                  : 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20'
+                  : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
               All Services ({servicesData.length})
@@ -83,7 +72,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'build'
                   ? 'bg-red-600 text-white shadow-xl shadow-red-600/30 border border-red-500'
-                  : 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20'
+                  : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
               <Code2 className={`w-3.5 h-3.5 ${selectedPillar === 'build' ? 'text-white' : 'text-red-400'}`} />
@@ -94,7 +83,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'create'
                   ? 'bg-amber-600 text-white shadow-xl shadow-amber-600/30 border border-amber-500'
-                  : 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20'
+                  : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
               <Film className={`w-3.5 h-3.5 ${selectedPillar === 'create' ? 'text-white' : 'text-amber-400'}`} />
@@ -105,28 +94,12 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'grow'
                   ? 'bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 border border-emerald-500'
-                  : 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20'
+                  : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
               <TrendingUp className={`w-3.5 h-3.5 ${selectedPillar === 'grow' ? 'text-white' : 'text-emerald-400'}`} />
               <span>03. Grow (Performance Ads)</span>
             </button>
-          </div>
-
-          {/* Quick Trust Badges Strip */}
-          <div className="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold text-zinc-300">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>100% In-House Bengaluru Squad</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Fixed Milestone Pricing</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-red-400" />
-              <span>Rapid 14-30 Day Deployments</span>
-            </div>
           </div>
         </div>
 
