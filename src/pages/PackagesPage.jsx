@@ -23,7 +23,7 @@ export default function PackagesPage({ onOpenProposal }) {
 
   const categories = [
     { id: 'all-in-one', label: 'All-in-One Retainers', icon: Sparkles, badge: 'Popular' },
-    { id: 'tech', label: 'Tech & Web Dev', icon: Code2, badge: 'From ₹30K' },
+    { id: 'tech', label: 'Tech & Web Dev', icon: Code2, badge: 'Tailored Scope' },
     { id: 'branding', label: 'Branding & Identity', icon: Palette, badge: 'From ₹1.2L' },
     { id: 'experienceBranding', label: 'Experience & Events', icon: Layers, badge: 'From ₹2.5L' },
     { id: 'videoProduction', label: 'Video Production', icon: Camera, badge: 'From ₹32K' },

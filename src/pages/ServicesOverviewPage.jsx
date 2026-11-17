@@ -141,16 +141,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               <div key={category.id} className="space-y-8">
                 {/* Category Partition Header */}
                 <div className="pb-6 border-b border-slate-200">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${category.badgeColor}`}>
-                        {category.number}. {category.pillar.toUpperCase()}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-400">
-                        • {categoryServices.length} Specialized Services
-                      </span>
-                    </div>
-                  </div>
+                  
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mt-1">
                     {category.title}
                   </h2>
@@ -172,7 +163,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
                         className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/40 p-7 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 group"
                       >
                         <div>
-                          {/* Top Pillar Tag & Price */}
+                          {/* Top Pillar Tag & Scope/Timeline (No Price Mentioned) */}
                           <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                             <span className={`text-[11px] font-mono font-bold px-2.5 py-1 rounded-full ${
                               isBuild ? 'bg-red-50 text-red-700 border border-red-200' :
@@ -181,8 +172,8 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
                             }`}>
                               {service.pillarNumber}. {service.pillar}
                             </span>
-                            <span className="text-xs font-bold text-slate-900">
-                              From {service.startingPrice}
+                            <span className="text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200/80 px-2.5 py-0.5 rounded-md">
+                              {service.duration || 'Tailored Scope'}
                             </span>
                           </div>
 

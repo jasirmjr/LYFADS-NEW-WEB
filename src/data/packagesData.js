@@ -120,59 +120,59 @@ export const serviceRateCards = {
   tech: {
     id: 'tech',
     title: 'Tech & Web Development',
-    subtitle: 'Service Tiers, Scope of Deliverables & Budget Breakdown',
+    subtitle: 'Service Tiers & Scope of Deliverables',
     iconName: 'Code2',
     tiers: [
       {
         name: 'Basic',
         badge: 'Landing & Starter Web',
-        price: '₹30,000',
-        billing: 'One-Time Project',
+        price: 'Tailored Scope',
+        billing: 'Project-Based',
         description: 'For businesses needing a clean, rapid-launch responsive digital presence.',
         popular: false,
         deliverables: [
           '1–5 page responsive website or landing page',
           'Clean UI, UX design',
-          'Contact form & basic social media integration',
+          'Contact form, basic social media link',
           '2 rounds of revision',
           '15 days bug fix warranty'
         ],
-        cta: 'Choose Tech Basic'
+        cta: 'Inquire Tech Basic'
       },
       {
         name: 'Standard',
         badge: 'Custom Business Web & E-Com',
-        price: '₹1,20,000',
-        billing: 'One-Time Project',
+        price: 'Tailored Scope',
+        billing: 'Project-Based',
         description: 'Full-featured custom web architecture or complete e-commerce storefront.',
         popular: true,
         deliverables: [
           'Full custom website (up to 15 pages)',
-          'Complete E-commerce store (Shopify or Headless)',
-          'Custom UI, UX design tailored to brand identity',
-          'CRM & payment gateway integration (Razorpay, Stripe)',
-          'Interactive booking & inquiry tools',
+          'E-commerce store',
+          'Custom UI, UX design',
+          'CRM, payment gateway integration',
+          'Booking tools',
           '4 rounds of revision',
-          '60 days priority support & minor updates'
+          '60 days priority support & minor update'
         ],
-        cta: 'Choose Tech Standard'
+        cta: 'Inquire Tech Standard'
       },
       {
         name: 'Premium',
         badge: 'Enterprise SaaS & Web Apps',
-        price: '₹2,50,000',
-        billing: 'One-Time Project',
+        price: 'Tailored Scope',
+        billing: 'Project-Based',
         description: 'Bespoke web application, advanced SaaS frontend, and automated inventory sync.',
         popular: false,
         deliverables: [
-          'Custom web app & SaaS platforms (React, Next.js, Node.js)',
-          'Advanced e-commerce with custom cart & checkout logic',
-          'Motion UI design & micro-interactions',
+          'Custom web app, SaaS platforms',
+          'Advanced e-commerce',
+          'Motion UI design',
           'Custom APIs, inventory sync and AI workflow automation',
           'Unlimited revision during active sprint',
-          '6 months dedicated maintenance & uptime SLA'
+          '6 months dedicated maintenance'
         ],
-        cta: 'Choose Tech Premium'
+        cta: 'Inquire Tech Premium'
       }
     ]
   },

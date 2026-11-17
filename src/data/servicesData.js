@@ -5,46 +5,39 @@ export const servicesData = [
     pillar: 'Build',
     pillarNumber: '01',
     pillarTag: 'Tech & Architecture',
-    title: 'Custom Web Development',
-    shortDesc: 'Ultra-fast, responsive web apps and websites engineered with React, Next.js, and headless CMS for maximum search visibility and speed.',
-    h1: 'Custom Web Development Agency in Bengaluru',
-    tagline: 'High-Performance Websites Engineered for Bengaluru & Global Businesses',
-    startingPrice: '₹30,000',
-    duration: '2 - 4 Weeks',
-    heroBadge: 'Core Web Vitals < 1.2s Guaranteed',
-    overview: 'Slow, bloated WordPress themes kill conversions before your ad spend even has a chance. At LYF ADS, our in-house engineering team crafts bespoke React, Next.js, and modern full-stack web applications tailored to your exact business workflow. We build with lightweight semantic code, mobile-first design, micro-animations, and integrated analytics—so every visitor turns into a qualified pipeline opportunity.',
+    title: 'Starter Websites & Landing Pages',
+    shortDesc: 'Responsive 1–5 page websites and landing pages engineered with clean UI/UX, contact forms, social media integration, and warranty.',
+    h1: 'Starter Websites & Responsive Landing Pages Agency in Bengaluru',
+    tagline: 'Clean UI/UX Websites & Landing Pages Built to Launch Rapidly',
+    startingPrice: 'Tailored Scope',
+    duration: '1 - 2 Weeks',
+    heroBadge: '1–5 Pages • Clean UI/UX Design',
+    overview: 'Ideal for emerging brands and local businesses needing a fast, professional, responsive digital presence without unnecessary complexity. We engineer clean 1–5 page responsive websites and high-converting landing pages complete with modern UI/UX design, contact forms, social media links, and post-launch bug fix warranty.',
     deliverables: [
-      'Bespoke React / Next.js / Tailwind CSS architecture (no pre-made bloated templates)',
-      '100% Core Web Vitals optimization (Green 95+ score on mobile & desktop)',
-      'Headless CMS integration (Sanity, Strapi, or WordPress API for easy client updates)',
-      'Advanced technical SEO markup, Schema.org JSON-LD structured data & OpenGraph tags',
-      'Custom API integrations (CRM, WhatsApp Business API, Razorpay/Stripe, Zapier)',
-      'Interactive micro-interactions, calculators, and responsive touch gestures',
-      'Enterprise-grade security, automated daily backups & SSL setup'
+      '1–5 page responsive website or landing page',
+      'Clean UI, UX design',
+      'Contact form, basic social media link',
+      '2 rounds of revision',
+      '15 days bug fix warranty'
     ],
     inHouseTeamExecution: {
       summary: 'Handled 100% in-house with zero outsourcing friction.',
       roles: [
-        { role: 'UI/UX Architects', contribution: 'Wireframe user journeys, design atomic design systems in Figma, conduct usability audits.' },
-        { role: 'Full-Stack Developers', contribution: 'Write clean, maintainable React code, integrate backend endpoints, and optimize bundle sizes.' },
-        { role: 'Conversion Copywriters', contribution: 'Craft value proposition messaging that hooks visitors within the first 3 seconds.' },
-        { role: 'Analytics Engineers', contribution: 'Implement GA4, Google Tag Manager, custom server-side event tracking, and Meta CAPI.' }
+        { role: 'UI/UX Architects', contribution: 'Wireframe user journeys, design clean atomic layouts in Figma.' },
+        { role: 'Frontend Developers', contribution: 'Write clean, maintainable responsive code with zero bloat.' },
+        { role: 'Conversion Copywriters', contribution: 'Craft value proposition messaging that hooks visitors immediately.' }
       ]
     },
-    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Figma', 'TypeScript', 'Vercel / AWS'],
+    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Figma', 'TypeScript', 'Vercel'],
     relatedCaseStudyId: 'prime-properties',
     faqs: [
       {
-        q: 'Why build custom React instead of basic WordPress templates?',
-        a: 'Standard WordPress themes carry heavy CSS/JS payloads, slow plugin bloat, and security vulnerabilities that drag down page load speed to 4-6 seconds. Our custom React and Next.js builds load in under 1.2 seconds, boosting Google Quality Scores by up to 35% and drastically reducing your paid ad bounce rates.'
+        q: 'What is included in the Starter Website package?',
+        a: 'Up to 5 responsive pages or a comprehensive landing page, custom UI/UX design, mobile responsiveness, contact forms, social media links, and 15 days of post-launch bug fix warranty.'
       },
       {
-        q: 'Can our internal marketing team update content easily?',
-        a: 'Yes. We pair our frontend with an intuitive headless CMS (like Sanity, Strapi, or WordPress headless) so your marketing team can publish blogs, update banners, and edit text without touching code.'
-      },
-      {
-        q: 'How long does a full custom website take from kickoff to launch?',
-        a: 'A standard 6-10 page custom business website takes 3 to 4 weeks, including UX wireframing, copywriting, full-stack development, QA testing, and analytics integration.'
+        q: 'Can we expand the website later as our business grows?',
+        a: 'Yes! We build on modern modular frameworks so you can seamlessly scale into e-commerce, CRM integrations, or custom SaaS features whenever needed.'
       }
     ]
   },
@@ -53,45 +46,41 @@ export const servicesData = [
     pillar: 'Build',
     pillarNumber: '01',
     pillarTag: 'E-Commerce Tech',
-    title: 'E-Commerce Development',
-    shortDesc: 'High-converting Shopify, WooCommerce, and Headless storefronts built with seamless Indian checkout, 1-click UPI, and COD fraud verification.',
-    h1: 'Shopify & E-Commerce Store Development in Bengaluru',
-    tagline: 'Storefronts Built to Convert High-Intent Shoppers into Repeat Customers',
-    startingPrice: '₹55,000',
-    duration: '3 - 5 Weeks',
-    heroBadge: 'Optimized for Indian E-Commerce & 1-Click UPI',
-    overview: 'Most e-commerce stores lose over 70% of potential buyers at checkout due to friction, slow page loads, and clunky mobile UX. LYF ADS engineers high-converting e-commerce stores on Shopify, WooCommerce, and custom headless frameworks engineered specifically for the Indian consumer. From sub-second product pages to native Shiprocket/Delhivery tracking and automated WhatsApp order alerts, we engineer stores ready to scale.',
+    title: 'Full Custom Websites & E-Commerce',
+    shortDesc: 'Full custom business websites and complete e-commerce stores with custom UI/UX, CRM, payment gateway integration, and booking tools.',
+    h1: 'Full Custom Websites & E-Commerce Development in Bengaluru',
+    tagline: 'High-Converting Web Architecture, Storefronts & Automated Booking Workflows',
+    startingPrice: 'Tailored Scope',
+    duration: '2 - 4 Weeks',
+    heroBadge: 'Up to 15 Pages • Store & CRM Integration',
+    overview: 'Engineered for scaling businesses and direct-to-consumer brands that require bespoke multi-page web architectures or high-volume e-commerce storefronts. From custom UI/UX to CRM synchronization, payment gateway integrations, and booking systems, every deliverable is built for revenue.',
     deliverables: [
-      'Custom Shopify 2.0 theme design or Headless e-commerce build',
-      'Mobile-first UX with instant sticky "Add to Cart" and 1-click checkout drawers',
-      'Full Indian payment gateway setup (Razorpay, Cashfree, PhonePe UPI, PayU)',
-      'COD verification & RTO reduction mechanisms (OTP verification & fraud filters)',
-      'Automated logistics integration (Shiprocket, Delhivery, Bluedart, Pickrr)',
-      'Upsell, cross-sell, and dynamic cart volume bundle rules',
-      'Klaviyo / WhatsApp marketing flow automation (abandoned cart, post-purchase)'
+      'Full custom website (up to 15 pages)',
+      'E-commerce store',
+      'Custom UI, UX design',
+      'CRM, payment gateway integration',
+      'Booking tools',
+      '4 rounds of revision',
+      '60 days priority support & minor update'
     ],
     inHouseTeamExecution: {
       summary: 'Bridged directly with our video production and Meta ads team to ensure creative-to-cart synergy.',
       roles: [
-        { role: 'Shopify Liquid / React Engineers', contribution: 'Develop custom sections, optimize checkout speed, and ensure seamless app integrations.' },
+        { role: 'Full-Stack / Shopify Engineers', contribution: 'Develop custom sections, optimize checkout speed, and ensure seamless app integrations.' },
         { role: 'E-Commerce CRO Designers', contribution: 'Craft product page layouts with social proof widgets, benefit icons, and mobile ergonomics.' },
-        { role: 'Growth Strategists', contribution: 'Set up average order value (AOV) multipliers, bundling rules, and cart triggers.' }
+        { role: 'Systems Integrators', contribution: 'Connect CRM pipelines, payment gateways, and automated booking tools.' }
       ]
     },
-    techStack: ['Shopify Plus', 'Liquid', 'React', 'Razorpay', 'Klaviyo', 'Shiprocket', 'Tailwind CSS'],
+    techStack: ['Shopify Plus', 'React', 'Next.js', 'Razorpay', 'Klaviyo', 'Tailwind CSS'],
     relatedCaseStudyId: 'urban-botanics',
     faqs: [
       {
-        q: 'Can you help migrate our existing store from WooCommerce or Magento to Shopify?',
-        a: 'Yes, we handle complete, zero-downtime migrations including product catalogs, customer histories, SEO 301 redirects, and custom app logic without losing Google rankings.'
+        q: 'What payment gateways and CRMs can be integrated?',
+        a: 'We integrate Razorpay, Cashfree, Stripe, PayU, PhonePe UPI, along with CRMs like HubSpot, Zoho, LeadSquared, and automated calendar booking systems.'
       },
       {
-        q: 'How do you help reduce COD Return-to-Origin (RTO) rates?',
-        a: 'We integrate intelligent OTP verification, COD fee rules, and pre-shipping WhatsApp address confirmations that help our D2C clients drop RTO rates by 22% to 38%.'
-      },
-      {
-        q: 'Is ongoing maintenance included?',
-        a: 'Every build includes 30 days of post-launch hypercare, bug fixes, and speed monitoring, with optional monthly retainer support for continuous growth.'
+        q: 'Is post-launch support included?',
+        a: 'Yes, every Standard build includes 60 days of priority support, minor updates, and hypercare.'
       }
     ]
   },
@@ -99,42 +88,41 @@ export const servicesData = [
     slug: 'landing-pages',
     pillar: 'Build',
     pillarNumber: '01',
-    pillarTag: 'CRO & Funnels',
-    title: 'High-Converting Landing Pages',
-    shortDesc: 'Obsessively tested, conversion-rate-optimized landing pages designed to slash your Google & Meta cost-per-lead (CPL) by 40%+.',
-    h1: 'High-Converting Landing Page Design in Bengaluru',
-    tagline: 'Every Pixel Engineered to Turn Paid Clicks into High-Value Inquiries',
-    startingPrice: '₹25,000',
-    duration: '5 - 8 Days',
-    heroBadge: 'Average Conversion Rate: 8.4%',
-    overview: 'Driving paid traffic to your generic homepage is the fastest way to burn your advertising budget. LYF ADS designs high-impact landing pages engineered with direct-response psychological triggers, lightning-fast mobile rendering, and frictionless multi-step lead forms. Because our developers sit in the same room as our Google and Meta ad specialists, your landing page is built to maintain 100% message match with your ads.',
+    pillarTag: 'Web Apps & AI Automation',
+    title: 'Custom Web Apps, SaaS & AI Automation',
+    shortDesc: 'Bespoke custom web applications, SaaS platforms, advanced e-commerce, motion UI design, custom APIs, inventory sync, and AI workflow automation.',
+    h1: 'Custom Web Apps, SaaS & AI Automation Agency in Bengaluru',
+    tagline: 'Enterprise Web Applications, Custom APIs & Intelligent AI Workflows',
+    startingPrice: 'Tailored Scope',
+    duration: 'Custom Sprint',
+    heroBadge: 'SaaS • Motion UI • AI Workflow',
+    overview: 'When off-the-shelf software and basic templates fall short, LYF ADS builds bespoke web applications, SaaS platforms, and intelligent automation systems. From custom HRMS software and portals to motion UI design, advanced inventory sync, and AI workflow automation, we engineer software ready to scale.',
     deliverables: [
-      'Direct-response UX design with high-intent visual hierarchy',
-      'Persuasive copy written by Bengaluru ad copywriters focused on consumer pain points',
-      'Interactive multi-step lead qualification forms and WhatsApp click-to-chat triggers',
-      'Full Meta Pixel, Google Ads conversion tracking, and Microsoft Clarity heatmaps',
-      'Sub-1-second mobile load time with Next.js/Tailwind or lightweight custom HTML',
-      'Dynamic text replacement (DTR) for Google Ads keyword consistency',
-      'A/B split testing readiness (Headline, CTA, and offer variations)'
+      'Custom web app, SaaS platforms',
+      'Advanced e-commerce',
+      'Motion UI design',
+      'Custom APIs, inventory sync and AI workflow automation',
+      'Unlimited revision during active sprint',
+      '6 months dedicated maintenance'
     ],
     inHouseTeamExecution: {
-      summary: 'Co-created by performance media buyers and web developers.',
+      summary: 'Dedicated full-stack engineering squad assigned to your product sprint.',
       roles: [
-        { role: 'Direct-Response Copywriter', contribution: 'Writes irresistible hooks, benefit bullets, objection crushers, and risk-reversals.' },
-        { role: 'CRO Frontend Developer', contribution: 'Builds lightweight landing page with zero layout shift and instant form submissions.' },
-        { role: 'Performance Media Specialist', contribution: 'Configures Google Ads conversion values, lead scoring, and pixel match rates.' }
+        { role: 'System Architect', contribution: 'Architects scalable cloud microservices, API contracts, and database models.' },
+        { role: 'Motion UI / UX Designer', contribution: 'Designs fluid micro-interactions, responsive dashboards, and interactive design systems.' },
+        { role: 'Full-Stack Developers', contribution: 'Implement React/Next.js frontend, Node.js backend, and automated AI workflow pipelines.' }
       ]
     },
-    techStack: ['Next.js', 'Tailwind CSS', 'Google Tag Manager', 'Clarity Heatmaps', 'Zapier', 'Webhooks'],
+    techStack: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'OpenAI / Claude API', 'AWS / Vercel'],
     relatedCaseStudyId: 'medispire-clinics',
     faqs: [
       {
-        q: 'Why do our Google Ads need a dedicated landing page instead of our service page?',
-        a: 'A dedicated landing page strips out distracting navigation menus and keeps 100% focus on a single action (lead submission or call). This boosts Google Ads Quality Score, lowers cost-per-click, and routinely doubles conversion rates.'
+        q: 'What type of custom web apps and SaaS do you build?',
+        a: 'We engineer custom HRMS portals, B2B SaaS dashboards, multi-vendor marketplaces, AI-automated workflow integrations, and proprietary operational software.'
       },
       {
-        q: 'Can you integrate the landing page with our CRM or WhatsApp?',
-        a: 'Yes! Inquiries can automatically ping your sales reps via instant WhatsApp message, push directly into HubSpot/Zoho/LeadSquared, and trigger instant email notifications.'
+        q: 'What does the 6 months dedicated maintenance cover?',
+        a: 'It includes server monitoring, security patches, minor feature iterations, bug resolution, and uptime guarantees.'
       }
     ]
   },
@@ -656,9 +644,9 @@ export const pillarsSummary = [
     lightBg: 'bg-blue-50/60',
     borderColor: 'border-blue-200',
     services: [
-      { title: 'Custom Web Development', slug: 'web-development' },
-      { title: 'E-Commerce Development', slug: 'ecommerce-development' },
-      { title: 'High-Converting Landing Pages', slug: 'landing-pages' }
+      { title: 'Starter Websites & Landing Pages', slug: 'web-development' },
+      { title: 'Full Custom Websites & E-Commerce', slug: 'ecommerce-development' },
+      { title: 'Custom Web Apps, SaaS & AI Automation', slug: 'landing-pages' }
     ],
     howItConnects: 'A great video or ad campaign is wasted if your landing page takes 4 seconds to load. Our Build pillar ensures flawless speed and zero drop-off.'
   },
