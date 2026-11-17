@@ -52,7 +52,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-zinc-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-8">
-            From custom React/Next.js code and brand identity to cinema camera shoots, influencer marketing, and algorithmic Meta & Google ads.
+            From custom web architecture and brand films to targeted Meta and Google campaigns, we handle every step of your customer journey.
           </p>
 
           {/* Filter Pills Over Video */}
@@ -61,7 +61,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
               onClick={() => setSelectedPillar('all')}
               className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'all'
-                  ? 'bg-white text-slate-950 shadow-xl'
+                  ? 'bg-white text-slate-950 shadow-xl border border-white'
                   : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
@@ -69,50 +69,38 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
             </button>
             <button
               onClick={() => setSelectedPillar('build')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'build'
-                  ? 'bg-red-600 text-white shadow-xl shadow-red-600/30 border border-red-500'
+                  ? 'bg-white text-slate-950 shadow-xl border border-white'
                   : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
-              <Code2 className={`w-3.5 h-3.5 ${selectedPillar === 'build' ? 'text-white' : 'text-red-400'}`} />
-              <span>01. Build (Tech)</span>
+              Web & Tech
             </button>
             <button
               onClick={() => setSelectedPillar('create')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'create'
-                  ? 'bg-amber-600 text-white shadow-xl shadow-amber-600/30 border border-amber-500'
+                  ? 'bg-white text-slate-950 shadow-xl border border-white'
                   : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
-              <Film className={`w-3.5 h-3.5 ${selectedPillar === 'create' ? 'text-white' : 'text-amber-400'}`} />
-              <span>02. Create (Video & 3D)</span>
+              Video & Design
             </button>
             <button
               onClick={() => setSelectedPillar('grow')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 selectedPillar === 'grow'
-                  ? 'bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 border border-emerald-500'
+                  ? 'bg-white text-slate-950 shadow-xl border border-white'
                   : 'bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/25 drop-shadow-md'
               }`}
             >
-              <TrendingUp className={`w-3.5 h-3.5 ${selectedPillar === 'grow' ? 'text-white' : 'text-emerald-400'}`} />
-              <span>03. Grow (Performance Ads)</span>
+              Ads & SEO
             </button>
           </div>
         </div>
 
-        {/* Scroll Indicator at Bottom of Full-Screen Hero */}
-        <div className="relative z-10 pt-4 pb-2">
-          <a
-            href="#services-list"
-            className="inline-flex flex-col items-center gap-1.5 text-zinc-400 hover:text-white transition-colors text-xs font-medium animate-bounce cursor-pointer"
-          >
-            <span>Scroll to Services</span>
-            <ChevronDown className="w-4 h-4 text-red-500" />
-          </a>
-        </div>
+      
       </section>
 
       {/* Services Cards List */}
@@ -193,24 +181,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
         </div>
       </section>
 
-      {/* 3 Pillars Synergy Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="bg-gradient-to-br from-slate-950 via-obsidian-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-          <div className="space-y-2 max-w-2xl relative z-10">
-            <h3 className="text-2xl sm:text-3xl font-black">Want all 3 pillars working in synergy?</h3>
-            <p className="text-sm text-slate-300">
-              Claim our signature Unified Growth Partner retainer. We bundle custom web development, monthly cinema video shoots, and Meta/Google ad management under one roof.
-            </p>
-          </div>
-          <button
-            onClick={onOpenProposal}
-            className="px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-sm shadow-xl shadow-red-600/30 shrink-0 cursor-pointer transition-all active:scale-95 relative z-10"
-          >
-            Claim All-In-One Partner
-          </button>
-        </div>
-      </section>
+    
 
     </div>
   );
