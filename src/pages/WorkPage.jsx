@@ -62,7 +62,7 @@ export default function WorkPage({ onOpenProposal }) {
   const currentCategoryData = workCategories.find(c => c.id === activeCategory);
 
   return (
-    <div className="pb-24 bg-[#F8FAFC]">
+    <div className="bg-[#F8FAFC]">
       
       {/* Hero Header */}
       <section className="relative text-white pt-36 pb-20 border-b border-zinc-800 overflow-hidden bg-slate-950">
@@ -541,28 +541,28 @@ export default function WorkPage({ onOpenProposal }) {
         </div>
       )}
 
-      {/* Bottom Conversion Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="bg-obsidian-900 text-white rounded-[2.5rem] p-8 sm:p-14 border border-zinc-800 text-center space-y-5 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[200px] bg-red-600/15 rounded-full blur-[100px] pointer-events-none"></div>
+      {/* Bottom Conversion Banner - Full Width */}
+      <section className="w-full bg-obsidian-950 text-white py-20 sm:py-28 border-t border-zinc-800 relative overflow-hidden mt-16 sm:mt-20">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none"></div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Ready To Scale?</span>
           </span>
 
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white uppercase">
+          <h3 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white uppercase leading-tight">
             Ready to create your brand's next benchmark?
           </h3>
           
-          <p className="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
             Consolidate your web architecture, cinema brand films, and performance marketing under one accountable Bengaluru squad.
           </p>
 
           <div className="pt-2">
             <button
               onClick={onOpenProposal}
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-xl shadow-red-600/30 transition-all cursor-pointer"
+              className="px-9 py-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold text-sm tracking-wide shadow-xl shadow-red-600/30 transition-all hover:scale-105 cursor-pointer uppercase"
             >
               Get Free Strategy Proposal
             </button>
