@@ -1,256 +1,557 @@
-import React, { useState, useEffect } from 'react';
-import { Sparkles, TrendingUp, Filter, CheckCircle2, ArrowRight, Quote } from 'lucide-react';
-import { caseStudiesData as initialCaseStudies } from '../data/caseStudiesData';
-import { getCaseStudies } from '../lib/supabaseClient';
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  ArrowUpRight, 
+  Play, 
+  X, 
+  ArrowRight, 
+  CheckCircle2, 
+  Sparkles, 
+  TrendingUp, 
+  Filter, 
+  ChevronLeft,
+  Film,
+  Smartphone,
+  Code2,
+  Palette,
+  Target
+} from 'lucide-react';
+import { workCategories } from '../data/worksData';
 
 export default function WorkPage({ onOpenProposal }) {
-  const [studies, setStudies] = useState(initialCaseStudies);
-  const [selectedPillar, setSelectedPillar] = useState('All');
-  const [selectedIndustry, setSelectedIndustry] = useState('All');
+  // State: 'all' (shows all category overview cards) or category id (shows all works in that category)
+  const [activeCategory, setActiveCategory] = useState('all');
+  
+  // Video player modal state
+  const [modalVideo, setModalVideo] = useState(null); // { url, title, client }
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const liveStudies = await getCaseStudies();
-        if (liveStudies && liveStudies.length > 0) {
-          setStudies(liveStudies);
-        }
-      } catch (err) {
-        console.warn('Using bundled case studies', err);
+  // Hover preview video ref dictionary
+  const [hoveredMediaId, setHoveredMediaId] = useState(null);
+
+  // Scroll to section when category changes
+  const categorySectionRef = useRef(null);
+
+  const handleSelectCategory = (catId) => {
+    setActiveCategory(catId);
+    setTimeout(() => {
+      if (categorySectionRef.current) {
+        categorySectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    }
-    loadData();
+    }, 50);
+  };
+
+  const handleResetToAll = () => {
+    setActiveCategory('all');
+    setTimeout(() => {
+      if (categorySectionRef.current) {
+        categorySectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 50);
+  };
+
+  // Close modal on Escape
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setModalVideo(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const pillarsList = ['All', 'Full-Stack', 'Build', 'Create', 'Grow'];
-  const industriesList = ['All', 'Real Estate', 'D2C & E-Commerce', 'Healthcare & Clinics', 'B2B SaaS'];
-
-  const filteredStudies = studies.filter(study => {
-    const matchesPillar = selectedPillar === 'All' || study.pillar === selectedPillar;
-    const matchesIndustry = selectedIndustry === 'All' || study.industry.toLowerCase().includes(selectedIndustry.toLowerCase());
-    return matchesPillar && matchesIndustry;
-  });
+  const currentCategoryData = workCategories.find(c => c.id === activeCategory);
 
   return (
-    <div className="pt-28 pb-24 bg-[#F8FAFC]">
+    <div className="pb-24 bg-[#F8FAFC]">
       
       {/* Hero Header */}
-      <section className="bg-obsidian-950 text-white py-20 border-b border-zinc-800 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+      <section className="bg-obsidian-950 text-white pt-36 pb-20 border-b border-zinc-800 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20 mb-4">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>Verified Results & Real Case Studies</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20 mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Verified Results & Real Production Portfolio</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
+
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-black tracking-tight text-white mb-6 uppercase">
             Our Work Speaks in{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-brand-500 to-indigo-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
               Revenue & ROAS.
             </span>
           </h1>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed">
-            See how our in-house squad engineers high-converting websites, scripts cinema-grade commercials, and manages multi-crore ad campaigns across South India.
+
+          <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed font-normal mb-10">
+            See how our in-house Bengaluru squad engineers high-converting web architectures, scripts cinema-grade brand films, batches viral reels, and scales multi-crore ad campaigns.
           </p>
 
-          {/* Interactive Filters Bar */}
-          <div className="mt-10 bg-zinc-900/90 border border-zinc-800 p-4 rounded-2xl max-w-4xl mx-auto space-y-4">
-            
-            {/* Filter by Pillar */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs font-mono text-zinc-400 mr-2 flex items-center gap-1">
-                <Filter className="w-3 h-3 text-brand-400" /> Pillar:
-              </span>
-              {pillarsList.map(p => (
-                <button
-                  key={p}
-                  onClick={() => setSelectedPillar(p)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    selectedPillar === p
-                      ? 'bg-brand-600 text-white shadow-md'
-                      : 'bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-800'
-                  }`}
-                >
-                  {p}
-                </button>
-              ))}
-            </div>
+          {/* Category Switcher Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
+            <button
+              onClick={handleResetToAll}
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                activeCategory === 'all'
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/30 scale-105'
+                  : 'bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800'
+              }`}
+            >
+              All Categories ({workCategories.length})
+            </button>
 
-            {/* Filter by Industry */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-zinc-800">
-              <span className="text-xs font-mono text-zinc-400 mr-2">Industry:</span>
-              {industriesList.map(ind => (
-                <button
-                  key={ind}
-                  onClick={() => setSelectedIndustry(ind)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    selectedIndustry === ind
-                      ? 'bg-emerald-600 text-white shadow-md'
-                      : 'bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-800'
-                  }`}
-                >
-                  {ind}
-                </button>
-              ))}
-            </div>
-
+            {workCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => handleSelectCategory(cat.id)}
+                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeCategory === cat.id
+                    ? 'bg-red-600 text-white shadow-lg shadow-red-600/30 scale-105'
+                    : 'bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800'
+                }`}
+              >
+                {cat.title}
+              </button>
+            ))}
           </div>
+
         </div>
       </section>
 
-      {/* Case Studies List */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-        {filteredStudies.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-3xl border border-slate-200">
-            <p className="text-base text-slate-600">No case studies match this filter combination.</p>
-            <button
-              onClick={() => { setSelectedPillar('All'); setSelectedIndustry('All'); }}
-              className="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          filteredStudies.map((study) => (
-            <div
-              key={study.id}
-              id={study.id}
-              className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/40 overflow-hidden scroll-mt-32"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
-                
-                {/* Visual / Image Side (5 cols) */}
-                <div className="lg:col-span-5 relative bg-slate-900 min-h-[340px] flex flex-col justify-between p-6 sm:p-8 overflow-hidden">
-                  <img
-                    src={study.coverImage}
-                    alt={study.title}
-                    className="absolute inset-0 w-full h-full object-cover opacity-60"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+      {/* Main Works Section Container */}
+      <main ref={categorySectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
 
-                  <div className="relative z-10 flex flex-wrap gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-bold shadow-sm">
-                      {study.industry}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-mono">
-                      {study.location}
-                    </span>
-                  </div>
+        {/* 1. OVERVIEW MODE: ALL CATEGORY CARDS (Matching lyfads.com/works) */}
+        {activeCategory === 'all' && (
+          <div className="space-y-16">
+            {workCategories.map((category, idx) => {
+              const isEven = idx % 2 === 0;
 
-                  <div className="relative z-10 bg-obsidian-950/90 backdrop-blur-md border border-white/10 p-5 rounded-2xl text-white mt-auto">
-                    <div className="flex items-center justify-between pb-2 border-b border-white/10 mb-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                        Pillar: {study.pillar}
-                      </span>
-                      <span className="text-xs font-bold text-amber-300">{study.timeline}</span>
-                    </div>
-                    <div className="text-2xl sm:text-3xl font-black text-emerald-400">
-                      {study.heroMetric}
-                    </div>
-                    <span className="text-xs text-zinc-300 font-medium">
-                      {study.secondaryMetric}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content Side (7 cols) */}
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
-                  
-                  <div className="space-y-5">
-                    <div>
-                      <span className="text-xs font-bold text-brand-600 block mb-1">
-                        Client: {study.client}
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-                        {study.title}
-                      </h2>
-                    </div>
-
-                    {/* Problem */}
-                    <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 text-xs sm:text-sm">
-                      <strong className="text-rose-700 font-bold block mb-1 uppercase tracking-wider text-[10px]">
-                        The Challenge / Problem:
-                      </strong>
-                      <p className="text-slate-700 leading-relaxed">{study.problem}</p>
-                    </div>
-
-                    {/* What We Executed */}
-                    <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs sm:text-sm">
-                      <strong className="text-brand-700 font-bold block mb-1.5 uppercase tracking-wider text-[10px]">
-                        What LYF ADS In-House Squad Executed:
-                      </strong>
-                      <ul className="space-y-1.5 text-slate-700">
-                        {study.whatWeDid.map((step, sIdx) => (
-                          <li key={sIdx} className="flex items-start gap-2">
-                            <span className="text-brand-600 font-bold">✓</span>
-                            <span>{step}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Results Metrics Strip */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {study.results.map((res, rIdx) => (
-                        <div key={rIdx} className="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                          <span className="text-[10px] text-slate-500 block truncate">{res.label}</span>
-                          <span className="text-base font-black text-slate-900 block mt-0.5">{res.value}</span>
-                          <span className="text-[10px] font-bold text-emerald-600">{res.change}</span>
+              return (
+                <div
+                  key={category.id}
+                  className="bg-white rounded-[2.5rem] border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-10 lg:p-12 hover:shadow-2xl transition-all duration-300 group overflow-hidden"
+                >
+                  <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
+                    isEven ? '' : 'lg:grid-flow-dense'
+                  }`}>
+                    
+                    {/* Text Side (5 Columns) */}
+                    <div className={`lg:col-span-5 flex flex-col justify-between ${
+                      isEven ? 'order-1' : 'order-1 lg:order-2 lg:col-start-8'
+                    }`}>
+                      <div>
+                        {/* Eyebrow with Red Bar */}
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className="w-6 h-0.5 bg-red-600 rounded-full"></div>
+                          <span className="text-[11px] font-bold text-red-600 uppercase tracking-widest font-mono">
+                            {category.eyebrow}
+                          </span>
                         </div>
-                      ))}
-                    </div>
 
-                    {/* Testimonial Quote */}
-                    {study.testimonial && (
-                      <div className="p-4 rounded-2xl bg-slate-50 border-l-4 border-brand-500 text-xs sm:text-sm italic text-slate-700">
-                        "{study.testimonial.quote}"
-                        <p className="text-[11px] font-bold text-slate-900 mt-2 not-italic">
-                          — {study.testimonial.author}, {study.testimonial.role} ({study.testimonial.company})
+                        {/* Big Bold Uppercase Title */}
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-slate-950 uppercase tracking-tight leading-none mb-5">
+                          {category.title}
+                        </h2>
+
+                        {/* Tagline */}
+                        <p className="text-sm sm:text-base font-semibold text-slate-800 mb-3 leading-snug">
+                          {category.tagline}
                         </p>
-                      </div>
-                    )}
-                  </div>
 
-                  {/* Bottom Action */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1.5">
-                      {study.tags.map((tag, tIdx) => (
-                        <span key={tIdx} className="px-2.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">
-                          #{tag}
-                        </span>
-                      ))}
+                        {/* Description */}
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">
+                          {category.description}
+                        </p>
+
+                        {/* Stats pill */}
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold mb-8">
+                          <Sparkles className="w-3.5 h-3.5 text-red-600" />
+                          <span>{category.stats}</span>
+                        </div>
+                      </div>
+
+                      {/* View Works Button */}
+                      <div>
+                        <button
+                          onClick={() => handleSelectCategory(category.id)}
+                          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md group cursor-pointer"
+                        >
+                          <span>View Works</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </button>
+                      </div>
                     </div>
 
-                    <button
-                      onClick={onOpenProposal}
-                      className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Replicate This Result</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                    {/* Media Collage Side (7 Columns) - 6 Thumbnail Mosaic Grid */}
+                    <div className={`lg:col-span-7 ${
+                      isEven ? 'order-2' : 'order-2 lg:order-1 lg:col-start-1'
+                    }`}>
+                      <div className="grid grid-cols-3 grid-rows-2 gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 bg-slate-50 border border-slate-200/80 rounded-3xl overflow-hidden shadow-inner">
+                        {category.collage.map((item, mIdx) => {
+                          const isHovered = hoveredMediaId === `${category.id}-${item.id}`;
 
+                          return (
+                            <div
+                              key={item.id}
+                              onMouseEnter={() => setHoveredMediaId(`${category.id}-${item.id}`)}
+                              onMouseLeave={() => setHoveredMediaId(null)}
+                              onClick={() => {
+                                if (item.videoUrl) {
+                                  setModalVideo({ url: item.videoUrl, title: item.title, client: item.client });
+                                } else {
+                                  handleSelectCategory(category.id);
+                                }
+                              }}
+                              className="relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 group/thumb cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
+                            >
+                              {/* Background Image / Video Still */}
+                              <img
+                                src={item.image}
+                                alt={item.title}
+                                className={`w-full h-full object-cover transition-transform duration-500 ${
+                                  isHovered ? 'scale-110' : 'scale-100'
+                                }`}
+                              />
+
+                              {/* Dark Gradient Overlay */}
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+                              {/* Badge Block for item.isBadge */}
+                              {item.isBadge ? (
+                                <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs flex flex-col justify-end p-3 sm:p-4 text-white">
+                                  <div className="w-4 h-0.5 bg-red-600 mb-1.5"></div>
+                                  <span className="text-[9px] uppercase tracking-wider text-red-400 font-mono font-bold block">
+                                    {item.tag || 'Category'}
+                                  </span>
+                                  <span className="text-xs sm:text-sm font-heading font-black uppercase text-white tracking-tight">
+                                    {item.badgeText}
+                                  </span>
+                                </div>
+                              ) : (
+                                <>
+                                  {/* Play Icon Overlay for Videos */}
+                                  {item.hasVideo && (
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                      <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transition-transform duration-300 ${
+                                        isHovered ? 'scale-110 bg-red-600 ring-4 ring-white/30' : 'scale-90 bg-black/60'
+                                      }`}>
+                                        <Play className="w-4 h-4 fill-white ml-0.5" />
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Bottom Title Bar on Thumbnail */}
+                                  <div className="absolute bottom-0 inset-x-0 p-2 sm:p-3 text-white">
+                                    <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-300 block truncate">
+                                      {item.tag}
+                                    </span>
+                                    <span className="text-[11px] sm:text-xs font-bold block truncate text-white">
+                                      {item.title}
+                                    </span>
+                                  </div>
+                                </>
+                              )}
+
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Hint under collage */}
+                      <div className="flex items-center justify-between mt-2.5 px-3 text-[11px] text-slate-400">
+                        <span>Click thumbnail to play video or view details</span>
+                        <span className="font-semibold text-red-600">6 Sample Previews</span>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 2. CATEGORY DRILL-DOWN MODE: ALL WORKS UNDER SELECTED CATEGORY */}
+        {activeCategory !== 'all' && currentCategoryData && (
+          <div className="space-y-10 animate-in fade-in duration-300">
+            
+            {/* Top Navigation & Category Title */}
+            <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-lg shadow-slate-200/40">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <button
+                  onClick={handleResetToAll}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-red-600 transition-colors uppercase tracking-wider cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Back to All Categories</span>
+                </button>
+
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                  <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                    {currentCategoryData.works.length} Featured Works
+                  </span>
+                  <span>•</span>
+                  <span>{currentCategoryData.stats}</span>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-0.5 bg-red-600"></div>
+                  <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-widest">
+                    {currentCategoryData.eyebrow} ARCHIVE
+                  </span>
                 </div>
 
+                <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-950 uppercase tracking-tight">
+                  {currentCategoryData.title}
+                </h2>
+                
+                <p className="text-sm sm:text-base text-slate-600 max-w-3xl mt-2 leading-relaxed">
+                  {currentCategoryData.description}
+                </p>
               </div>
             </div>
-          ))
-        )}
-      </section>
 
-      {/* CTA Bottom Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="bg-obsidian-900 text-white rounded-3xl p-8 sm:p-12 border border-zinc-800 text-center space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-black">Ready to create our next benchmark case study?</h3>
-          <p className="text-sm text-zinc-300 max-w-xl mx-auto">
-            Book a strategy audit with our Bengaluru leadership team to map out your 90-day growth plan.
-          </p>
-          <button
-            onClick={onOpenProposal}
-            className="px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-xl shadow-brand-600/30 cursor-pointer"
+            {/* List of All Works in this Category */}
+            <div className="space-y-12">
+              {currentCategoryData.works.map((work, wIdx) => (
+                <div
+                  key={work.id}
+                  className="bg-white rounded-[2rem] border border-slate-200 shadow-xl shadow-slate-200/40 overflow-hidden hover:shadow-2xl transition-all duration-300"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                    
+                    {/* Media / Video Preview Column (5 cols) */}
+                    <div className="lg:col-span-5 relative bg-slate-950 min-h-[320px] sm:min-h-[380px] overflow-hidden group/media flex flex-col justify-between p-6 sm:p-8">
+                      <img
+                        src={work.coverImage}
+                        alt={work.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover/media:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+
+                      {/* Top Badges */}
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-bold shadow-md">
+                          {work.client}
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-black/60 text-white text-xs font-mono backdrop-blur-md">
+                          {work.year}
+                        </span>
+                      </div>
+
+                      {/* Center Play Button */}
+                      {work.hasVideo && (
+                        <div 
+                          onClick={() => setModalVideo({ url: work.videoUrl, title: work.title, client: work.client })}
+                          className="relative z-10 my-auto flex flex-col items-center justify-center cursor-pointer group/btn"
+                        >
+                          <div className="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center shadow-2xl group-hover/btn:scale-110 group-hover/btn:bg-red-500 transition-all duration-300">
+                            <Play className="w-7 h-7 fill-white ml-1" />
+                          </div>
+                          <span className="text-xs font-bold text-white mt-3 bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm">
+                            Click to Watch Video
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Bottom Metric Strip on Image */}
+                      <div className="relative z-10 bg-slate-950/90 backdrop-blur-md border border-white/15 p-4 rounded-2xl text-white">
+                        <span className="text-[10px] uppercase font-mono text-zinc-400 block mb-0.5">Verified Metric</span>
+                        <div className="text-2xl font-black text-emerald-400">
+                          {work.heroMetric}
+                        </div>
+                        <span className="text-xs text-zinc-300">
+                          {work.secondaryMetric}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Details Column (7 cols) */}
+                    <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+                      <div className="space-y-5">
+                        
+                        <div>
+                          <span className="text-xs font-bold text-red-600 block mb-1">
+                            Client: {work.client} • {work.location}
+                          </span>
+                          <h3 className="text-xl sm:text-2xl font-heading font-black text-slate-950 leading-snug">
+                            {work.title}
+                          </h3>
+                        </div>
+
+                        {/* Summary */}
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                          {work.summary}
+                        </p>
+
+                        {/* What LYF ADS Squad Executed */}
+                        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
+                          <strong className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-2 font-mono">
+                            Execution Breakdown:
+                          </strong>
+                          <ul className="space-y-1.5 text-slate-700">
+                            {work.whatWeDid.map((step, sIdx) => (
+                              <li key={sIdx} className="flex items-start gap-2">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Results Strip */}
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          {work.results.map((res, rIdx) => (
+                            <div key={rIdx} className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                              <span className="text-[10px] text-slate-500 block truncate">{res.label}</span>
+                              <span className="text-base font-black text-slate-900 block mt-0.5">{res.value}</span>
+                              <span className="text-[10px] font-bold text-emerald-600">{res.change}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                      </div>
+
+                      {/* Bottom Footer with Tags & Actions */}
+                      <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {work.tags.map((tag, tIdx) => (
+                            <span key={tIdx} className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                          {work.hasVideo && (
+                            <button
+                              onClick={() => setModalVideo({ url: work.videoUrl, title: work.title, client: work.client })}
+                              className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                              <Play className="w-3.5 h-3.5 fill-slate-900" />
+                              <span>Play Video</span>
+                            </button>
+                          )}
+
+                          <button
+                            onClick={onOpenProposal}
+                            className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-red-600/20 cursor-pointer"
+                          >
+                            <span>Replicate Result</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Back to All Categories button at bottom */}
+            <div className="text-center pt-8">
+              <button
+                onClick={handleResetToAll}
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Return to Category Overview</span>
+              </button>
+            </div>
+
+          </div>
+        )}
+
+      </main>
+
+      {/* Video Player Modal */}
+      {modalVideo && (
+        <div 
+          onClick={() => setModalVideo(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-obsidian-950 border border-zinc-800 rounded-3xl overflow-hidden max-w-4xl w-full shadow-2xl relative"
           >
-            Claim Free Growth Audit
-          </button>
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 text-white">
+              <div>
+                <span className="text-[10px] font-mono uppercase text-red-500 font-bold block">
+                  {modalVideo.client || 'LYF ADS Showcase'}
+                </span>
+                <h4 className="text-sm sm:text-base font-bold text-white truncate">
+                  {modalVideo.title}
+                </h4>
+              </div>
+
+              <button
+                onClick={() => setModalVideo(null)}
+                className="w-9 h-9 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Video Player Container */}
+            <div className="relative aspect-video bg-black flex items-center justify-center">
+              <video
+                src={modalVideo.url}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-contain"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 bg-zinc-900/60 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+              <span>Produced 100% In-House by LYF ADS Bengaluru</span>
+              <button
+                onClick={() => {
+                  setModalVideo(null);
+                  onOpenProposal();
+                }}
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition-colors cursor-pointer"
+              >
+                Get Proposal For This Scope
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Conversion Banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="bg-obsidian-900 text-white rounded-[2.5rem] p-8 sm:p-14 border border-zinc-800 text-center space-y-5 relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[200px] bg-red-600/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Ready To Scale?</span>
+          </span>
+
+          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white uppercase">
+            Ready to create your brand's next benchmark?
+          </h3>
+          
+          <p className="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+            Consolidate your web architecture, cinema brand films, and performance marketing under one accountable Bengaluru squad.
+          </p>
+
+          <div className="pt-2">
+            <button
+              onClick={onOpenProposal}
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-xl shadow-red-600/30 transition-all cursor-pointer"
+            >
+              Get Free Strategy Proposal
+            </button>
+          </div>
         </div>
       </section>
 
