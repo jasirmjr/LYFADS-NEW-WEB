@@ -64,17 +64,17 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
             preload="auto"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           >
-            <source src="/111.mp4" type="video/mp4" />
+            <source src="/web.mp4" type="video/mp4" />
           </video>
         </div>
 
         {/* Top/Center Content Over Video */}
         <div className="my-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-6 font-sans leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black italic tracking-tight text-white mb-6 font-heading leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
             Everything Your Brand Needs to{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
-              Win in 2026.
+              Grow
             </span>
           </h1>
 
@@ -142,7 +142,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
                 {/* Category Partition Header */}
                 <div className="pb-6 border-b border-slate-200">
                   
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mt-1">
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black italic uppercase text-slate-900 tracking-tight mt-1">
                     {category.title}
                   </h2>
                   <p className="text-sm sm:text-base text-slate-500 max-w-3xl mt-1.5 font-normal">
@@ -163,21 +163,9 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
                         className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/40 p-7 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 group"
                       >
                         <div>
-                          {/* Top Pillar Tag & Scope/Timeline (No Price Mentioned) */}
-                          <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-                            <span className={`text-[11px] font-mono font-bold px-2.5 py-1 rounded-full ${
-                              isBuild ? 'bg-red-50 text-red-700 border border-red-200' :
-                              isCreate ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                              'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            }`}>
-                              {service.pillarNumber}. {service.pillar}
-                            </span>
-                            <span className="text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200/80 px-2.5 py-0.5 rounded-md">
-                              {service.duration || 'Tailored Scope'}
-                            </span>
-                          </div>
+                         
 
-                          <h3 className="text-xl font-black text-slate-900 mb-2 group-hover:text-red-600 transition-colors">
+                          <h3 className="text-xl font-heading font-black tracking-tight text-slate-900 mb-2 group-hover:text-red-600 transition-colors">
                             {service.title}
                           </h3>
 

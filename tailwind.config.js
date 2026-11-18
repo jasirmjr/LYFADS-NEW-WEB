@@ -31,7 +31,8 @@ export default {
       },
       fontFamily: {
         sans: ['Outfit', '"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['Montserrat', 'Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+        heading: ['Montserrat', 'Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       letterSpacing: {
         tighter: '-0.04em',
