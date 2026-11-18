@@ -124,6 +124,9 @@ export default function App() {
 
             {/* Other Core Pages */}
             <Route path="/work" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
+            <Route path="/work/:categorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
+            <Route path="/works" element={<Navigate to="/work" replace />} />
+            <Route path="/works/:categorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/industries" element={<IndustriesPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/about" element={<AboutPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/packages" element={<PackagesPage onOpenProposal={handleOpenProposal} />} />
