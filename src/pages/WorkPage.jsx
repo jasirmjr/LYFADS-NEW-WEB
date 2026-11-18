@@ -32,11 +32,17 @@ const resolveCategoryId = (slug) => {
   return found ? found.id : 'all';
 };
 
+const resolveSubCategory = (categoryData, subSlug) => {
+  if (!categoryData || !categoryData.subCategories || !subSlug || subSlug === 'all') return null;
+  const clean = subSlug.toLowerCase();
+  return categoryData.subCategories.find(s => s.id === clean || s.slug === clean) || null;
+};
+
 export default function WorkPage({ onOpenProposal }) {
-  const { categorySlug } = useParams();
+  const { categorySlug, subCategorySlug } = useParams();
   const navigate = useNavigate();
 
-  // State: 'all' (shows all category overview cards) or category id (shows dedicated category gallery)
+  // State: 'all' (shows all category overview cards) or category id
   const [activeCategory, setActiveCategory] = useState(() => resolveCategoryId(categorySlug));
   
   // Video player modal state
@@ -52,9 +58,31 @@ export default function WorkPage({ onOpenProposal }) {
     setActiveCategory(resolveCategoryId(categorySlug));
   }, [categorySlug]);
 
+  const currentCategoryData = workCategories.find(c => c.id === activeCategory);
+  const currentSubCategoryData = resolveSubCategory(currentCategoryData, subCategorySlug);
+
   const handleSelectCategory = (catId) => {
     setActiveCategory(catId);
     navigate(`/work/${catId}`);
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
+  };
+
+  const handleSelectSubCategory = (subCatSlug) => {
+    if (!currentCategoryData) return;
+    navigate(`/work/${currentCategoryData.id}/${subCatSlug}`);
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
+  };
+
+  const handleBackToCategory = () => {
+    if (!currentCategoryData) {
+      navigate('/work');
+    } else {
+      navigate(`/work/${currentCategoryData.id}`);
+    }
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 50);
@@ -78,8 +106,6 @@ export default function WorkPage({ onOpenProposal }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  const currentCategoryData = workCategories.find(c => c.id === activeCategory);
 
   return (
     <div className="bg-[#F8FAFC]">
@@ -135,8 +161,8 @@ export default function WorkPage({ onOpenProposal }) {
         </section>
       )}
 
-      {/* 2. DEDICATED CATEGORY HEADER: Shown inside a specific category (Matching lyfads.com/works/1) */}
-      {activeCategory !== 'all' && currentCategoryData && (
+      {/* 2. DEDICATED CATEGORY HEADER: Shown inside a specific category (e.g. /work/commercial) */}
+      {activeCategory !== 'all' && currentCategoryData && !currentSubCategoryData && (
         <section className="pt-32 sm:pt-36 pb-8 border-b border-slate-200/80 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <button
@@ -155,9 +181,96 @@ export default function WorkPage({ onOpenProposal }) {
               {currentCategoryData.title}
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-500 font-medium">
-              {(currentCategoryData.galleryWorks || currentCategoryData.works).length} production works in this category
+            <p className="text-xs sm:text-base text-slate-500 font-medium mb-8">
+              {currentCategoryData.subCategories?.length || 0} Sub-Categories • Select a sub-category below to explore all production works
             </p>
+
+            {/* Quick Sub-Category Switcher Filter Pills */}
+            {currentCategoryData.subCategories && currentCategoryData.subCategories.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mr-2 hidden sm:inline-flex items-center gap-1.5">
+                  <Filter className="w-3.5 h-3.5 text-red-600" />
+                  Sub-Categories:
+                </span>
+                {currentCategoryData.subCategories.map((subCat) => (
+                  <button
+                    key={subCat.id}
+                    onClick={() => handleSelectSubCategory(subCat.slug)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-slate-100 hover:bg-slate-950 text-slate-700 hover:text-white border border-slate-200/80 hover:border-slate-950 shadow-2xs hover:scale-105"
+                  >
+                    <span>{subCat.title}</span>
+                    <span className="ml-1.5 opacity-60 font-mono text-[10px]">({subCat.works?.length || 0})</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 3. DEDICATED SUB-CATEGORY HEADER: Shown inside a specific sub-category (e.g. /work/commercial/moonbliss) */}
+      {activeCategory !== 'all' && currentCategoryData && currentSubCategoryData && (
+        <section className="pt-32 sm:pt-36 pb-8 border-b border-slate-200/80 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <button
+                onClick={handleBackToCategory}
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-500 hover:text-red-600 transition-colors uppercase tracking-wider cursor-pointer group"
+              >
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                <span>Back to {currentCategoryData.title}</span>
+              </button>
+
+              <span className="text-slate-300">•</span>
+
+              <button
+                onClick={handleResetToAll}
+                className="text-xs font-mono font-bold text-slate-400 hover:text-slate-700 transition-colors uppercase tracking-wider cursor-pointer"
+              >
+                All Categories
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-6 h-0.5 bg-red-600 rounded-full"></div>
+              <span className="text-[11px] font-mono font-bold text-red-600 uppercase tracking-widest block">
+                {currentCategoryData.title} / {currentSubCategoryData.eyebrow || 'SUB-CATEGORY ARCHIVE'}
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl font-heading font-black uppercase text-slate-950 tracking-tight leading-none mb-3">
+              {currentSubCategoryData.title}
+            </h1>
+
+            <p className="text-xs sm:text-base text-slate-600 max-w-3xl leading-relaxed font-normal mb-8">
+              {currentSubCategoryData.description}
+            </p>
+
+            {/* Quick Sibling Sub-Categories Switcher */}
+            {currentCategoryData.subCategories && currentCategoryData.subCategories.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mr-2 hidden sm:inline-block">
+                  Other Sub-Categories:
+                </span>
+                {currentCategoryData.subCategories.map((subCat) => {
+                  const isActive = subCat.id === currentSubCategoryData.id || subCat.slug === currentSubCategoryData.slug;
+                  return (
+                    <button
+                      key={subCat.id}
+                      onClick={() => handleSelectSubCategory(subCat.slug)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80'
+                      }`}
+                    >
+                      <span>{subCat.title}</span>
+                      <span className="ml-1 opacity-70 font-mono text-[10px]">({subCat.works?.length || 0})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -309,46 +422,163 @@ export default function WorkPage({ onOpenProposal }) {
           </div>
         )}
 
-        {/* 2. DEDICATED CATEGORY GALLERY GRID (Matching lyfads.com/works/1) */}
-        {activeCategory !== 'all' && currentCategoryData && (
+        {/* 2. CATEGORY VIEW: LIST OF SUB-CATEGORIES (e.g. /work/commercial) */}
+        {activeCategory !== 'all' && currentCategoryData && !currentSubCategoryData && (
           <div className="space-y-12 animate-in fade-in duration-300">
             
-            {/* 4-Column Responsive Production Cards Grid */}
+            {/* 4-Column Responsive Sub-Category Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {(currentCategoryData.galleryWorks || currentCategoryData.works).map((item, wIdx) => (
+              {(currentCategoryData.subCategories || []).map((subCat, sIdx) => (
                 <div
-                  key={item.id || wIdx}
-                  onClick={() => {
-                    if (item.videoUrl) {
-                      setModalVideo({ url: item.videoUrl, title: item.title, client: item.client });
-                    }
-                  }}
+                  key={subCat.id || sIdx}
+                  onClick={() => handleSelectSubCategory(subCat.slug)}
                   className="bg-white rounded-3xl border border-slate-200/90 p-3 sm:p-3.5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
                 >
-                  {/* Media Thumbnail Container with auto-playing video */}
+                  {/* Media Thumbnail Container with auto-playing video preview */}
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden relative bg-slate-950 mb-3.5">
-                    {item.videoUrl ? (
+                    {subCat.videoUrl ? (
                       <video
                         autoPlay
                         muted
                         loop
                         playsInline
                         preload="auto"
-                        poster={item.image || item.coverImage}
+                        poster={subCat.coverImage}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       >
-                        <source src={item.videoUrl} type="video/mp4" />
+                        <source src={subCat.videoUrl} type="video/mp4" />
                       </video>
                     ) : (
                       <img
-                        src={item.image || item.coverImage}
-                        alt={item.title}
+                        src={subCat.coverImage}
+                        alt={subCat.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
+
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+                    {/* Top Tag Badge */}
+                    {subCat.tag && (
+                      <div className="absolute top-2.5 left-2.5 z-10">
+                        <span className="px-2.5 py-1 rounded-lg bg-black/60 text-white font-mono text-[10px] font-bold backdrop-blur-md uppercase tracking-wider">
+                          {subCat.tag}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Center Folder/Play Icon Indicator */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300">
+                        <FolderOpen className="w-5 h-5 ml-0.5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Title & Sub-Category Info */}
+                  <div className="px-1.5 pb-1">
+                    <h3 className="font-heading font-black text-base sm:text-lg text-slate-950 uppercase tracking-tight group-hover:text-red-600 transition-colors truncate">
+                      {subCat.title}
+                    </h3>
+                    <div className="flex items-center justify-between mt-1.5">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-slate-600 transition-colors">
+                        {subCat.works?.length || 0} Production Works
+                      </span>
+                      <span className="text-[11px] font-bold text-red-600 flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                        Explore <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom Next Level Collaboration Box */}
+            <div className="w-full bg-[#f8f9fa] rounded-[28px] p-6 sm:p-10 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6 mt-16 sm:mt-20">
+              <div className="space-y-1.5 text-center sm:text-left">
+                <h2 className="text-2xl sm:text-4xl font-heading font-black italic uppercase tracking-tight text-slate-950">
+                  NEXT LEVEL?
+                </h2>
+                <p className="text-sm text-slate-600 font-normal">
+                  Let's collaborate and bring your brand story to life.
+                </p>
+              </div>
+              <button
+                onClick={onOpenProposal}
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-slate-950 text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-red-600 transition-all shadow-md shrink-0 hover:scale-105 cursor-pointer"
+              >
+                <span>Start A Project</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+
+          </div>
+        )}
+
+        {/* 3. DEDICATED SUB-CATEGORY VIEW: LIST OF ALL WORKS IN THIS SUB-CATEGORY (e.g. /work/commercial/moonbliss) */}
+        {activeCategory !== 'all' && currentCategoryData && currentSubCategoryData && (
+          <div className="space-y-12 animate-in fade-in duration-300">
+            
+            {/* Header description pill */}
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <Layers className="w-4 h-4 text-red-600" />
+                <span>Showing All {currentSubCategoryData.works?.length || 0} Production Works</span>
+              </div>
+              <button
+                onClick={handleBackToCategory}
+                className="text-xs font-mono font-bold text-red-600 hover:text-slate-950 transition-colors uppercase tracking-wider cursor-pointer"
+              >
+                ← View All Sub-Categories
+              </button>
+            </div>
+
+            {/* 4-Column Responsive Production Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {(currentSubCategoryData.works || []).map((work, wIdx) => (
+                <div
+                  key={work.id || wIdx}
+                  onClick={() => {
+                    if (work.videoUrl) {
+                      setModalVideo({ url: work.videoUrl, title: work.title, client: work.client });
+                    }
+                  }}
+                  className="bg-white rounded-3xl border border-slate-200/90 p-3 sm:p-3.5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                >
+                  {/* Media Thumbnail Container with auto-playing video */}
+                  <div className="aspect-[4/3] rounded-2xl overflow-hidden relative bg-slate-950 mb-3.5">
+                    {work.videoUrl ? (
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        poster={work.coverImage || work.image}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      >
+                        <source src={work.videoUrl} type="video/mp4" />
+                      </video>
+                    ) : (
+                      <img
+                        src={work.coverImage || work.image}
+                        alt={work.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     )}
 
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+
+                    {/* Tag badge */}
+                    {work.tag && (
+                      <div className="absolute top-2.5 left-2.5 z-10">
+                        <span className="px-2 py-0.5 rounded-md bg-black/60 text-white font-mono text-[9px] font-bold backdrop-blur-md uppercase tracking-wider">
+                          {work.tag}
+                        </span>
+                      </div>
+                    )}
 
                     {/* Centered Red Play Badge */}
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -360,19 +590,33 @@ export default function WorkPage({ onOpenProposal }) {
 
                   {/* Card Title & Subtitle */}
                   <div className="px-1.5 pb-1">
-                    <h3 className="font-heading font-black text-sm sm:text-base text-slate-950 uppercase tracking-tight group-hover:text-red-600 transition-colors truncate">
-                      {item.client || item.title}
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-red-600 font-bold block mb-0.5">
+                      {work.client}
+                    </span>
+                    <h3 className="font-heading font-black text-sm sm:text-base text-slate-950 uppercase tracking-tight group-hover:text-red-600 transition-colors line-clamp-2">
+                      {work.title}
                     </h3>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-slate-600 transition-colors block mt-1">
-                      {item.subtext || 'CLICK TO PLAY PRODUCTION VIDEO'}
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-slate-600 transition-colors block mt-2">
+                      {work.subtext || 'CLICK TO PLAY PRODUCTION VIDEO'}
                     </span>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Bottom Next Level Collaboration Box (matching lyfads.com/works/1) */}
-            <div className="w-full bg-[#f8f9fa] rounded-[28px] p-6 sm:p-10 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6 mt-16 sm:mt-20">
+            {/* Bottom Back Button */}
+            <div className="text-center pt-6">
+              <button
+                onClick={handleBackToCategory}
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-slate-900 hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Return to {currentCategoryData.title} Sub-Categories</span>
+              </button>
+            </div>
+
+            {/* Bottom Next Level Collaboration Box */}
+            <div className="w-full bg-[#f8f9fa] rounded-[28px] p-6 sm:p-10 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6 mt-16">
               <div className="space-y-1.5 text-center sm:text-left">
                 <h2 className="text-2xl sm:text-4xl font-heading font-black italic uppercase tracking-tight text-slate-950">
                   NEXT LEVEL?

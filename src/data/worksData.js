@@ -1,6 +1,211 @@
 export const workCategories = [
   {
     id: 'commercial',
+    subCategories: [
+      {
+        "id": "selligo",
+        "slug": "selligo",
+        "title": "SELLIGO",
+        "eyebrow": "App & FinTech Brand Commercials",
+        "tag": "App TVC",
+        "description": "Cinema-grade promotional films and feature walkthroughs engineered for fintech mobile applications.",
+        "coverImage": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "selligo-brand-film",
+            "client": "SELLIGO",
+            "title": "SelliGO App Brand Film",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Brand Film",
+            "coverImage": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "selligo-feature-tvc",
+            "client": "SELLIGO",
+            "title": "SelliGO Feature Launch TVC",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "TV Commercial",
+            "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "moonbliss",
+        "slug": "moonbliss",
+        "title": "MOONBLISS",
+        "eyebrow": "FMCG & Performance Energy Campaigns",
+        "tag": "Product Commercial",
+        "description": "Dynamic athletic commercials, product texture reels, and luxury festive gift packaging TVCs.",
+        "coverImage": "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "moonbliss-drink",
+            "client": "MOONBLISS",
+            "title": "Moonbliss Performance Energy Drink Commercial",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Energy Drink TVC",
+            "coverImage": "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "moonbliss-box",
+            "client": "MOONBLISS",
+            "title": "Moonbliss Luxury Festive Packaging TVC",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Festive Packaging Film",
+            "coverImage": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "moonbliss-badminton",
+            "client": "MOONBLISS",
+            "title": "Moonbliss Championship Sports Series",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Athletic Motion Reel",
+            "coverImage": "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "fried-chicken",
+        "slug": "fried-chicken",
+        "title": "FRIED CHICKEN",
+        "eyebrow": "Food & Restaurant Brand Commercials",
+        "tag": "Food Commercial",
+        "description": "Mouth-watering close-up food cinema, kitchen sizzle, and high-energy restaurant advertising.",
+        "coverImage": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "fried-chicken-crispy",
+            "client": "FRIED CHICKEN",
+            "title": "Hot & Crispy Gourmet Fried Chicken Food Commercial",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Cinema Food Film",
+            "coverImage": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "fried-chicken-sizzle",
+            "client": "FRIED CHICKEN",
+            "title": "Kitchen Craft & Secret Spice Blend Sizzle Cut",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Behind The Scenes Film",
+            "coverImage": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "zora-jewellery",
+        "slug": "zora-jewellery",
+        "title": "ZORA FINE JEWELLERY",
+        "eyebrow": "Luxury Jewellery & Heritage TVCs",
+        "tag": "Heritage TVC",
+        "description": "Intricate gold and diamond macro cinema, traditional bridal narratives, and broadcast commercials.",
+        "coverImage": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "zora-festive",
+            "client": "ZORA JEWELS",
+            "title": "Traditional South Indian Festive Gold TVC",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Broadcast TV Commercial",
+            "coverImage": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "zora-bridal",
+            "client": "ZORA JEWELS",
+            "title": "Diamond Bridal Craftsmanship Showcase",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Macro Jewellery Film",
+            "coverImage": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "zenith-villa",
+        "slug": "zenith-villa",
+        "title": "ZENITH LUXURY VILLA",
+        "eyebrow": "Architecture & Real Estate Cinema",
+        "tag": "4K Walkthrough",
+        "description": "Cinema-grade architectural walkthroughs, 4K aerial drone sequences, and lifestyle films.",
+        "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "zenith-4k",
+            "client": "ZENITH PRIME LIVING",
+            "title": "Zenith 4K Architectural Lifestyle Walkthrough",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Cinema Walkthrough",
+            "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "zenith-drone",
+            "client": "ZENITH PRIME LIVING",
+            "title": "Zenith Aerial Drone & Sunset Cinema Cut",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Drone Cinematography",
+            "coverImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "kavya-organics",
+        "slug": "kavya-organics",
+        "title": "KAVYA ORGANICS",
+        "eyebrow": "Founder Stories & Brand Documentaries",
+        "tag": "Ethos Documentary",
+        "description": "Authentic documentary-style commercial tracing the farm-to-bottle journey in the Western Ghats.",
+        "coverImage": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "kavya-story",
+            "client": "KAVYA ORGANICS",
+            "title": "Founder Ethos & Farm-to-Bottle Story",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Founder Documentary",
+            "coverImage": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "kavya-harvest",
+            "client": "KAVYA ORGANICS",
+            "title": "Coorg Botanical Plantation Harvest Film",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Nature Cinematography",
+            "coverImage": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      }
+    ],
+
     slug: 'commercial',
     title: 'COMMERCIAL',
     eyebrow: 'CATEGORY',
@@ -223,6 +428,137 @@ export const workCategories = [
 
   {
     id: 'digital-content',
+    subCategories: [
+      {
+        "id": "urban-botanics-content",
+        "slug": "urban-botanics",
+        "title": "URBAN BOTANICS",
+        "eyebrow": "Skincare Macro Reels & UGC Batches",
+        "tag": "UGC Batches",
+        "description": "High-frequency 9:16 vertical reels, texture macro videos, and bedside unboxing testimonials.",
+        "coverImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "ub-macro",
+            "client": "URBAN BOTANICS",
+            "title": "Skincare Macro Texture Dropper Reel",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Product Macro Reel",
+            "coverImage": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "ub-ugc",
+            "client": "URBAN BOTANICS",
+            "title": "Bedside Vanity UGC Testimonial Reel",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "UGC Creator",
+            "coverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "harvest-greens-content",
+        "slug": "harvest-greens",
+        "title": "HARVEST GREENS",
+        "eyebrow": "Hydroponics & Food Reels",
+        "tag": "Food Social",
+        "description": "Farm-fresh social stories, chef recipe reels, and daily harvesting live cuts.",
+        "coverImage": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "hg-daily",
+            "client": "HARVEST GREENS",
+            "title": "Farm-Fresh Hydroponics Daily Harvest Batch",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Shorts & Reels",
+            "coverImage": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "hg-chef",
+            "client": "HARVEST GREENS",
+            "title": "15-Second Chef Recipe Reel",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Recipe Reel",
+            "coverImage": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "creator-sprints",
+        "slug": "creator-sprints",
+        "title": "CREATOR SPRINTS",
+        "eyebrow": "Multi-Hook Testing Series",
+        "tag": "Viral UGC",
+        "description": "Tested across 2,400+ ad creatives: opening 3-second hook variations that reduce customer acquisition cost.",
+        "coverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "cs-hooks",
+            "client": "CREATOR SPRINTS",
+            "title": "High-Intent 3-Second Hook Testing Sprint",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Meta Ads Reel",
+            "coverImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "cs-viral",
+            "client": "CREATOR SPRINTS",
+            "title": "Street Interview & Viral TikTok Cut",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Viral Edit",
+            "coverImage": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "content-lab",
+        "slug": "content-lab",
+        "title": "CONTENT LAB",
+        "eyebrow": "Kinetic Typography & Motion Studio",
+        "tag": "Motion Studio",
+        "description": "Snappy kinetic typography edits, studio lighting behind-the-scenes, and sound-designed reels.",
+        "coverImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "cl-studio",
+            "client": "CONTENT LAB",
+            "title": "Studio Lighting Setup & BTS Cinematography",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "BTS Cinematography",
+            "coverImage": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "cl-kinetic",
+            "client": "CONTENT LAB",
+            "title": "High-Velocity 9:16 Kinetic Typography Reel",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Motion Graphics",
+            "coverImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      }
+    ],
+
     slug: 'digital-content',
     title: 'DIGITAL CONTENT',
     eyebrow: 'CATEGORY',
@@ -400,6 +736,137 @@ export const workCategories = [
 
   {
     id: 'tech-web',
+    subCategories: [
+      {
+        "id": "cloudscale-ai",
+        "slug": "cloudscale-ai",
+        "title": "CLOUDSCALE AI",
+        "eyebrow": "SaaS Platforms & AI Workflows",
+        "tag": "React Dashboard",
+        "description": "Enterprise React dashboards, micro-frontend telemetry, and custom AI agent workflow integrations.",
+        "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "cs-platform",
+            "client": "CLOUDSCALE AI",
+            "title": "CloudScale AI Platform Architecture & UI",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "React SaaS Portal",
+            "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "cs-telemetry",
+            "client": "CLOUDSCALE AI",
+            "title": "Real-Time Telemetry & Metrics Engine",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Metrics Dashboard",
+            "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "urban-botanics-store",
+        "slug": "urban-botanics-store",
+        "title": "URBAN BOTANICS E-COMMERCE",
+        "eyebrow": "Headless Shopify & 1-Click UPI",
+        "tag": "Shopify 2.0",
+        "description": "Sub-1.2s Core Web Vitals, headless checkout flow, Indian PIN code autofill, and custom sticky cart UX.",
+        "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "ub-storefront",
+            "client": "URBAN BOTANICS INDIA",
+            "title": "Headless React & Shopify 2.0 Storefront",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Headless Storefront",
+            "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "ub-checkout",
+            "client": "URBAN BOTANICS INDIA",
+            "title": "1-Click Razorpay UPI Fast Checkout Flow",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Checkout UX",
+            "coverImage": "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "enterprise-hrms",
+        "slug": "enterprise-hrms",
+        "title": "ENTERPRISE HRMS",
+        "eyebrow": "Custom HR & Payroll Software",
+        "tag": "Custom Web App",
+        "description": "Custom employee attendance, payroll calculation, role-based access control, and PDF reports generation.",
+        "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "hrms-portal",
+            "client": "ENTERPRISE HRMS",
+            "title": "Custom Payroll, Attendance & HR Portal",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Internal Tool",
+            "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "hrms-analytics",
+            "client": "ENTERPRISE HRMS",
+            "title": "Automated Leave Approval & Salary Slips Engine",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Workflow Automation",
+            "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "finscale-pay",
+        "slug": "finscale-pay",
+        "title": "FINSCALE PAY",
+        "eyebrow": "High-Converting FinTech Landing Pages",
+        "tag": "CRO Landing Page",
+        "description": "Direct-response UX design, interactive ROI slider, dark mode financial aesthetic, and high-intent forms.",
+        "coverImage": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "fin-lp",
+            "client": "FINSCALE PAY",
+            "title": "FinScale Direct-Response Landing Page",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Direct-Response Landing Page",
+            "coverImage": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "fin-calculator",
+            "client": "FINSCALE PAY",
+            "title": "Interactive Pricing & ROI Calculator Engine",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Interactive Tool",
+            "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      }
+    ],
+
     slug: 'tech-web',
     title: 'TECH & WEB DEVELOPMENT',
     eyebrow: 'CATEGORY',
@@ -577,6 +1044,137 @@ export const workCategories = [
 
   {
     id: 'branding-design',
+    subCategories: [
+      {
+        "id": "apex-enclave-brand",
+        "slug": "apex-enclave",
+        "title": "APEX GRAND ENCLAVE",
+        "eyebrow": "Luxury Real Estate Brand Systems",
+        "tag": "Identity System",
+        "description": "Complete brand guidelines, custom serif typography lockups, metallic hot-stamping stationery, and brochures.",
+        "coverImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "apex-guidelines",
+            "client": "APEX GRAND ENCLAVE",
+            "title": "Apex Master Brand Guidelines & Visual System",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Brand Book",
+            "coverImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "apex-monogram",
+            "client": "APEX GRAND ENCLAVE",
+            "title": "Bespoke Monogram & Typography Hierarchy",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Typography & Logo",
+            "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "kavya-packaging-brand",
+        "slug": "kavya-packaging",
+        "title": "KAVYA ORGANICS",
+        "eyebrow": "Sustainable Retail Packaging Die-lines",
+        "tag": "Packaging Design",
+        "description": "100% plastic-free packaging, recyclable amber glass bottles, tactile embossing, and 12 SKU carton system.",
+        "coverImage": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "kavya-amber",
+            "client": "KAVYA ORGANICS",
+            "title": "Amber Glass Bottle Packaging & Cartons",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Die-lines & Print",
+            "coverImage": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "kavya-shelf",
+            "client": "KAVYA ORGANICS",
+            "title": "Eco-Luxury 12 SKU Retail Identity Kit",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Retail Presentation",
+            "coverImage": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "nexus-cloud-brand",
+        "slug": "nexus-cloud",
+        "title": "NEXUS CLOUD",
+        "eyebrow": "Tech & SaaS Visual Identities",
+        "tag": "Tech Rebrand",
+        "description": "Geometric tech mark, developer-focused icon system, dark mode color hierarchy, and brand collateral.",
+        "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "nexus-mark",
+            "client": "NEXUS CLOUD",
+            "title": "Nexus Minimalist Vector Logo Lockup",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Logo Lockup",
+            "coverImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "nexus-system",
+            "client": "NEXUS CLOUD",
+            "title": "Dark Mode Design System & Color Tokens",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Color & System",
+            "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "lumen-3d-visuals",
+        "slug": "lumen-3d",
+        "title": "LUMEN 3D VISUALS",
+        "eyebrow": "Photorealistic 3D CGI Product Renders",
+        "tag": "3D CGI Visuals",
+        "description": "CAD engineering translation, micro-texture shaders, studio ray-tracing, and exploded mechanics animation.",
+        "coverImage": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "lumen-watch",
+            "client": "LUMEN WATCHES",
+            "title": "Photorealistic 3D Luxury Watch CGI Render",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "3D Photorealism",
+            "coverImage": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "lumen-exploded",
+            "client": "LUMEN WATCHES",
+            "title": "Exploded View 3D Mechanism Animation",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "3D Animation",
+            "coverImage": "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      }
+    ],
+
     slug: 'branding-design',
     title: 'BRANDING & DESIGN',
     eyebrow: 'CATEGORY',
@@ -745,6 +1343,137 @@ export const workCategories = [
 
   {
     id: 'performance-ads',
+    subCategories: [
+      {
+        "id": "medispire-ads-sub",
+        "slug": "medispire-ads",
+        "title": "MEDISPIRE HEALTHCARE",
+        "eyebrow": "Multi-Location Lead Gen & Patient Acquisition",
+        "tag": "Healthcare Ads",
+        "description": "Verified lead validation, doctor consultation booking funnels, and CAPI server-side compliance.",
+        "coverImage": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "med-funnel",
+            "client": "MEDISPIRE HEALTHCARE",
+            "title": "Multi-Location Ortho Clinic Lead Funnel",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Meta Lead Gen",
+            "coverImage": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "med-doctor",
+            "client": "MEDISPIRE HEALTHCARE",
+            "title": "Doctor Video Consultation Direct Ads",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Conversion Campaign",
+            "coverImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "d2c-scale-sub",
+        "slug": "d2c-scale",
+        "title": "D2C SCALE SPRINT",
+        "eyebrow": "Advantage+ Meta & Google PMax Funnel",
+        "tag": "E-Commerce ROAS",
+        "description": "Continuous creative rotation, dynamic product ads, and scaling daily ad spend to multi-crore revenue.",
+        "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "d2c-meta",
+            "client": "D2C SCALE SPRINT",
+            "title": "Advantage+ Meta Shopping Campaigns",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Meta Advantage+",
+            "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "d2c-pmax",
+            "client": "D2C SCALE SPRINT",
+            "title": "Google Performance Max & Search Asset Groups",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Google PMax",
+            "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "learnfast-edtech-sub",
+        "slug": "learnfast-edtech",
+        "title": "LEARNFAST EDTECH",
+        "eyebrow": "Live Webinar & Direct-Response Funnels",
+        "tag": "EdTech Funnels",
+        "description": "Lead generation with WhatsApp automated reminders, low cost-per-lead, and webinar conversions.",
+        "coverImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/web.mp4",
+        "works": [
+          {
+            "id": "ed-webinar",
+            "client": "LEARNFAST EDTECH",
+            "title": "Live Masterclass Direct-Response Ads",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Webinar Ads",
+            "coverImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "ed-whatsapp",
+            "client": "LEARNFAST EDTECH",
+            "title": "Automated WhatsApp Nurture & Reminders",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "WhatsApp CRM",
+            "coverImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          }
+        ]
+      },
+      {
+        "id": "bengaluru-realty-sub",
+        "slug": "bengaluru-realty",
+        "title": "BENGALURU REALTY",
+        "eyebrow": "High-Intent Google Search & Remarketing",
+        "tag": "Real Estate PPC",
+        "description": "Single Theme Ad Groups targeting affluent pin codes with negative keyword sculpting and call ads.",
+        "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+        "videoUrl": "/111.mp4",
+        "works": [
+          {
+            "id": "re-stag",
+            "client": "BENGALURU REALTY",
+            "title": "Single Theme Ad Group (STAG) Google Search",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "Google Search PPC",
+            "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/111.mp4",
+            "hasVideo": true
+          },
+          {
+            "id": "re-remarket",
+            "client": "BENGALURU REALTY",
+            "title": "YouTube In-Stream High-Intent Retargeting",
+            "subtext": "CLICK TO PLAY PRODUCTION VIDEO",
+            "tag": "YouTube Retargeting",
+            "coverImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+            "videoUrl": "/web.mp4",
+            "hasVideo": true
+          }
+        ]
+      }
+    ],
+
     slug: 'performance-ads',
     title: 'PERFORMANCE ADS',
     eyebrow: 'CATEGORY',

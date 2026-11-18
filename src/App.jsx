@@ -122,11 +122,13 @@ export default function App() {
             <Route path="/seo" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/social-media-marketing" element={<ServiceDetailPage onOpenProposal={handleOpenProposal} />} />
 
-            {/* Other Core Pages */}
+            {/* Works & Dedicated Category & Sub-Category Pages */}
             <Route path="/work" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/work/:categorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
+            <Route path="/work/:categorySlug/:subCategorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/works" element={<Navigate to="/work" replace />} />
             <Route path="/works/:categorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
+            <Route path="/works/:categorySlug/:subCategorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/industries" element={<IndustriesPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/about" element={<AboutPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/packages" element={<PackagesPage onOpenProposal={handleOpenProposal} />} />
