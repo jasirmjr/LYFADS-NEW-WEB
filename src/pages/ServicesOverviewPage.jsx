@@ -73,7 +73,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-6 font-heading leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
             Everything Your Brand Needs to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
+            <span className="text-red-600">
               Grow
             </span>
           </h1>

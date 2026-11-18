@@ -76,7 +76,7 @@ export default function WorkPage({ onOpenProposal }) {
 
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-black tracking-tight text-white mb-6 uppercase">
             OUR{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
+            <span className="text-red-600">
               LATEST WORK.
             </span>
           </h1>
