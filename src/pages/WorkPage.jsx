@@ -69,20 +69,17 @@ export default function WorkPage({ onOpenProposal }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-400 text-xs font-bold border border-red-500/20 mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Verified Results & Real Production Portfolio</span>
-          </div>
+        
 
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-black tracking-tight text-white mb-6 uppercase">
             OUR{' '}
             <span className="text-red-600">
-              LATEST WORK.
+              LATEST WORKS
             </span>
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed font-normal mb-10">
-            See how our in-house Bengaluru squad engineers high-converting web architectures, scripts cinema-grade brand films, batches viral reels, and scales multi-crore ad campaigns.
+            Explore our recent web projects, video productions, and paid ad campaigns.
           </p>
 
           {/* Category Switcher Pills */}
@@ -139,16 +136,10 @@ export default function WorkPage({ onOpenProposal }) {
                       isEven ? 'order-1' : 'order-1 lg:order-2 lg:col-start-8'
                     }`}>
                       <div>
-                        {/* Eyebrow with Red Bar */}
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className="w-6 h-0.5 bg-red-600 rounded-full"></div>
-                          <span className="text-[11px] font-bold text-red-600 uppercase tracking-widest font-mono">
-                            {category.eyebrow}
-                          </span>
-                        </div>
+                      
 
                         {/* Big Bold Uppercase Title */}
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-slate-950 uppercase tracking-tight leading-none mb-5">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-red-600 uppercase tracking-tight leading-none mb-5">
                           {category.title}
                         </h2>
 
@@ -157,16 +148,8 @@ export default function WorkPage({ onOpenProposal }) {
                           {category.tagline}
                         </p>
 
-                        {/* Description */}
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">
-                          {category.description}
-                        </p>
+                       
 
-                        {/* Stats pill */}
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold mb-8">
-                          <Sparkles className="w-3.5 h-3.5 text-red-600" />
-                          <span>{category.stats}</span>
-                        </div>
                       </div>
 
                       {/* View Works Button */}
@@ -203,14 +186,30 @@ export default function WorkPage({ onOpenProposal }) {
                               }}
                               className="relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 group/thumb cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
                             >
-                              {/* Background Image / Video Still */}
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className={`w-full h-full object-cover transition-transform duration-500 ${
-                                  isHovered ? 'scale-110' : 'scale-100'
-                                }`}
-                              />
+                              {/* Background Image / Autoplay Video */}
+                              {item.videoUrl ? (
+                                <video
+                                  autoPlay
+                                  muted
+                                  loop
+                                  playsInline
+                                  preload="auto"
+                                  poster={item.image}
+                                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                                    isHovered ? 'scale-110' : 'scale-100'
+                                  }`}
+                                >
+                                  <source src={item.videoUrl} type="video/mp4" />
+                                </video>
+                              ) : (
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                                    isHovered ? 'scale-110' : 'scale-100'
+                                  }`}
+                                />
+                              )}
 
                               {/* Dark Gradient Overlay */}
                               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -218,10 +217,7 @@ export default function WorkPage({ onOpenProposal }) {
                               {/* Badge Block for item.isBadge */}
                               {item.isBadge ? (
                                 <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs flex flex-col justify-end p-3 sm:p-4 text-white">
-                                  <div className="w-4 h-0.5 bg-red-600 mb-1.5"></div>
-                                  <span className="text-[9px] uppercase tracking-wider text-red-400 font-mono font-bold block">
-                                    {item.tag || 'Category'}
-                                  </span>
+                                 
                                   <span className="text-xs sm:text-sm font-heading font-black uppercase text-white tracking-tight">
                                     {item.badgeText}
                                   </span>
@@ -241,9 +237,7 @@ export default function WorkPage({ onOpenProposal }) {
 
                                   {/* Bottom Title Bar on Thumbnail */}
                                   <div className="absolute bottom-0 inset-x-0 p-2 sm:p-3 text-white">
-                                    <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-300 block truncate">
-                                      {item.tag}
-                                    </span>
+                                   
                                     <span className="text-[11px] sm:text-xs font-bold block truncate text-white">
                                       {item.title}
                                     </span>
@@ -256,11 +250,7 @@ export default function WorkPage({ onOpenProposal }) {
                         })}
                       </div>
 
-                      {/* Hint under collage */}
-                      <div className="flex items-center justify-between mt-2.5 px-3 text-[11px] text-slate-400">
-                        <span>Click thumbnail to play video or view details</span>
-                        <span className="font-semibold text-red-600">6 Sample Previews</span>
-                      </div>
+                  
                     </div>
 
                   </div>
@@ -302,7 +292,7 @@ export default function WorkPage({ onOpenProposal }) {
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-5xl font-heading font-black text-slate-950 uppercase tracking-tight">
+                <h2 className="text-3xl sm:text-5xl font-heading font-black text-red-600 uppercase tracking-tight">
                   {currentCategoryData.title}
                 </h2>
                 
@@ -323,11 +313,25 @@ export default function WorkPage({ onOpenProposal }) {
                     
                     {/* Media / Video Preview Column (5 cols) */}
                     <div className="lg:col-span-5 relative bg-slate-950 min-h-[320px] sm:min-h-[380px] overflow-hidden group/media flex flex-col justify-between p-6 sm:p-8">
-                      <img
-                        src={work.coverImage}
-                        alt={work.title}
-                        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover/media:scale-105 transition-transform duration-700"
-                      />
+                      {work.hasVideo && work.videoUrl ? (
+                        <video
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="auto"
+                          poster={work.coverImage}
+                          className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover/media:scale-105 transition-transform duration-700"
+                        >
+                          <source src={work.videoUrl} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <img
+                          src={work.coverImage}
+                          alt={work.title}
+                          className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover/media:scale-105 transition-transform duration-700"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
 
                       {/* Top Badges */}
