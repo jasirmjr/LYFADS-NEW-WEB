@@ -71,7 +71,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
         {/* Top/Center Content Over Video */}
         <div className="my-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black italic tracking-tight text-white mb-6 font-heading leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-6 font-heading leading-[1.08] drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
             Everything Your Brand Needs to{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
               Grow
@@ -142,7 +142,7 @@ export default function ServicesOverviewPage({ onOpenProposal }) {
                 {/* Category Partition Header */}
                 <div className="pb-6 border-b border-slate-200">
                   
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black italic uppercase text-slate-900 tracking-tight mt-1">
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black uppercase text-slate-900 tracking-tight mt-1">
                     {category.title}
                   </h2>
                   <p className="text-sm sm:text-base text-slate-500 max-w-3xl mt-1.5 font-normal">
