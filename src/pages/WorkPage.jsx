@@ -65,20 +65,31 @@ export default function WorkPage({ onOpenProposal }) {
     <div className="pb-24 bg-[#F8FAFC]">
       
       {/* Hero Header */}
-      <section className="bg-obsidian-950 text-white pt-36 pb-20 border-b border-zinc-800 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+      <section className="relative text-white pt-36 pb-20 border-b border-zinc-800 overflow-hidden bg-slate-950">
+        {/* Banner Background Image with Cinematic Overlays */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=2000&q=80"
+            alt="LYF ADS Production Studio Banner"
+            className="w-full h-full object-cover object-center opacity-30 scale-105"
+          />
+          {/* Deep dark gradient overlay for crystal-clear readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950"></div>
+          {/* Subtle Ambient Red Glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-red-600/20 rounded-full blur-[140px]"></div>
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         
 
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-black tracking-tight text-white mb-6 uppercase">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-black tracking-tight text-white mb-6 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
             OUR{' '}
             <span className="text-red-600">
               LATEST WORKS
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed font-normal mb-10">
+          <p className="text-base sm:text-lg text-zinc-200 max-w-3xl mx-auto leading-relaxed font-normal mb-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             Explore our recent web projects, video productions, and paid ad campaigns.
           </p>
 
@@ -89,7 +100,7 @@ export default function WorkPage({ onOpenProposal }) {
               className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeCategory === 'all'
                   ? 'bg-red-600 text-white shadow-lg shadow-red-600/30 scale-105'
-                  : 'bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800'
+                  : 'bg-black/50 backdrop-blur-md text-zinc-300 hover:text-white hover:bg-black/70 border border-white/15'
               }`}
             >
               All Categories ({workCategories.length})
@@ -102,7 +113,7 @@ export default function WorkPage({ onOpenProposal }) {
                 className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeCategory === cat.id
                     ? 'bg-red-600 text-white shadow-lg shadow-red-600/30 scale-105'
-                    : 'bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800'
+                    : 'bg-black/50 backdrop-blur-md text-zinc-300 hover:text-white hover:bg-black/70 border border-white/15'
                 }`}
               >
                 {cat.title}
