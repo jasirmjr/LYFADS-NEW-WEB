@@ -153,25 +153,7 @@ export default function Navbar({ onOpenProposal }) {
               Work
             </Link>
 
-            <Link
-              to="/industries"
-              onMouseEnter={handleOtherNavHover}
-              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/industries' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Industries
-            </Link>
-
-            <Link
-              to="/packages"
-              onMouseEnter={handleOtherNavHover}
-              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/packages' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Packages & Pricing
-            </Link>
+          
 
             <Link
               to="/about"

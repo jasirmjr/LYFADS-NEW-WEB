@@ -11,15 +11,14 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import FloatingActions from './components/layout/FloatingActions';
 import ProposalModal from './components/interactive/ProposalModal';
+import ErrorBoundary from './components/common/ErrorBoundary';
 
 // Public Pages
 import HomePage from './pages/HomePage';
 import ServicesOverviewPage from './pages/ServicesOverviewPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import WorkPage from './pages/WorkPage';
-import IndustriesPage from './pages/IndustriesPage';
 import AboutPage from './pages/AboutPage';
-import PackagesPage from './pages/PackagesPage';
 import BlogPage from './pages/BlogPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
@@ -50,7 +49,9 @@ function PublicLayout({ onOpenProposal }) {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-brand-600 selection:text-white">
       <Navbar onOpenProposal={() => onOpenProposal()} />
       <div className="flex-grow">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </div>
       <Footer />
       <FloatingActions />
@@ -129,9 +130,9 @@ export default function App() {
             <Route path="/works" element={<Navigate to="/work" replace />} />
             <Route path="/works/:categorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
             <Route path="/works/:categorySlug/:subCategorySlug" element={<WorkPage onOpenProposal={handleOpenProposal} />} />
-            <Route path="/industries" element={<IndustriesPage onOpenProposal={handleOpenProposal} />} />
+           
             <Route path="/about" element={<AboutPage onOpenProposal={handleOpenProposal} />} />
-            <Route path="/packages" element={<PackagesPage onOpenProposal={handleOpenProposal} />} />
+          
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/contact" element={<ContactPage />} />

@@ -2,11 +2,7 @@ import React from 'react';
 import Hero from '../components/home/Hero';
 import TrustBar from '../components/home/TrustBar';
 import ThreePillars from '../components/home/ThreePillars';
-import ResultsMetrics from '../components/home/ResultsMetrics';
-import FeaturedCaseStudies from '../components/home/FeaturedCaseStudies';
-import Testimonials from '../components/home/Testimonials';
-import FaqAccordion from '../components/home/FaqAccordion';
-import BlogPreview from '../components/home/BlogPreview';
+import YouTubeShowcase from '../components/home/YouTubeShowcase';
 import FinalCtaBand from '../components/home/FinalCtaBand';
 
 export default function HomePage({ onOpenProposal }) {
@@ -21,22 +17,10 @@ export default function HomePage({ onOpenProposal }) {
       {/* 3. Three Pillars Services Block */}
       <ThreePillars onOpenProposal={onOpenProposal} />
 
-      {/* 4. Results Metrics Strip */}
-      <ResultsMetrics />
+      {/* 4. Visual Production YouTube Showcase */}
+      <YouTubeShowcase />
 
-      {/* 5. Featured Case Studies */}
-      <FeaturedCaseStudies onOpenProposal={onOpenProposal} />
-
-      {/* 6. Testimonials & Video Reviews */}
-      <Testimonials />
-
-      {/* 8. FAQ Accordion */}
-      <FaqAccordion />
-
-      {/* 13. Latest Blog Posts */}
-      <BlogPreview />
-
-      {/* 14. Final Conversion CTA Band */}
+      {/* 5. Final Conversion CTA Band */}
       <FinalCtaBand onOpenProposal={onOpenProposal} />
     </main>
   );
