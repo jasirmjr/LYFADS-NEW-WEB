@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, ArrowRight, MessageCircle, Phone, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { whatsAppUrl, WHATSAPP_DISPLAY } from '../../lib/leads';
 
 export default function FinalCtaBand({ onOpenProposal }) {
   const [quickContact, setQuickContact] = useState('');
@@ -76,13 +77,13 @@ export default function FinalCtaBand({ onOpenProposal }) {
                 </button>
 
                 <a
-                  href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I'd%20like%20to%20discuss%20a%20unified%20growth%20plan%20for%20my%20business."
+                  href={whatsAppUrl("Hi LYF ADS team, I'd like to discuss a unified growth plan for my business.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-sm text-green-400 bg-green-500/10 border border-green-500/30 hover:bg-green-500/20 transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp: +91 98860 12345</span>
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
                 </a>
               </div>
             </div>

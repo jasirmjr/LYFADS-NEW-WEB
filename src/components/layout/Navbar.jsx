@@ -14,6 +14,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { servicesData, pillarsSummary } from '../../data/servicesData';
+import { whatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../../lib/leads';
 
 export default function Navbar({ onOpenProposal }) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
@@ -174,16 +175,16 @@ export default function Navbar({ onOpenProposal }) {
           <div className="hidden sm:flex items-center gap-3">
             {/* Quick Call */}
             <a
-              href="tel:+919886012345"
+              href={`tel:+${WHATSAPP_NUMBER}`}
               className="p-2.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
-              title="Call Bengaluru Office: +91 98860 12345"
+              title={`Call Bengaluru Office: ${WHATSAPP_DISPLAY}`}
             >
               <Phone className="w-4 h-4 text-emerald-600" />
             </a>
 
             {/* Direct WhatsApp */}
             <a
-              href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I%20would%20like%20to%20discuss%20a%20project%20for%20my%20business."
+              href={whatsAppUrl("Hi LYF ADS team, I would like to discuss a project for my business.")}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
@@ -399,14 +400,14 @@ export default function Navbar({ onOpenProposal }) {
 
           <div className="pt-2 border-t border-slate-200 flex items-center gap-3">
             <a
-              href="tel:+919886012345"
+              href={`tel:+${WHATSAPP_NUMBER}`}
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-900"
             >
               <Phone className="w-4 h-4 text-emerald-600" />
               Call Office
             </a>
             <a
-              href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I%20would%20like%20to%20discuss%20a%20project."
+              href={whatsAppUrl("Hi LYF ADS team, I would like to discuss a project.")}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-green-50 text-green-700 border border-green-200 text-xs font-bold"

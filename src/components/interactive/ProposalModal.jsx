@@ -16,7 +16,7 @@ import {
   Clock
 } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
-import { submitLead } from '../../lib/leads';
+import { submitLead, whatsAppUrl } from '../../lib/leads';
 
 export default function ProposalModal({ isOpen, onClose, initialPillar = null, initialService = null }) {
   const [step, setStep] = useState(1);
@@ -209,7 +209,7 @@ export default function ProposalModal({ isOpen, onClose, initialPillar = null, i
               {/* Fast-Track WhatsApp CTA */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href={`https://wa.me/919886012345?text=Hi%20LYF%20ADS,%20I%20just%20submitted%20a%20proposal%20for%20${encodeURIComponent(formData.company || formData.name)}.%20Looking%20forward%20to%20connecting.`}
+                  href={whatsAppUrl(`Hi LYF ADS, I just submitted a proposal for ${formData.company || formData.name}. Looking forward to connecting.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg shadow-green-600/30 transition-all cursor-pointer"

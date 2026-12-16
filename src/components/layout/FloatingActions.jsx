@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MessageCircle, Phone, X } from 'lucide-react';
+import { whatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../../lib/leads';
 
 export default function FloatingActions() {
   const [isOpen, setIsOpen] = useState(true);
@@ -31,9 +32,9 @@ export default function FloatingActions() {
       <div className="pointer-events-auto flex items-center gap-2">
         {/* Quick Call Button */}
         <a
-          href="tel:+919886012345"
+          href={`tel:+${WHATSAPP_NUMBER}`}
           className="w-12 h-12 rounded-full bg-obsidian-900 border border-zinc-700 text-white flex items-center justify-center shadow-lg hover:bg-zinc-800 hover:scale-105 active:scale-95 transition-all duration-200 group"
-          title="Direct Call LYF ADS Bengaluru: +91 98860 12345"
+          title={`Direct Call LYF ADS Bengaluru: ${WHATSAPP_DISPLAY}`}
           aria-label="Call our Bengaluru office"
         >
           <Phone className="w-5 h-5 text-emerald-400 group-hover:rotate-12 transition-transform" />
@@ -41,7 +42,7 @@ export default function FloatingActions() {
 
         {/* Floating WhatsApp Button */}
         <a
-          href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I'm%20looking%20for%20a%20quote%20for%20my%20business%20(Website%20/%20Video%20/%20Ads)."
+          href={whatsAppUrl("Hi LYF ADS team, I'm looking for a quote for my business (Website / Video / Ads).")}
           target="_blank"
           rel="noopener noreferrer"
           className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-green-600 to-emerald-500 text-white flex items-center justify-center shadow-xl shadow-green-600/30 hover:shadow-green-600/50 hover:scale-105 active:scale-95 transition-all duration-200 group"

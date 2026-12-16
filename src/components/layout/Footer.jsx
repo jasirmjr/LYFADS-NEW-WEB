@@ -9,6 +9,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
+import { whatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../../lib/leads';
 
 export default function Footer() {
   return (
@@ -156,20 +157,20 @@ export default function Footer() {
 
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                <a href="tel:+919886012345" className="hover:text-slate-950 transition-colors font-medium">
-                  +91 98860 12345
+                <a href={`tel:+${WHATSAPP_NUMBER}`} className="hover:text-slate-950 transition-colors font-medium">
+                  {WHATSAPP_DISPLAY}
                 </a>
               </div>
 
               <div className="flex items-center gap-3">
                 <MessageCircle className="w-4 h-4 text-green-600 shrink-0" />
                 <a 
-                  href="https://wa.me/919886012345?text=Hi%20LYF%20ADS,%20I%20would%20like%20to%20discuss%20a%20project."
+                  href={whatsAppUrl("Hi LYF ADS, I would like to discuss a project.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-slate-950 transition-colors"
                 >
-                  WhatsApp: +91 98860 12345
+                  WhatsApp: {WHATSAPP_DISPLAY}
                 </a>
               </div>
 
