@@ -1,15 +1,45 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, MessageCircle, Phone, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { whatsAppUrl, WHATSAPP_DISPLAY } from '../../lib/leads';
+import { Sparkles, ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { submitLead, whatsAppUrl, WHATSAPP_DISPLAY } from '../../lib/leads';
+
+const QUICK_SERVICES = [
+  'All-In-One Unified Growth (Web + Video + Ads)',
+  'Bespoke React / Next.js Web Application',
+  'Shopify 2.0 E-Commerce Storefront',
+  'Commercial Video Production & UGC Reels',
+  'Meta & Google Performance Ads Scaling',
+  'Technical & Local SEO Domination',
+];
 
 export default function FinalCtaBand({ onOpenProposal }) {
+  const [quickName, setQuickName] = useState('');
   const [quickContact, setQuickContact] = useState('');
-  const [quickService, setQuickService] = useState('All-In-One Unified Growth');
+  const [quickService, setQuickService] = useState(QUICK_SERVICES[0]);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleQuickSubmit = (e) => {
+  const handleQuickSubmit = async (e) => {
     e.preventDefault();
-    if (quickContact.trim()) {
+    const name = quickName.trim();
+    const contact = quickContact.trim();
+    if (!name || !contact || submitting) return;
+
+    const isEmail = contact.includes('@');
+    setSubmitting(true);
+    try {
+      // Opens WhatsApp synchronously (before any await) and emails the lead via the CMS Worker.
+      await submitLead({
+        name,
+        phone: isEmail ? '' : contact,
+        email: isEmail ? contact : '',
+        service: quickService,
+        notes: 'Callback requested from the quick enquiry form.',
+        source: 'quick_enquiry',
+      });
+    } catch (err) {
+      console.warn('Quick enquiry email failed; WhatsApp was opened as a fallback.', err);
+    } finally {
+      setSubmitting(false);
       setSubmitted(true);
     }
   };
@@ -118,23 +148,35 @@ export default function FinalCtaBand({ onOpenProposal }) {
                       onChange={(e) => setQuickService(e.target.value)}
                       className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500"
                     >
-                      <option>All-In-One Unified Growth (Web + Video + Ads)</option>
-                      <option>Bespoke React / Next.js Web Application</option>
-                      <option>Shopify 2.0 E-Commerce Storefront</option>
-                      <option>Commercial Video Production & UGC Reels</option>
-                      <option>Meta & Google Performance Ads Scaling</option>
-                      <option>Technical & Local SEO Domination</option>
+                      {QUICK_SERVICES.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
                     </select>
                   </div>
 
                   <div>
                     <label className="text-xs font-medium text-zinc-300 block mb-1">
-                      Your Phone or WhatsApp Number *
+                      Your Name *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="+91 98860 12345 or your email"
+                      autoComplete="name"
+                      placeholder="e.g. Vikram Sharma"
+                      value={quickName}
+                      onChange={(e) => setQuickName(e.target.value)}
+                      className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-medium text-zinc-300 block mb-1">
+                      Your Phone, WhatsApp or Email *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="+91 98765 43210 or you@company.com"
                       value={quickContact}
                       onChange={(e) => setQuickContact(e.target.value)}
                       className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-brand-500"
@@ -143,9 +185,10 @@ export default function FinalCtaBand({ onOpenProposal }) {
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-brand-600 hover:bg-brand-500 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={submitting}
+                    className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-60 disabled:cursor-wait transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Request Callback in &lt; 2 Hours</span>
+                    <span>{submitting ? 'Sending…' : <>Request Callback in &lt; 2 Hours</>}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
