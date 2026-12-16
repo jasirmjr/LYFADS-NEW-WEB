@@ -64,7 +64,7 @@ export default function YouTubeShowcase() {
         
         {/* Section Header - Styled identically to Build. Create. Grow. */}
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 font-sans">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 font-heading">
             Our YouTube Videos.
           </h2>
         </div>
@@ -104,9 +104,11 @@ export default function YouTubeShowcase() {
                 {/* 1. TOP HEADER OVERLAY (Avatar + Video Title + Channel Name, exactly like YouTube Embed) */}
                 <div className="absolute top-0 inset-x-0 p-4 sm:p-5 z-20 flex items-start gap-3 bg-gradient-to-b from-black/70 to-transparent">
                   {/* Channel Avatar */}
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-red-600 border border-white/30 flex items-center justify-center font-black italic text-white text-xs sm:text-sm shadow-md shrink-0">
-                    L
-                  </div>
+                  <img
+                    src="/brand/lyfads-logo-dark.png"
+                    alt="LYF ADS"
+                    className="h-8 sm:h-9 w-auto shrink-0 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
+                  />
 
                   {/* Title and Channel Name */}
                   <div className="min-w-0 flex-1">

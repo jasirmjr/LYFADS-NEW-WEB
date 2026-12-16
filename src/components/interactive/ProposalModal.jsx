@@ -16,7 +16,7 @@ import {
   Clock
 } from 'lucide-react';
 import { servicesData } from '../../data/servicesData';
-import { submitLead } from '../../lib/supabaseClient';
+import { submitLead } from '../../lib/leads';
 
 export default function ProposalModal({ isOpen, onClose, initialPillar = null, initialService = null }) {
   const [step, setStep] = useState(1);
@@ -130,9 +130,7 @@ export default function ProposalModal({ isOpen, onClose, initialPillar = null, i
         {/* Header Bar */}
         <div className="px-6 py-5 border-b border-zinc-800 flex items-center justify-between bg-obsidian-950/80">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center font-bold text-white text-sm">
-              L
-            </div>
+            <img src="/brand/lyfads-logo-dark.png" alt="LYF ADS" className="h-8 w-auto shrink-0" />
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Free Project Proposal & Strategy Call</span>

@@ -1,0 +1,25 @@
+name = "lyfads-cms"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "lyfads-media"
+
+[vars]
+# Your website address(es), comma-separated. Only these sites can send leads / call the API from a browser.
+ALLOWED_ORIGINS = "http://localhost:5173,https://lyfads.com,https://www.lyfads.com"
+# Where website enquiries are emailed (comma-separate for several addresses).
+LEAD_TO_EMAIL = ""
+# Sender shown on lead emails. onboarding@resend.dev works without a domain, but Resend then only
+# delivers to the email address you signed up to Resend with. Verify your domain in Resend to use e.g. leads@lyfads.com.
+LEAD_FROM_EMAIL = "LYF ADS Website <onboarding@resend.dev>"
+# Optional: if you connect a custom domain to the R2 bucket (e.g. https://media.lyfads.com), put it here
+# so uploaded files are served straight from R2 instead of through this Worker.
+PUBLIC_MEDIA_BASE = ""
+
+# Secrets are NOT stored in this file. Set them with:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put SESSION_SECRET
+#   npx wrangler secret put RESEND_API_KEY
+# For local testing, put them in worker/.dev.vars instead (that file is git-ignored).

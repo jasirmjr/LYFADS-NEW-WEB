@@ -3,7 +3,7 @@ import Hero from '../components/home/Hero';
 import TrustBar from '../components/home/TrustBar';
 import ThreePillars from '../components/home/ThreePillars';
 import YouTubeShowcase from '../components/home/YouTubeShowcase';
-import FinalCtaBand from '../components/home/FinalCtaBand';
+import PortfolioWorkflow from '../components/home/PortfolioWorkflow';
 
 export default function HomePage({ onOpenProposal }) {
   return (
@@ -20,8 +20,8 @@ export default function HomePage({ onOpenProposal }) {
       {/* 4. Visual Production YouTube Showcase */}
       <YouTubeShowcase />
 
-      {/* 5. Final Conversion CTA Band */}
-      <FinalCtaBand onOpenProposal={onOpenProposal} />
+      {/* 5. Portfolio: workflow to output */}
+      <PortfolioWorkflow />
     </main>
   );
 }

@@ -1,39 +1,35 @@
-import React, { useState } from 'react';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  MessageCircle, 
-  Calendar, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight,
-  ShieldCheck,
-  Send
+import React, { useState, useEffect } from 'react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  MessageCircle,
+  CheckCircle2,
+  Send,
+  ArrowRight
 } from 'lucide-react';
-import { submitLead } from '../lib/supabaseClient';
+import { submitLead } from '../lib/leads';
 
 export default function ContactPage() {
+  useEffect(() => {
+    document.title = 'Contact Us | LYF ADS — Web Development, Video & Ads in Bengaluru';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Contact LYF ADS in Bengaluru for custom React & Shopify websites, 4K commercial video production, and Meta & Google performance ads. Fast response within 2 business hours.'
+      );
+    }
+  }, []);
+
   const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    phone: '',
     email: '',
-    service: 'All-In-One Unified Growth',
-    budget: '₹75k - ₹1.5L / mo',
+    name: '',
+    phone: '',
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-
-  // Calendly / Cal.com placeholder states
-  const [selectedDay, setSelectedDay] = useState('Tomorrow');
-  const [selectedSlot, setSelectedSlot] = useState('11:30 AM');
-  const [bookingConfirmed, setBookingConfirmed] = useState(false);
-
-  const availableSlots = ['10:00 AM', '11:30 AM', '2:00 PM', '4:30 PM', '6:00 PM'];
-  const availableDays = ['Today', 'Tomorrow', 'In 2 Days', 'Next Monday'];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,11 +37,9 @@ export default function ContactPage() {
     try {
       await submitLead({
         name: formData.name,
-        company: formData.company,
         phone: formData.phone,
         email: formData.email,
-        service: formData.service,
-        budget: formData.budget,
+        service: 'Contact Page Inquiry',
         notes: formData.message,
         source: 'contact_page'
       });
@@ -57,329 +51,304 @@ export default function ContactPage() {
     }
   };
 
-  const handleBooking = async (e) => {
-    e.preventDefault();
-    try {
-      await submitLead({
-        name: 'Calendar Booking Prospect',
-        phone: '+91 98860 12345',
-        email: 'strategy-booking@lyfads.com',
-        service: '30-Min Strategy Call',
-        timeline: `${selectedDay} @ ${selectedSlot}`,
-        source: 'cal_scheduler'
-      });
-    } catch (e) {}
-    setBookingConfirmed(true);
-  };
-
   return (
-    <div className="pt-28 pb-24 bg-[#F8FAFC]">
-      
-      {/* Header */}
-      <section className="bg-obsidian-950 text-white py-20 border-b border-zinc-800 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <main className="pt-20 bg-white text-slate-900">
+      {/* 1. Full-Width Light Split Photo Hero (Same Design Style as About Page) */}
+      <section className="relative w-full min-h-[460px] lg:min-h-[520px] flex items-center overflow-hidden bg-slate-100 border-b border-slate-200/70">
+        {/* Background Studio Photo */}
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+          alt="LYF ADS creative and digital engineering studio in Bengaluru"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        {/* Clean Left-to-Right White Fade for Crisp Readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 sm:via-white/88 to-white/20" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold border border-brand-500/20 mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Koramangala 4th Block Hub</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10 w-full">
+          <div className="max-w-xl space-y-5">
+            <h1 className="text-3xl sm:text-5xl font-heading font-black text-slate-900 tracking-tight leading-[1.12]">
+              Contact Our{' '}
+              <span className="block text-red-600">Bengaluru Growth Team</span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Ready to build a high-converting website, shoot 4K video ads, or scale Meta & Google campaigns? Connect with our Madiwala, Bengaluru studio—we respond within 2 business hours.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#contact-form"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/20 transition-colors"
+              >
+                <span>Send a Message</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://wa.me/919187706099?text=Hi%20LYF%20ADS,%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white/90 hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 hover:border-slate-900 font-bold text-xs sm:text-sm transition-colors"
+              >
+                <span>WhatsApp Us</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
-            Let's Talk About{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-brand-500 to-indigo-400">
-              Scaling Your Brand.
-            </span>
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed">
-            Drop into our Koramangala creative studio for freshly brewed filter coffee, or schedule a 30-minute discovery call with our strategy leads.
-          </p>
         </div>
       </section>
 
-      {/* Main Grid: Form (7 cols) + NAP / Cal.com (5 cols) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column (7 cols): Contact Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/40 p-8 sm:p-10">
-            <div className="pb-6 border-b border-slate-100 mb-6">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-                Send a Direct Project Inquiry
+      {/* 2. Get In Touch (Left) + Soft Tinted Form Card (Right) */}
+      <section id="contact-form" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 scroll-mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column (5 Cols): Get In Touch + 2x2 Contact Grid + Socials */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-heading font-black text-slate-950 tracking-tight">
+                Get In <span className="text-red-600">Touch</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                We respond within 2 hours during Bengaluru business hours.
+              <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                Reach out directly by phone, email, or WhatsApp, or drop a message using the form and our strategy team in Bengaluru will get back to you promptly.
               </p>
             </div>
 
+            {/* 2x2 Contact Details Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <a
+                href="tel:+919187706099"
+                className="flex items-start gap-3.5 group"
+              >
+                <div className="w-11 h-11 rounded-lg bg-red-600 group-hover:bg-red-700 text-white shadow-sm shadow-red-600/20 flex items-center justify-center shrink-0 transition-colors">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-sm font-heading font-bold text-slate-900 block">
+                    Phone
+                  </span>
+                  <span className="text-xs text-slate-500 group-hover:text-red-600 transition-colors block truncate">
+                    +91 91877 06099
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href="mailto:infolyfads@gmail.com"
+                className="flex items-start gap-3.5 group"
+              >
+                <div className="w-11 h-11 rounded-lg bg-red-600 group-hover:bg-red-700 text-white shadow-sm shadow-red-600/20 flex items-center justify-center shrink-0 transition-colors">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-sm font-heading font-bold text-slate-900 block">
+                    Email
+                  </span>
+                  <span className="text-xs text-slate-500 group-hover:text-red-600 transition-colors block truncate">
+                    infolyfads@gmail.com
+                  </span>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-lg bg-red-600 text-white shadow-sm shadow-red-600/20 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-sm font-heading font-bold text-slate-900 block">
+                    Address
+                  </span>
+                  <span className="text-xs text-slate-500 leading-snug block">
+                    Madiwala, Bengaluru, Karnataka 560068
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/919187706099?text=Hi%20LYF%20ADS,%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3.5 group"
+              >
+                <div className="w-11 h-11 rounded-lg bg-red-600 group-hover:bg-red-700 text-white shadow-sm shadow-red-600/20 flex items-center justify-center shrink-0 transition-colors">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-sm font-heading font-bold text-slate-900 block">
+                    WhatsApp
+                  </span>
+                  <span className="text-xs text-slate-500 group-hover:text-red-600 transition-colors block truncate">
+                    +91 91877 06099
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            {/* Social Media Strip */}
+            <div className="pt-6 border-t border-red-100 flex items-center gap-5">
+              <span className="text-xs font-heading font-bold text-slate-900">
+                Social Media
+              </span>
+              <div className="flex items-center gap-2.5 text-red-600">
+                <a
+                  href="https://www.instagram.com/lyfads/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LYF ADS Instagram"
+                  className="p-2 rounded-lg bg-red-50 border border-red-100 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current stroke-[2]" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.youtube.com/@lyfads"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LYF ADS YouTube"
+                  className="p-2 rounded-lg bg-red-50 border border-red-100 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/lyfads/posts/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LYF ADS LinkedIn"
+                  className="p-2 rounded-lg bg-red-50 border border-red-100 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (7 Cols): Soft Red-Tinted Inquiry Form Box */}
+          <div className="lg:col-span-7 bg-red-50/70 rounded-2xl border border-red-100 p-7 sm:p-9">
             {formSubmitted ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
+                <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">Message Received!</h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you, <span className="font-bold text-slate-900">{formData.name}</span>. A senior growth director from our Koramangala office will contact you via WhatsApp and Email.
+                <h3 className="text-2xl font-heading font-black text-slate-950">
+                  Message Received!
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+                  Thank you, <strong className="text-slate-900">{formData.name}</strong>. Our Bengaluru team will contact you shortly via WhatsApp and Email.
                 </p>
-                <div className="pt-4">
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href="https://wa.me/919886012345?text=Hi%20LYF%20ADS,%20I%20just%20sent%20an%20inquiry%20via%20your%20website."
+                    href="https://wa.me/919187706099?text=Hi%20LYF%20ADS,%20I%20just%20submitted%20an%20inquiry%20on%20your%20website."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-bold text-xs"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-green-600 hover:bg-green-500 text-white font-bold text-xs transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Fast-Track on WhatsApp</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormSubmitted(false);
+                      setFormData({ email: '', name: '', phone: '', message: '' });
+                    }}
+                    className="px-5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 cursor-pointer"
+                  >
+                    Send Another Message
+                  </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Your Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rahul Verma"
-                      value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Company / Brand Name *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Apex Living / Botanics"
-                      value={formData.company}
-                      onChange={(e) => setFormData({...formData, company: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Phone / WhatsApp Number *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98860 12345"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Work Email *</label>
+                    <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                      Email *
+                    </label>
                     <input
                       type="email"
                       required
-                      placeholder="rahul@company.com"
+                      placeholder="Email"
                       value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500"
                     />
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Service or Pillar Needed</label>
-                    <select
-                      value={formData.service}
-                      onChange={(e) => setFormData({...formData, service: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
-                    >
-                      <option>All-In-One Unified Growth (Web + Video + Ads)</option>
-                      <option>Custom Web & React Development</option>
-                      <option>Shopify E-Commerce Store</option>
-                      <option>Commercial Video Production</option>
-                      <option>Meta & Google Performance Ads</option>
-                      <option>Technical & Local SEO</option>
-                      <option>3D CGI & Generative AI</option>
-                    </select>
-                  </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Estimated Monthly Budget</label>
-                    <select
-                      value={formData.budget}
-                      onChange={(e) => setFormData({...formData, budget: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500"
-                    >
-                      <option>₹35,000 - ₹75,000 / mo</option>
-                      <option>₹75,000 - ₹1,50,000 / mo (Popular)</option>
-                      <option>₹1,50,000 - ₹3,00,000 / mo</option>
-                      <option>₹3,00,000+ / mo (Enterprise Squad)</option>
-                    </select>
+                    <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                      Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500"
+                    />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">Project Details or Current Obstacles</label>
-                  <textarea
-                    rows="3"
-                    placeholder="Tell us about your target launch timeline, current CAC, or website bottlenecks..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-brand-500 resize-none"
-                  ></textarea>
+                  <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                    Phone *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500"
+                  />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm shadow-xl shadow-brand-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Submit Inquiry</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                    Message *
+                  </label>
+                  <textarea
+                    rows="5"
+                    required
+                    placeholder="Message"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500 resize-none"
+                  />
+                </div>
+
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-red-600/25 transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <span>{submitting ? 'Sending...' : 'Submit Message'}</span>
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </form>
             )}
           </div>
-
-          {/* Right Column (5 cols): NAP & Booking Embed */}
-          <div className="lg:col-span-5 space-y-8">
-            
-            {/* Interactive Cal.com/Calendly Scheduler Widget */}
-            <div className="bg-obsidian-900 text-white rounded-3xl p-7 border border-zinc-800 shadow-xl space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-                <span className="text-xs font-mono font-bold text-brand-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" />
-                  Direct Video Discovery Call
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">
-                  30 Mins • Free
-                </span>
-              </div>
-
-              {bookingConfirmed ? (
-                <div className="py-6 text-center space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
-                    ✓
-                  </div>
-                  <h4 className="text-sm font-bold text-white">Call Scheduled!</h4>
-                  <p className="text-xs text-zinc-300">
-                    Confirmed for <strong className="text-white">{selectedDay} at {selectedSlot}</strong>. Google Meet link will arrive on your WhatsApp/Email.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <div>
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">
-                      1. Select Day:
-                    </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      {availableDays.map(d => (
-                        <button
-                          key={d}
-                          type="button"
-                          onClick={() => setSelectedDay(d)}
-                          className={`py-2 px-3 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
-                            selectedDay === d
-                              ? 'bg-brand-600 border-brand-500 text-white font-bold'
-                              : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700'
-                          }`}
-                        >
-                          {d}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">
-                      2. Select Time (IST):
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {availableSlots.map(s => (
-                        <button
-                          key={s}
-                          type="button"
-                          onClick={() => setSelectedSlot(s)}
-                          className={`py-2 px-2 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
-                            selectedSlot === s
-                              ? 'bg-brand-600 border-brand-500 text-white font-bold'
-                              : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700'
-                          }`}
-                        >
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleBooking}
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md"
-                  >
-                    <span>Confirm Strategy Call ({selectedDay} @ {selectedSlot})</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Official NAP Details Card */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm space-y-5">
-              <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
-                Bengaluru Office (Official NAP)
-              </h3>
-
-              <div className="space-y-4 text-xs text-slate-700">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-slate-900 block font-bold text-sm">LYF ADS Headquarters</strong>
-                    <span>4th Floor, 80 Feet Road, Koramangala 4th Block,</span>
-                    <span className="block">Bengaluru, Karnataka 560034, India</span>
-                    <span className="text-[11px] text-slate-500 block mt-1">
-                      Secondary hubs: Kochi & Chennai
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <div>
-                    <span className="text-slate-500 block text-[10px]">Office Line & WhatsApp</span>
-                    <a href="tel:+919886012345" className="font-bold text-slate-900 hover:text-brand-600">
-                      +91 98860 12345
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-blue-600 shrink-0" />
-                  <div>
-                    <span className="text-slate-500 block text-[10px]">Client Inquiries</span>
-                    <a href="mailto:hello@lyfads.com" className="font-bold text-slate-900 hover:text-brand-600">
-                      hello@lyfads.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Interactive Map Visual */}
-              <div className="mt-4 aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative">
-                <iframe
-                  title="LYF ADS Bengaluru Location Map"
-                  className="w-full h-full border-0 grayscale opacity-90 hover:grayscale-0 transition-all duration-300"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15553.766348421867!2d77.6200!3d12.9345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae144e59000001%3A0x6b84a0d922bb!2sKoramangala%204th%20Block%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1699999999999"
-                  loading="lazy"
-                ></iframe>
-              </div>
-            </div>
-
-          </div>
-
         </div>
       </section>
 
-    </div>
+      {/* 3. Full-Width Map Card (Reference Bottom Section) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="w-full h-[320px] sm:h-[380px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+          <iframe
+            title="LYF ADS Bengaluru Studio Location Map"
+            className="w-full h-full border-0"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15554.783496843734!2d77.612!3d12.9225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae14f8f5b8f1ad%3A0x6b84a0d922bb!2sMadiwala%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1699999999999"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </main>
   );
 }

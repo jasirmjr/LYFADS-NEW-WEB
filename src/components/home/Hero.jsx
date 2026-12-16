@@ -48,8 +48,8 @@ export default function Hero({ onOpenProposal }) {
           {/* Left Column: Headline, Subheadline & Dual CTAs (6 cols) */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
 
-            {/* H1 Heading using Outfit Font from Reference */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] font-sans">
+            {/* H1 Heading using Heading Font */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] font-heading">
               Websites, Video & Ads that{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-600 to-red-500">
                 Grow Your Business.

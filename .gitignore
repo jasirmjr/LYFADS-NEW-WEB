@@ -42,3 +42,8 @@ desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Cloudflare Worker (CMS)
+worker/.dev.vars
+worker/.wrangler
+worker/node_modules

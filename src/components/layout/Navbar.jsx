@@ -96,8 +96,8 @@ export default function Navbar({ onOpenProposal }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-obsidian-950/95 backdrop-blur-md border-b border-zinc-800/80 shadow-xl py-3' 
-          : 'bg-obsidian-950/80 backdrop-blur-sm border-b border-white/5 py-4'
+          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-lg shadow-slate-900/5 py-3' 
+          : 'bg-white/90 backdrop-blur-sm border-b border-slate-200/70 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -105,18 +105,12 @@ export default function Navbar({ onOpenProposal }) {
           
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group focus:outline-none">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-950 via-zinc-900 to-red-600 flex items-center justify-center font-black italic text-white text-lg shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform border border-white/10">
-              L
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black italic tracking-tighter text-white flex items-center font-sans">
-                LYF<span className="text-red-600">ADS</span>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-500 ml-1.5 animate-pulse"></span>
-              </span>
-              <span className="text-[9px] uppercase tracking-wider text-zinc-400 font-medium -mt-0.5">
-                Tech • Content • Growth
-              </span>
-            </div>
+            <img
+              src="/brand/lyfads-logo.png"
+              alt="LYF ADS"
+              className="h-10 sm:h-11 w-auto group-hover:scale-105 transition-transform"
+            />
+           
           </Link>
 
           {/* Desktop Navigation */}
@@ -133,13 +127,13 @@ export default function Navbar({ onOpenProposal }) {
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   isServicesOpen || location.pathname.startsWith('/services')
-                    ? 'text-white bg-white/10'
-                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                    ? 'text-slate-950 bg-slate-100'
+                    : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
                 }`}
                 aria-expanded={isServicesOpen}
               >
                 <span>Services</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180 text-red-500' : 'text-zinc-400'}`} />
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180 text-red-600' : 'text-slate-400'}`} />
               </button>
             </div>
 
@@ -147,7 +141,7 @@ export default function Navbar({ onOpenProposal }) {
               to="/work"
               onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/work' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                location.pathname === '/work' ? 'text-slate-950 bg-slate-100' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
               }`}
             >
               Work
@@ -159,27 +153,17 @@ export default function Navbar({ onOpenProposal }) {
               to="/about"
               onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/about' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                location.pathname === '/about' ? 'text-slate-950 bg-slate-100' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
               }`}
             >
               About
             </Link>
 
             <Link
-              to="/blog"
-              onMouseEnter={handleOtherNavHover}
-              className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/blog' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Blog
-            </Link>
-
-            <Link
               to="/contact"
               onMouseEnter={handleOtherNavHover}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                location.pathname === '/contact' ? 'text-white bg-white/10' : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                location.pathname === '/contact' ? 'text-slate-950 bg-slate-100' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
               }`}
             >
               Contact
@@ -191,10 +175,10 @@ export default function Navbar({ onOpenProposal }) {
             {/* Quick Call */}
             <a
               href="tel:+919886012345"
-              className="p-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
               title="Call Bengaluru Office: +91 98860 12345"
             >
-              <Phone className="w-4 h-4 text-emerald-400" />
+              <Phone className="w-4 h-4 text-emerald-600" />
             </a>
 
             {/* Direct WhatsApp */}
@@ -202,10 +186,10 @@ export default function Navbar({ onOpenProposal }) {
               href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I%20would%20like%20to%20discuss%20a%20project%20for%20my%20business."
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
               title="Chat on WhatsApp"
             >
-              <MessageCircle className="w-4 h-4 text-green-400" />
+              <MessageCircle className="w-4 h-4 text-green-600" />
             </a>
 
             {/* Primary Proposal Modal CTA */}
@@ -228,7 +212,7 @@ export default function Navbar({ onOpenProposal }) {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/10"
+              className="p-2 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -334,23 +318,23 @@ export default function Navbar({ onOpenProposal }) {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-obsidian-900 border-b border-zinc-800 px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto animate-in fade-in">
+        <div className="lg:hidden bg-white border-b border-slate-200 shadow-lg px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto animate-in fade-in">
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 px-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400 px-3">
               Services by Pillar
             </p>
             
             {/* Build Pillar */}
             <div className="px-3 py-2">
-              <span className="text-xs font-bold text-brand-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-brand-600 flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5" /> 01. Build (Tech)
               </span>
-              <div className="mt-1.5 space-y-1 pl-4 border-l border-zinc-800">
+              <div className="mt-1.5 space-y-1 pl-4 border-l border-slate-200">
                 {servicesData.filter(s => s.pillar === 'Build').map(s => (
                   <Link
                     key={s.slug}
                     to={`/services/${s.slug}`}
-                    className="block py-1 text-sm text-zinc-300 hover:text-white"
+                    className="block py-1 text-sm text-slate-600 hover:text-slate-950"
                   >
                     {s.title}
                   </Link>
@@ -360,15 +344,15 @@ export default function Navbar({ onOpenProposal }) {
 
             {/* Create Pillar */}
             <div className="px-3 py-2">
-              <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-amber-600 flex items-center gap-1.5">
                 <Film className="w-3.5 h-3.5" /> 02. Create (Video, Branding & Design)
               </span>
-              <div className="mt-1.5 space-y-1 pl-4 border-l border-zinc-800">
+              <div className="mt-1.5 space-y-1 pl-4 border-l border-slate-200">
                 {servicesData.filter(s => s.pillar === 'Create').map(s => (
                   <Link
                     key={s.slug}
                     to={`/services/${s.slug}`}
-                    className="block py-1 text-sm text-zinc-300 hover:text-white"
+                    className="block py-1 text-sm text-slate-600 hover:text-slate-950"
                   >
                     {s.title}
                   </Link>
@@ -378,15 +362,15 @@ export default function Navbar({ onOpenProposal }) {
 
             {/* Grow Pillar */}
             <div className="px-3 py-2">
-              <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-emerald-600 flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" /> 03. Grow (Ads, SEO & Influencers)
               </span>
-              <div className="mt-1.5 space-y-1 pl-4 border-l border-zinc-800">
+              <div className="mt-1.5 space-y-1 pl-4 border-l border-slate-200">
                 {servicesData.filter(s => s.pillar === 'Grow').map(s => (
                   <Link
                     key={s.slug}
                     to={`/services/${s.slug}`}
-                    className="block py-1 text-sm text-zinc-300 hover:text-white"
+                    className="block py-1 text-sm text-slate-600 hover:text-slate-950"
                   >
                     {s.title}
                   </Link>
@@ -395,40 +379,37 @@ export default function Navbar({ onOpenProposal }) {
             </div>
           </div>
 
-          <div className="border-t border-zinc-800 pt-3 space-y-1">
-            <Link to="/work" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
+          <div className="border-t border-slate-200 pt-3 space-y-1">
+            <Link to="/work" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50">
               Case Studies & Work
             </Link>
-            <Link to="/industries" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
+            <Link to="/industries" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50">
               Industries Served
             </Link>
-            <Link to="/packages" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
+            <Link to="/packages" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50">
               Pricing Packages & Estimator
             </Link>
-            <Link to="/about" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
+            <Link to="/about" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50">
               About LYF ADS Team
             </Link>
-            <Link to="/blog" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
-              Growth Insights & Blog
-            </Link>
-            <Link to="/contact" className="block px-3 py-2 rounded-lg text-sm font-semibold text-zinc-200 hover:bg-white/5">
+            <Link to="/contact" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50">
               Contact & Bengaluru Office
             </Link>
           </div>
 
-          <div className="pt-2 border-t border-zinc-800 flex items-center gap-3">
+          <div className="pt-2 border-t border-slate-200 flex items-center gap-3">
             <a
               href="tel:+919886012345"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-zinc-800 text-xs font-bold text-white"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-900"
             >
-              <Phone className="w-4 h-4 text-emerald-400" />
+              <Phone className="w-4 h-4 text-emerald-600" />
               Call Office
             </a>
             <a
               href="https://wa.me/919886012345?text=Hi%20LYF%20ADS%20team,%20I%20would%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-green-600/20 text-green-400 border border-green-500/30 text-xs font-bold"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-green-50 text-green-700 border border-green-200 text-xs font-bold"
             >
               <MessageCircle className="w-4 h-4" />
               WhatsApp

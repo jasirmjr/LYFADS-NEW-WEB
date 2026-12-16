@@ -19,18 +19,14 @@ import ServicesOverviewPage from './pages/ServicesOverviewPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
-import BlogPage from './pages/BlogPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 
 // Admin Pages
 import AdminLoginPage from './pages/admin/AdminLoginPage';
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminWorkPage from './pages/admin/AdminWorkPage';
-import AdminBlogPage from './pages/admin/AdminBlogPage';
-import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
-import AdminLeadsPage from './pages/admin/AdminLeadsPage';
+import AdminPortfolioPage from './pages/admin/AdminPortfolioPage';
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -94,11 +90,10 @@ export default function App() {
               </AdminRoute>
             }
           >
-            <Route index element={<AdminDashboardPage />} />
+            <Route index element={<Navigate to="/admin/work" replace />} />
             <Route path="work" element={<AdminWorkPage />} />
-            <Route path="blogs" element={<AdminBlogPage />} />
-            <Route path="categories" element={<AdminCategoriesPage />} />
-            <Route path="leads" element={<AdminLeadsPage />} />
+            <Route path="portfolio" element={<AdminPortfolioPage />} />
+            <Route path="*" element={<Navigate to="/admin/work" replace />} />
           </Route>
 
           {/* ======================================================== */}
@@ -133,7 +128,6 @@ export default function App() {
            
             <Route path="/about" element={<AboutPage onOpenProposal={handleOpenProposal} />} />
           
-            <Route path="/blog" element={<BlogPage />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/contact" element={<ContactPage />} />
             

@@ -1,31 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Briefcase, 
-  BookOpen, 
-  Tags, 
-  Inbox, 
-  LogOut, 
-  ExternalLink, 
-  Menu, 
-  X, 
-  ShieldCheck, 
-  Sparkles,
-  Database,
-  CheckCircle2,
-  AlertCircle
-} from 'lucide-react';
+import { Briefcase, LayoutGrid, LogOut, ExternalLink, Menu, X } from 'lucide-react';
 import { useAdminAuth } from '../../context/AdminAuthContext';
-import { isSupabaseConfigured } from '../../lib/supabaseClient';
 
 export default function AdminLayout() {
-  const { user, logout } = useAdminAuth();
+  const { logout } = useAdminAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-
-  const isLive = isSupabaseConfigured();
 
   const handleLogout = async () => {
     await logout();
@@ -33,17 +15,11 @@ export default function AdminLayout() {
   };
 
   const navItems = [
-    { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
-    { name: 'Case Studies (Work)', path: '/admin/work', icon: Briefcase },
-    { name: 'Blog Articles', path: '/admin/blogs', icon: BookOpen },
-    { name: 'Categories & Tags', path: '/admin/categories', icon: Tags },
-    { name: 'Inquiries & Leads', path: '/admin/leads', icon: Inbox }
+    { name: 'Work Page', path: '/admin/work', icon: Briefcase },
+    { name: 'Home Portfolio', path: '/admin/portfolio', icon: LayoutGrid }
   ];
 
-  const isActive = (path) => {
-    if (path === '/admin') return location.pathname === '/admin';
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path) => location.pathname.startsWith(path);
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex font-sans">
@@ -54,9 +30,7 @@ export default function AdminLayout() {
         {/* Brand Logo */}
         <div className="p-6 border-b border-zinc-800 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center font-black text-white text-base shadow-lg shadow-brand-600/30">
-              L
-            </div>
+            <img src="/brand/lyfads-logo-dark.png" alt="LYF ADS" className="h-9 w-auto" />
             <div>
               <span className="text-base font-extrabold text-white tracking-tight flex items-center gap-1.5">
                 LYF ADS
@@ -64,29 +38,9 @@ export default function AdminLayout() {
                   CMS
                 </span>
               </span>
-              <span className="text-[10px] text-zinc-500 block">Admin Command Centre</span>
+              <span className="text-[10px] text-zinc-500 block">Admin Panel</span>
             </div>
           </Link>
-        </div>
-
-        {/* Database Connection Pill */}
-        <div className="px-5 py-3 border-b border-zinc-800/80 bg-zinc-900/50">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-400 font-mono text-[11px] flex items-center gap-1.5">
-              <Database className="w-3.5 h-3.5 text-brand-400" />
-              Engine:
-            </span>
-            {isLive ? (
-              <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Supabase Live
-              </span>
-            ) : (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                Local Test Mode
-              </span>
-            )}
-          </div>
         </div>
 
         {/* Navigation Links */}
@@ -127,8 +81,8 @@ export default function AdminLayout() {
 
           <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between px-2">
             <div className="min-w-0">
-              <p className="text-xs font-bold text-white truncate">{user?.email || 'Admin'}</p>
-              <span className="text-[10px] text-zinc-500 uppercase font-mono">Super Admin</span>
+              <p className="text-xs font-bold text-white truncate">Admin</p>
+              <span className="text-[10px] text-zinc-500">Signed in</span>
             </div>
             <button
               onClick={handleLogout}
@@ -148,9 +102,7 @@ export default function AdminLayout() {
         {/* Mobile Header Bar */}
         <header className="lg:hidden bg-obsidian-950 border-b border-zinc-800 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-white text-xs">
-              L
-            </div>
+            <img src="/brand/lyfads-logo-dark.png" alt="LYF ADS" className="h-7 w-auto" />
             <span className="font-bold text-sm text-white">LYF ADS Admin</span>
           </div>
 

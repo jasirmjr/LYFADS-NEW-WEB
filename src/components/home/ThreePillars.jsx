@@ -65,7 +65,7 @@ export default function ThreePillars({ onOpenProposal }) {
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+    <section className="py-12 lg:py-16 bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
       {/* Subtle background ambient dot grid */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-[0.4]"
@@ -78,18 +78,18 @@ export default function ThreePillars({ onOpenProposal }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16 space-y-3">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 font-sans">
+        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10 space-y-2">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-950 font-heading">
             Build. Create. Grow.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
             Stop paying three different agencies to point fingers when your sales stall. At LYF ADS, your tech, video production, and Meta ads live under one roof—built to work together and engineered to convert
           </p>
         </div>
 
         {/* 3 Pillars Alternating Zig-Zag Horizontal Cards */}
-        <div className="space-y-8 lg:space-y-10 w-full">
+        <div className="space-y-5 lg:space-y-6 w-full">
           {pillarsSummary.map((pillar, index) => {
             const media = pillarMedia[pillar.id] || pillarMedia.build;
             const pillarServices = servicesData.filter(s => s.pillar.toLowerCase() === pillar.id);
@@ -104,7 +104,7 @@ export default function ThreePillars({ onOpenProposal }) {
               >
                 {/* Pillar Video Showcase Frame (Generous Height & Width) */}
                 <div 
-                  className="relative md:w-[40%] lg:w-[42%] shrink-0 min-h-[260px] md:min-h-[320px] lg:min-h-[360px] overflow-hidden bg-slate-900 cursor-pointer" 
+                  className="relative md:w-[40%] lg:w-[42%] shrink-0 min-h-[200px] md:min-h-[240px] lg:min-h-[250px] overflow-hidden bg-slate-900 cursor-pointer" 
                   onClick={() => toggleVideoPlay(pillar.id)}
                 >
                   <video
@@ -123,12 +123,12 @@ export default function ThreePillars({ onOpenProposal }) {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none" />
 
                   {/* Bottom Video Overlay Header */}
-                  <div className="absolute bottom-4 left-5 right-5 z-10 flex items-end justify-between">
+                  <div className="absolute bottom-3.5 left-5 right-5 z-10 flex items-end justify-between">
                     <div>
                       <span className="text-xs font-bold tracking-wider uppercase text-red-400 block mb-1">
                         {media.tag}
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none drop-shadow-sm font-sans">
+                      <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-none drop-shadow-sm font-heading">
                         {pillar.name}
                       </h3>
                     </div>
@@ -136,20 +136,20 @@ export default function ThreePillars({ onOpenProposal }) {
                 </div>
 
                 {/* Body Content & Services */}
-                <div className="p-6 sm:p-8 lg:p-9 flex-1 flex flex-col justify-between gap-5">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3.5">
                   
                   {/* Subtitle & Description */}
                   <div>
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-red-600 font-sans tracking-tight uppercase leading-tight mb-2.5">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-red-600 font-heading tracking-tight uppercase leading-tight mb-1.5">
                       {pillar.subtitle}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                    <p className="text-sm text-slate-600 leading-relaxed font-normal">
                       {pillar.description}
                     </p>
                   </div>
 
                   {/* Core Specialized Services in Plain Background with "|" Separator */}
-                  <div className="pt-3 border-t border-slate-100 space-y-1.5">
+                  <div className="pt-2.5 border-t border-slate-100 space-y-1">
                     <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                       Core Specialized Services:
                     </span>
@@ -172,7 +172,7 @@ export default function ThreePillars({ onOpenProposal }) {
                   </div>
 
                   {/* Bottom Card Action Footer */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                     <Link
                       to="/services"
                       className="text-xs sm:text-sm font-bold text-slate-700 hover:text-brand-600 flex items-center gap-1.5 group/btn transition-colors"
@@ -184,7 +184,7 @@ export default function ThreePillars({ onOpenProposal }) {
                     <button
                       type="button"
                       onClick={onOpenProposal}
-                      className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center gap-2"
+                      className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center gap-2"
                     >
                       <span>Get Proposal</span>
                       <ArrowRight className="w-3.5 h-3.5" />

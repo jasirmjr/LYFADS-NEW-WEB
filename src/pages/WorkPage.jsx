@@ -20,9 +20,10 @@ import {
   Layers,
   ChevronDown
 } from 'lucide-react';
-import { workCategories } from '../data/worksData';
+import { workCategories as defaultWorkCategories } from '../data/worksData';
+import { useCmsContent } from '../lib/useCmsContent';
 
-const resolveCategoryId = (slug) => {
+const resolveCategoryId = (slug, workCategories) => {
   if (!slug || slug === 'all') return 'all';
   const clean = slug.toLowerCase();
   if (clean === '1' || clean === 'commercial') return 'commercial';
@@ -54,8 +55,12 @@ export default function WorkPage({ onOpenProposal }) {
   const { categorySlug, subCategorySlug } = useParams();
   const navigate = useNavigate();
 
+  // Categories, sub-categories and works are managed from Admin → Work Page.
+  const { data: cmsCategories } = useCmsContent('works', defaultWorkCategories);
+  const workCategories = cmsCategories || [];
+
   // State: 'all' (shows all category overview cards) or category id
-  const [activeCategory, setActiveCategory] = useState(() => resolveCategoryId(categorySlug));
+  const [activeCategory, setActiveCategory] = useState(() => resolveCategoryId(categorySlug, workCategories));
   
   // Video player modal state
   const [modalVideo, setModalVideo] = useState(null); // { url, title, client }
@@ -67,8 +72,8 @@ export default function WorkPage({ onOpenProposal }) {
   const categorySectionRef = useRef(null);
 
   useEffect(() => {
-    setActiveCategory(resolveCategoryId(categorySlug));
-  }, [categorySlug]);
+    setActiveCategory(resolveCategoryId(categorySlug, cmsCategories || []));
+  }, [categorySlug, cmsCategories]);
 
   const currentCategoryData = workCategories.find(c => c.id === activeCategory);
   const currentSubCategoryData = resolveSubCategory(currentCategoryData, subCategorySlug);
@@ -118,6 +123,14 @@ export default function WorkPage({ onOpenProposal }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  if (!cmsCategories) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#F8FAFC]">
@@ -266,145 +279,90 @@ export default function WorkPage({ onOpenProposal }) {
       {/* Main Works Section Container */}
       <main ref={categorySectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
 
-        {/* 1. OVERVIEW MODE: ALL CATEGORY CARDS (Matching lyfads.com/works) */}
+        {/* 1. OVERVIEW MODE: 3 CATEGORY CARDS PER ROW, FLUSH BOTTOM VIDEO, NO BOTTOM TEXT */}
         {activeCategory === 'all' && (
-          <div className="space-y-16">
+          <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
             {workCategories.map((category, idx) => {
-              const isEven = idx % 2 === 0;
+              const videoSrc = category.featuredVideo || category.works?.[0]?.videoUrl || '/web.mp4';
+              const posterSrc = category.coverImage || category.works?.[0]?.coverImage || category.collage?.[0]?.image;
+              const mediaKey = `${category.id}-featured`;
+              const isHovered = hoveredMediaId === mediaKey;
 
               return (
-                <div
+                <section
                   key={category.id}
-                  className="bg-white rounded-[2.5rem] border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-10 lg:p-12 hover:shadow-2xl transition-all duration-300 group overflow-hidden"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-[1.75rem] border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_-15px_rgba(220,38,38,0.14)] hover:border-red-200/80 transition-all duration-300 overflow-hidden flex flex-col justify-between group"
                 >
-                  <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
-                    isEven ? '' : 'lg:grid-flow-dense'
-                  }`}>
-                    
-                    {/* Text Side (5 Columns) */}
-                    <div className={`lg:col-span-5 flex flex-col justify-between ${
-                      isEven ? 'order-1' : 'order-1 lg:order-2 lg:col-start-8'
-                    }`}>
-                      <div>
-                      
-
-                        {/* Big Bold Uppercase Title */}
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-red-600 uppercase tracking-tight leading-none mb-5">
-                          {category.title}
-                        </h2>
-
-                        {/* Tagline */}
-                        <p className="text-sm sm:text-base font-semibold text-slate-800 mb-3 leading-snug">
-                          {category.tagline}
-                        </p>
-
-                       
-
-                      </div>
-
-                      {/* View Works Button */}
-                      <div>
-                        <button
-                          onClick={() => handleSelectCategory(category.id)}
-                          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md group cursor-pointer"
-                        >
-                          <span>View Works</span>
-                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </button>
-                      </div>
+                  {/* Category Header (Only top section has padding) */}
+                  <div className="p-5 sm:p-6 space-y-2.5 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                        0{idx + 1} • {category.subCategories?.length || 0} Collections
+                      </span>
+                      <button
+                        onClick={() => handleSelectCategory(category.id)}
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-red-600 text-white font-bold text-[10px] uppercase tracking-wider transition-all duration-300 shadow-sm group/btn cursor-pointer shrink-0"
+                      >
+                        <span>View Works</span>
+                        <ArrowUpRight className="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                      </button>
                     </div>
 
-                    {/* Media Collage Side (7 Columns) - 6 Thumbnail Mosaic Grid */}
-                    <div className={`lg:col-span-7 ${
-                      isEven ? 'order-2' : 'order-2 lg:order-1 lg:col-start-1'
-                    }`}>
-                      <div className="grid grid-cols-3 grid-rows-2 gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 bg-slate-50 border border-slate-200/80 rounded-3xl overflow-hidden shadow-inner">
-                        {category.collage.map((item, mIdx) => {
-                          const isHovered = hoveredMediaId === `${category.id}-${item.id}`;
+                    <h2
+                      onClick={() => handleSelectCategory(category.id)}
+                      className="text-xl sm:text-2xl font-heading font-black text-red-600 uppercase tracking-tight leading-tight cursor-pointer"
+                    >
+                      {category.title}
+                    </h2>
 
-                          return (
-                            <div
-                              key={item.id}
-                              onMouseEnter={() => setHoveredMediaId(`${category.id}-${item.id}`)}
-                              onMouseLeave={() => setHoveredMediaId(null)}
-                              onClick={() => {
-                                if (item.videoUrl) {
-                                  setModalVideo({ url: item.videoUrl, title: item.title, client: item.client });
-                                } else {
-                                  handleSelectCategory(category.id);
-                                }
-                              }}
-                              className="relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 group/thumb cursor-pointer shadow-sm hover:shadow-md transition-all duration-300"
-                            >
-                              {/* Background Image / Autoplay Video */}
-                              {item.videoUrl ? (
-                                <video
-                                  autoPlay
-                                  muted
-                                  loop
-                                  playsInline
-                                  preload="auto"
-                                  poster={item.image}
-                                  className={`w-full h-full object-cover transition-transform duration-500 ${
-                                    isHovered ? 'scale-110' : 'scale-100'
-                                  }`}
-                                >
-                                  <source src={item.videoUrl} type="video/mp4" />
-                                </video>
-                              ) : (
-                                <img
-                                  src={item.image}
-                                  alt={item.title}
-                                  className={`w-full h-full object-cover transition-transform duration-500 ${
-                                    isHovered ? 'scale-110' : 'scale-100'
-                                  }`}
-                                />
-                              )}
-
-                              {/* Dark Gradient Overlay */}
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-
-                              {/* Badge Block for item.isBadge */}
-                              {item.isBadge ? (
-                                <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs flex flex-col justify-end p-3 sm:p-4 text-white">
-                                 
-                                  <span className="text-xs sm:text-sm font-heading font-black uppercase text-white tracking-tight">
-                                    {item.badgeText}
-                                  </span>
-                                </div>
-                              ) : (
-                                <>
-                                  {/* Play Icon Overlay for Videos */}
-                                  {item.hasVideo && (
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                      <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transition-transform duration-300 ${
-                                        isHovered ? 'scale-110 bg-red-600 ring-4 ring-white/30' : 'scale-90 bg-black/60'
-                                      }`}>
-                                        <Play className="w-4 h-4 fill-white ml-0.5" />
-                                      </div>
-                                    </div>
-                                  )}
-
-                                  {/* Bottom Title Bar on Thumbnail */}
-                                  <div className="absolute bottom-0 inset-x-0 p-2 sm:p-3 text-white">
-                                   
-                                    <span className="text-[11px] sm:text-xs font-bold block truncate text-white">
-                                      {item.title}
-                                    </span>
-                                  </div>
-                                </>
-                              )}
-
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                  
-                    </div>
-
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed line-clamp-2">
+                      {category.tagline}
+                    </p>
                   </div>
-                </div>
+
+                  {/* Single Featured Video Flush to Left, Right, and Bottom Edges */}
+                  <div
+                    onMouseEnter={() => setHoveredMediaId(mediaKey)}
+                    onMouseLeave={() => setHoveredMediaId(null)}
+                    onClick={() =>
+                      setModalVideo({
+                        url: videoSrc,
+                        title: category.title,
+                        client: category.tagline
+                      })
+                    }
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950 cursor-pointer group/vid"
+                  >
+                    <video
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      poster={posterSrc}
+                      className={`w-full h-full object-cover transition-transform duration-700 ${
+                        isHovered ? 'scale-105' : 'scale-100'
+                      }`}
+                    >
+                      <source src={videoSrc} type="video/mp4" />
+                    </video>
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10 pointer-events-none" />
+
+                    {/* Centered Glass Play Button */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div
+                        className={`w-12 h-12 rounded-full text-white flex items-center justify-center shadow-2xl transition-all duration-300 backdrop-blur-sm ${
+                          isHovered
+                            ? 'scale-110 bg-red-600 ring-4 ring-white/30'
+                            : 'scale-100 bg-black/55 border border-white/20'
+                        }`}
+                      >
+                        <Play className="w-4 h-4 fill-white ml-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                </section>
               );
             })}
           </div>

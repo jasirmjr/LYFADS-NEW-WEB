@@ -12,7 +12,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: '1 - 2 Weeks',
     heroBadge: '1–5 Pages • Clean UI/UX Design',
-    overview: 'Ideal for emerging brands and local businesses needing a fast, professional, responsive digital presence without unnecessary complexity. We engineer clean 1–5 page responsive websites and high-converting landing pages complete with modern UI/UX design, contact forms, social media links, and post-launch bug fix warranty.',
+    overview: 'LYF ADS builds fast, mobile-first 1–5 page websites and landing pages in Bengaluru using React, Next.js, and Tailwind CSS. Every build includes custom UI/UX design, lead forms, social links, two revision rounds, and a 15-day post-launch warranty.',
     deliverables: [
       '1–5 page responsive website or landing page',
       'Clean UI, UX design',
@@ -53,7 +53,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: '2 - 4 Weeks',
     heroBadge: 'Up to 15 Pages • Store & CRM Integration',
-    overview: 'Engineered for scaling businesses and direct-to-consumer brands that require bespoke multi-page web architectures or high-volume e-commerce storefronts. From custom UI/UX to CRM synchronization, payment gateway integrations, and booking systems, every deliverable is built for revenue.',
+    overview: 'LYF ADS engineers multi-page websites up to 15 pages and conversion-focused Shopify or headless e-commerce stores in Bengaluru. Each build includes custom UI/UX, Razorpay/UPI payment gateways, CRM integration, booking workflows, and 60 days of priority support.',
     deliverables: [
       'Full custom website (up to 15 pages)',
       'E-commerce store',
@@ -96,7 +96,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Custom Sprint',
     heroBadge: 'SaaS • Motion UI • AI Workflow',
-    overview: 'When off-the-shelf software and basic templates fall short, LYF ADS builds bespoke web applications, SaaS platforms, and intelligent automation systems. From custom HRMS software and portals to motion UI design, advanced inventory sync, and AI workflow automation, we engineer software ready to scale.',
+    overview: 'LYF ADS develops bespoke React and Next.js web applications, SaaS platforms, HRMS portals, and AI-automated workflows in Bengaluru. Deliverables cover motion UI design, custom APIs, inventory synchronization, and 6 months of dedicated maintenance.',
     deliverables: [
       'Custom web app, SaaS platforms',
       'Advanced e-commerce',
@@ -140,7 +140,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Batch Video Production',
     heroBadge: 'Presentation Videos • Creative Commercials',
-    overview: 'Video is the highest-converting asset in modern digital marketing. At LYF ADS, our in-house Bengaluru video squad operates professional cinema gear (Sony FX3/Cinema Line, Aputure lighting, DJI stabilization, Rode audio) to produce high-performing video batches. From educational presentation videos without models to high-concept creative commercial shoots with casting and styling, every project is delivered ad-ready for 9:16 Reels/Shorts and 16:9 widescreen formats.',
+    overview: 'Our in-house Bengaluru studio shoots 4K commercials, educational presentation videos, and social reels using Sony FX3 cinema cameras, Aputure lighting, and Rode audio. Every batch is color-graded in DaVinci Resolve and exported ad-ready in 9:16 vertical and 16:9 widescreen formats.',
     deliverables: [
       'Presentation & educational videos (without model)',
       'High-impact creative commercial videos & ad reels',
@@ -167,11 +167,11 @@ export const servicesData = [
       },
       {
         q: 'What aspect ratios do you deliver?',
-        a: 'We deliver all video assets optimized for your distribution channels, including 9:16 vertical (Instagram Reels, TikTok, YouTube Shorts) and 16:9 horizontal (Websites, YouTube, TV).'
+        a: 'We deliver all video assets optimized for your distribution channels, including 9:16 vertical (Instagram Reels, YouTube Shorts) and 16:9 horizontal (Websites, YouTube, TV).'
       },
       {
         q: 'Can you shoot at our Bengaluru office, studio, or factory?',
-        a: 'Yes, our mobile cinema crew shoots on-location at offices, studios, manufacturing facilities, luxury residences, and retail spaces across South India.'
+        a: 'Yes, our mobile cinema crew shoots on-location at offices, studios, manufacturing facilities, residences, and retail spaces across Bengaluru and pan-India.'
       }
     ]
   },
@@ -187,7 +187,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Brand Identity Sprint',
     heroBadge: 'Logo • Brand Book • Packaging Direction',
-    overview: 'A brand is not just a logo; it is the visual and strategic anchor of everything your business does. At LYF ADS, our branding studio creates complete identity systems that position you for market leadership. From bespoke primary and secondary logos to typography hierarchy, corporate stationery, company profiles, brand voice frameworks, and full guideline books, our deliverables ensure total visual consistency across digital, physical, and packaging touchpoints.',
+    overview: 'LYF ADS designs complete brand identity systems in Bengaluru—including primary and secondary vector logos, color palettes, typography hierarchies, corporate stationery, company profiles, packaging direction, and full Brand Guideline books for consistent digital and print presence.',
     deliverables: [
       'Bespoke primary & secondary logo design with vector master assets',
       'Brand colour palette specification & typography hierarchy guide',
@@ -234,7 +234,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Monthly / Sprint Retainer',
     heroBadge: 'Social Posters • Carousels • Ad Creatives',
-    overview: 'Your brand needs fresh, scroll-stopping graphics every single week to build authority and drive conversions. From high-converting carousel ads and promotional posters to investor pitch decks, corporate brochures, festival announcements, and animated motion posters, our in-house design squad delivers polished, on-brand creative collateral with rapid turnaround times.',
+    overview: 'Our Bengaluru design team delivers weekly social media posters, high-CTR ad designs, multi-slide carousels, corporate pitch decks, brochures, and motion posters on 24–48 hour turnaround cycles with open source files.',
     deliverables: [
       'Social media posters & festival/occasional greeting creatives',
       'Promotional posters, marketing banners & flyers',
@@ -276,13 +276,13 @@ export const servicesData = [
     pillarNumber: '02',
     pillarTag: 'UGC & Performance Creative',
     title: 'High-Converting Ad Creatives & Reels',
-    shortDesc: 'Scroll-stopping Instagram Reels, TikTok-style UGC videos, and static ad sets engineered to win on Meta and YouTube.',
+    shortDesc: 'Scroll-stopping Instagram Reels, YouTube Shorts, UGC videos, and static ad sets engineered to win on Meta and YouTube.',
     h1: 'Performance Ad Creatives & Viral Reels Agency in Bengaluru',
     tagline: 'Creatives Engineered to Stop the Scroll & Lower Your Customer Acquisition Cost',
     startingPrice: 'Tailored Scope',
     duration: 'Monthly Batches (7-10 Days)',
     heroBadge: 'Over 2,400+ Ad Creatives Tested',
-    overview: 'Creative fatigue is the number one reason Meta ad performance degrades. In 2026, targeting is broad—creative IS the targeting. LYF ADS produces high-frequency, performance-driven ad creatives: authentic UGC-style testimonial videos, hook-heavy Reels, dynamic product 3D teasers, and high-CTR static carousels. We film in monthly sprints so your ad account is always replenished with fresh winners.',
+    overview: 'Creative quality drives paid social performance. LYF ADS produces monthly batches of UGC testimonial videos, hook-heavy 9:16 Reels, 3D teasers, and high-CTR carousels in Bengaluru so your Meta and YouTube ad accounts stay refreshed with new winners.',
     deliverables: [
       'Monthly sprint batches (10 to 30 custom ad creatives per month)',
       'Hook-driven 9:16 vertical video ads engineered for the first 3 seconds',
@@ -296,7 +296,7 @@ export const servicesData = [
       summary: 'Tight loop between ad buyers and creative editors.',
       roles: [
         { role: 'Hook Scriptwriter', contribution: 'Writes 5 distinct opening hooks for each product angle to capture attention in 0.8 seconds.' },
-        { role: 'Motion Graphic Editors', contribution: 'Paces edits, crafts dynamic typography, stickers, and sound design for TikTok/Reels.' },
+        { role: 'Motion Graphic Editors', contribution: 'Paces edits, crafts dynamic typography, stickers, and sound design for Instagram Reels & YouTube Shorts.' },
         { role: 'Meta Creative Strategist', contribution: 'Analyzes click-through rate (CTR), 3-second hold rate, and ROAS to brief next month’s batch.' }
       ]
     },
@@ -325,7 +325,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: '10 - 20 Days',
     heroBadge: 'Photorealistic CGI & Generative AI Pipeline',
-    overview: 'Want to showcase a luxury architectural property before it is built? Need an explosive 3D product breakdown showing internal engineering? LYF ADS harnesses Blender, Cinema4D, Unreal Engine, and cutting-edge generative AI models to build visual experiences that are physically impossible or prohibitively expensive with conventional film cameras.',
+    overview: 'Using Blender 4.0, Cinema 4D, Unreal Engine 5, and generative AI pipelines, our Bengaluru studio produces photorealistic 3D product renders, exploded-view animations, architectural flythroughs, and FOOH CGI campaigns.',
     deliverables: [
       'Photorealistic 3D CAD modeling, texturing, and studio lighting',
       'Exploded view animations showing internal mechanics and ingredients',
@@ -369,7 +369,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Monthly Retainer',
     heroBadge: '1–4 Platforms • Reels, Posts & Stories',
-    overview: 'A social feed that looks like an uncurated bulletin board damages brand credibility. LYF ADS takes complete ownership of your social media ecosystem. From custom content calendars, graphic carousels, and high-retention vertical Reel video edits to active community management, comment triage, and executive growth syncs, we build social presence that compounds authority and drives direct engagement.',
+    overview: 'LYF ADS manages Instagram, LinkedIn, Facebook, and YouTube channels end-to-end from Bengaluru—handling monthly content calendars, carousel design, Reel editing, Story creatives, community care, and monthly growth analytics.',
     deliverables: [
       'Multi-platform management across 1 to 4 channels (Instagram, LinkedIn & more)',
       '12 to 20 monthly static & carousel posts with bespoke copywriting',
@@ -413,7 +413,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Ongoing Monthly Growth',
     heroBadge: 'High-ROAS Campaigns • Creative Testing Sprints',
-    overview: 'Running Meta ads without an in-house video and design team is a losing game. The algorithms now rely on creative diversity to find your ideal buyers. At LYF ADS, our media buyers collaborate daily with our videographers and copywriters. We manage end-to-end campaign architecture, Conversions API (CAPI) server-side tracking, creative testing sprints, and budget scaling to generate consistent, profitable revenue.',
+    overview: 'Our Bengaluru media buyers work alongside our in-house video and design team to run Meta Advantage+ campaigns, server-side Conversions API (CAPI) tracking, weekly creative testing sprints, and transparent ROAS scaling.',
     deliverables: [
       'Full account restructuring using modern Advantage+ and broad-targeting frameworks',
       'Setup of Meta Conversions API (CAPI) with 8.5+ Event Quality Match score',
@@ -460,7 +460,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Ongoing Monthly Growth',
     heroBadge: 'Google Certified Partner Specialists',
-    overview: 'When a customer searches "luxury apartments in Indiranagar" or "orthopedic specialist in Whitefield", you cannot afford to be invisible. LYF ADS builds laser-targeted Google Search, Performance Max, and YouTube advertising campaigns. We eliminate wasteful keyword spend with rigorous negative keyword lists, implement value-based bidding, and pair every ad group with an optimized landing page for maximum Quality Score.',
+    overview: 'LYF ADS builds intent-driven Google Search STAG, Performance Max (PMax), and YouTube ad campaigns in Bengaluru—backed by negative keyword sculpting, Enhanced Conversions in GA4, and speed-optimized landing pages.',
     deliverables: [
       'Granular Google Search campaigns built with Single-Theme Ad Groups (STAG)',
       'Asset-rich Performance Max (PMax) campaigns with custom video & lifestyle imagery',
@@ -503,7 +503,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Per Event Scope',
     heroBadge: '3D Stages • LED Graphics • 4-Camera Video',
-    overview: 'When organizing a corporate summit, founder meetup, product launch, or industry expo in Bengaluru, the physical attendee journey defines your authority. LYF ADS provides complete experience branding: from event logos, stage backdrops, and running LED graphics to 4-camera 4K cinema coverage, on-site anchors, and same-day highlight reel delivery.',
+    overview: 'For corporate summits, product launches, and expos in Bengaluru and across India, LYF ADS handles event logos, 3D stage backdrops, running LED graphics, 4-camera 4K video coverage, and same-day highlight reels.',
     deliverables: [
       'Event logo, visual identity, colour palette & typography guidelines',
       'Stage backdrop design, running LED graphics & 3D stage branding',
@@ -549,7 +549,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: '3 - 6 Months Minimum',
     heroBadge: 'White-Hat Technical & Local SEO Mastery',
-    overview: 'Paid ads stop delivering the minute you turn off the budget. Organic search compounds forever. LYF ADS provides full-funnel SEO services for Bengaluru and Pan-India companies. We fix deep technical site architecture issues, create editorial content that answers real customer questions, and build high-authority digital PR backlinks that vault your business to the top of Google Maps and organic SERPs.',
+    overview: 'LYF ADS delivers white-hat technical SEO, Schema markup, Google Business Profile 3-Pack local optimization, topical content, and authoritative backlinks for businesses in Bengaluru and across India.',
     deliverables: [
       'Comprehensive Technical SEO audit (Crawlability, Indexability, Core Web Vitals, Schema)',
       'Google Business Profile (GBP) local optimization for Bengaluru 3-Pack rankings',
@@ -594,7 +594,7 @@ export const servicesData = [
     startingPrice: 'Tailored Scope',
     duration: 'Monthly Campaign Sprint',
     heroBadge: '1,500+ Vetted Indian Creators',
-    overview: 'Audiences no longer trust corporate ads; they trust authentic creators they follow every day. At LYF ADS, we bridge the gap between creative storytelling and performance marketing. We discover, vet, brief, seed, and manage top nano, micro, and mid-tier influencers across Bengaluru and India. Even better, our media buyers whitelist creator content through Meta Partnership Ads (Spark Ads), allowing you to run performance-targeted ads straight from the creator’s handle for 2x to 4x higher CTR and lower CPA.',
+    overview: 'LYF ADS manages end-to-end influencer campaigns across Bengaluru and India—covering creator vetting, hook scripting, product seeding logistics, usage rights, and Meta Partnership Ads whitelisting with UTM ROI tracking.',
     deliverables: [
       'Discovery and fraud audit of authentic creators (engagement rates, audience demographics & credibility checks)',
       'High-converting creative concepting, hook scripting & storyboards tailored to your niche',
